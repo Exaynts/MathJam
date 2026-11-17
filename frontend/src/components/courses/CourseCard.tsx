@@ -7,12 +7,17 @@ interface CourseCardProps {
     course: Course;
 }
 
-const CourseCard = ({ course }: CourseCardProps) => {
+/**
+ * Отрисовать карточку курса в каталоге.
+ */
+const CourseCard = ({ course }: CourseCardProps): React.JSX.Element => {
     const discountedPrice = course.discounted_price || course.price;
     const hasDiscount = course.discount && course.discount > 0;
 
-    // форматировать цену (2 знака после запятой, убрать лишние нули)
-    const formatPrice = (price) => {
+    /**
+     * Отформатировать цену (2 знака после запятой, убрать лишние нули).
+     */
+    const formatPrice = (price: number | string): string => {
         const num = Number(price);
         return num % 1 === 0 ? num.toFixed(0) : num.toFixed(2);
     };

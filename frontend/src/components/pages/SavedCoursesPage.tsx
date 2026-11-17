@@ -4,27 +4,34 @@ import { useAuth } from '../../contexts/AuthContext';
 import api from '../../services/api';
 import styles from '../../styles/pages/SavedCoursesPage.module.css';
 
-const SavedCoursesPage = () => {
+/**
+ * Отрисовать страницу с сохраненными курсами.
+ */
+const SavedCoursesPage = (): React.JSX.Element => {
     const { isAuthenticated } = useAuth();
-    const [savedCourses, setSavedCourses] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-    const [removingId, setRemovingId] = useState(null);
+    const [savedCourses, setSavedCourses] = useState<any[]>([]);
+    const [loading, setLoading] = useState<boolean>(true);
+    const [error, setError] = useState<string | null>(null);
+    const [removingId, setRemovingId] = useState<number | null>(null);
 
     useEffect(() => {
         if (isAuthenticated) {
             fetchSavedCourses();
         }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isAuthenticated]);
 
-    const fetchSavedCourses = async () => {
+    /**
+     * Загрузить список сохраненных курсов с сервера.
+     */
+    const fetchSavedCourses = async (): Promise<void> => {
         setLoading(true);
         try {
-            const response = await api.get('/courses/saved_courses/');
+            const response = await api.get<{ results: any[] }>('/courses/saved_courses/');
             const data = response.data.results || response.data;
             setSavedCourses(data);
             setError(null);
-        } catch (err) {
+        } catch (err: any) {
             console.error(err);
             setError('Failed to load saved courses');
         } finally {
@@ -32,13 +39,15 @@ const SavedCoursesPage = () => {
         }
     };
 
-    const handleRemove = async (courseId) => {
+    /**
+     * Удалить курс из сохраненных.
+     */
+    const handleRemove = async (courseId: number): Promise<void> => {
         setRemovingId(courseId);
         try {
             await api.post(`/courses/${courseId}/unsave/`);
-            // Обновляем список, удаляя удалённый курс
             setSavedCourses(prev => prev.filter(item => item.course?.course_id !== courseId));
-        } catch (err) {
+        } catch (err: any) {
             console.error(err);
             alert('Error removing course from saved');
         } finally {

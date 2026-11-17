@@ -1,13 +1,51 @@
-// components/courses/LessonForm.jsx
 import React from 'react';
 import styles from './LessonForm.module.css';
 
-const LessonForm = ({ index, lesson, onChange, onRemove, canRemove }) => {
-    const handleChange = (e) => {
-        const { name, value, type, files } = e.target;
+/**
+ * Описать структуру данных для одного урока в форме.
+ */
+export interface LessonFormData {
+    name: string;
+    order: string | number;
+    description: string;
+    text: string;
+    video: string;
+    task_file?: File | null;
+    existing_task_file?: string;
+    image?: File | null;
+    existing_image?: string;
+}
+
+interface LessonFormProps {
+    index: number;
+    lesson: LessonFormData;
+    onChange: (index: number, updatedLesson: LessonFormData) => void;
+    onRemove: (index: number) => void;
+    canRemove: boolean;
+}
+
+/**
+ * Отрисовать форму для редактирования одного урока.
+ */
+const LessonForm = ({ index, lesson, onChange, onRemove, canRemove }: LessonFormProps): React.JSX.Element => {
+
+    /**
+     * Обработать изменение полей формы.
+     */
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>): void => {
+        const { name, value, type } = e.target;
+
+        // Обработать случай с файлами (input type="file")
         if (type === 'file') {
-            onChange(index, { ...lesson, [name]: files[0] });
+            const fileInput = e.target as HTMLInputElement;
+            const files = fileInput.files;
+            if (files && files.length > 0) {
+                onChange(index, { ...lesson, [name]: files[0] });
+            } else {
+                onChange(index, { ...lesson, [name]: null });
+            }
         } else {
+            // Обработать текстовые поля
             onChange(index, { ...lesson, [name]: value });
         }
     };
@@ -50,7 +88,7 @@ const LessonForm = ({ index, lesson, onChange, onRemove, canRemove }) => {
                 <textarea
                     name="description"
                     className={styles.textArea}
-                    rows="2"
+                    rows={2}
                     value={lesson.description}
                     onChange={handleChange}
                 />
@@ -60,7 +98,7 @@ const LessonForm = ({ index, lesson, onChange, onRemove, canRemove }) => {
                 <textarea
                     name="text"
                     className={styles.textArea}
-                    rows="4"
+                    rows={4}
                     value={lesson.text}
                     onChange={handleChange}
                 />

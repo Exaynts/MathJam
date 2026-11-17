@@ -1,7 +1,33 @@
 import React from 'react';
 import styles from './ConfirmationModal.module.css';
 
-const ConfirmationModal = ({ isOpen, title, message, onConfirm, onCancel, confirmText = 'Delete', cancelText = 'Cancel', confirmDisabled = false }) => {
+// Описать пропсы для модального окна подтверждения
+interface ConfirmationModalProps {
+    isOpen: boolean;
+    title: string;
+    message: string;
+    onConfirm: () => void;
+    onCancel: () => void;
+    confirmText?: string;
+    cancelText?: string;
+    confirmDisabled?: boolean;
+}
+
+/**
+ * Отрисовать модальное окно для подтверждения действий.
+ */
+const ConfirmationModal = ({
+    isOpen,
+    title,
+    message,
+    onConfirm,
+    onCancel,
+    confirmText = 'Delete',
+    cancelText = 'Cancel',
+    confirmDisabled = false
+}: ConfirmationModalProps): React.JSX.Element | null => {
+
+    // Не рендерить компонент, если окно закрыто
     if (!isOpen) return null;
 
     return (

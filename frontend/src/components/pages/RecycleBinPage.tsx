@@ -4,29 +4,36 @@ import { useAuth } from '../../contexts/AuthContext';
 import api from '../../services/api';
 import styles from '../../styles/pages/RecycleBinPage.module.css';
 
-const RecycleBinPage = () => {
+/**
+ * Отрисовать страницу корзины.
+ */
+const RecycleBinPage = (): React.JSX.Element => {
     const { isAuthenticated } = useAuth();
-    const [binCourses, setBinCourses] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-    const [restoringId, setRestoringId] = useState(null);
-    const [modalCourse, setModalCourse] = useState(null);
-    const [deleteModalCourse, setDeleteModalCourse] = useState(null);
+    const [binCourses, setBinCourses] = useState<any[]>([]);
+    const [loading, setLoading] = useState<boolean>(true);
+    const [error, setError] = useState<string | null>(null);
+    const [restoringId, setRestoringId] = useState<number | null>(null);
+    const [modalCourse, setModalCourse] = useState<{ id: number, name: string } | null>(null);
+    const [deleteModalCourse, setDeleteModalCourse] = useState<{ id: number, name: string } | null>(null);
 
     useEffect(() => {
         if (isAuthenticated) {
             fetchBinCourses();
         }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isAuthenticated]);
 
-    const fetchBinCourses = async () => {
+    /**
+     * Загрузить курсы из корзины.
+     */
+    const fetchBinCourses = async (): Promise<void> => {
         setLoading(true);
         try {
-            const response = await api.get('/courses/bin_courses/');
+            const response = await api.get<{ results: any[] }>('/courses/bin_courses/');
             const data = response.data.results || response.data;
             setBinCourses(data);
             setError(null);
-        } catch (err) {
+        } catch (err: any) {
             console.error(err);
             setError('Failed to load recycle bin courses');
         } finally {
@@ -34,15 +41,17 @@ const RecycleBinPage = () => {
         }
     };
 
-    const handleRestore = async () => {
+    /**
+     * Восстановить курс из корзины.
+     */
+    const handleRestore = async (): Promise<void> => {
         if (!modalCourse) return;
         const courseId = modalCourse.id;
         setRestoringId(courseId);
         try {
             await api.post(`/courses/${courseId}/restore_from_bin/`);
-            // Удаляем курс из списка корзины
             setBinCourses(prev => prev.filter(item => item.course?.course_id !== courseId));
-        } catch (err) {
+        } catch (err: any) {
             console.error(err);
             alert('Error restoring course from recycle bin');
         } finally {
@@ -51,24 +60,31 @@ const RecycleBinPage = () => {
         }
     };
 
-    // Функции для удаления курса у пользователя (удаления из корзины, не из БД для всех пользователей)
-    const openDeleteModal = (courseId, courseName) => {
+    /**
+     * Открыть модальное окно удаления.
+     */
+    const openDeleteModal = (courseId: number, courseName: string): void => {
         setDeleteModalCourse({ id: courseId, name: courseName });
     };
 
-    const closeDeleteModal = () => {
+    /**
+     * Закрыть модальное окно удаления.
+     */
+    const closeDeleteModal = (): void => {
         setDeleteModalCourse(null);
     };
 
-    const handlePermanentDelete = async () => {
+    /**
+     * Окончательно удалить курс.
+     */
+    const handlePermanentDelete = async (): Promise<void> => {
         if (!deleteModalCourse) return;
         const courseId = deleteModalCourse.id;
         setRestoringId(courseId);
         try {
             await api.delete(`/courses/${courseId}/remove_from_bin/`);
-            // Удаляем курс из списка корзины
             setBinCourses(prev => prev.filter(item => item.course?.course_id !== courseId));
-        } catch (err) {
+        } catch (err: any) {
             console.error(err);
             alert('Error permanently deleting course');
         } finally {
@@ -76,11 +92,18 @@ const RecycleBinPage = () => {
             setDeleteModalCourse(null);
         }
     };
-    const openModal = (courseId, courseName) => {
+
+    /**
+     * Открыть модальное окно восстановления.
+     */
+    const openModal = (courseId: number, courseName: string): void => {
         setModalCourse({ id: courseId, name: courseName });
     };
 
-    const closeModal = () => {
+    /**
+     * Закрыть модальное окно восстановления.
+     */
+    const closeModal = (): void => {
         setModalCourse(null);
     };
 
@@ -130,10 +153,10 @@ const RecycleBinPage = () => {
                 </div>
             )}
 
-            {/* Модальное окно подтверждения */}
+            {/* Модальное окно подтверждения восстановления */}
             {modalCourse && (
                 <div className={styles.modalOverlay} onClick={closeModal}>
-                    <div className={styles.modalContent} onClick={e => e.stopPropagation()}>
+                    <div className={styles.modalContent} onClick={(e: React.MouseEvent<HTMLDivElement>) => e.stopPropagation()}>
                         <h3>Confirm Restore</h3>
                         <p>
                             Are you sure you want to restore the course <strong>“{modalCourse.name}”</strong> to your purchased list?
@@ -149,9 +172,11 @@ const RecycleBinPage = () => {
                     </div>
                 </div>
             )}
+
+            {/* Модальное окно подтверждения удаления */}
             {deleteModalCourse && (
                 <div className={styles.modalOverlay} onClick={closeDeleteModal}>
-                    <div className={styles.modalContent} onClick={e => e.stopPropagation()}>
+                    <div className={styles.modalContent} onClick={(e: React.MouseEvent<HTMLDivElement>) => e.stopPropagation()}>
                         <h3>Confirm Permanent Deletion</h3>
                         <p>
                             Are you sure you want to <strong>permanently delete</strong> the course <strong>“{deleteModalCourse.name}”</strong>?

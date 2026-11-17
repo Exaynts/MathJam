@@ -2,32 +2,40 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import api from '../../services/api';
-import ConfirmationModal from '../../components/common/ConfirmationModal';
+import ConfirmationModal from '../common/ConfirmationModal';
+import { Course } from '../../types';
 import styles from '../../styles/pages/CreatedCoursesPage.module.css';
 
-const CreatedCoursesPage = () => {
+/**
+ * Отрисовать страницу с созданными пользователем курсами.
+ */
+const CreatedCoursesPage = (): React.JSX.Element => {
     const { isAuthenticated } = useAuth();
     const navigate = useNavigate();
-    const [courses, setCourses] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-    const [deletingId, setDeletingId] = useState(null);
-    const [modalOpen, setModalOpen] = useState(false);
-    const [selectedCourse, setSelectedCourse] = useState(null);
+    const [courses, setCourses] = useState<Course[]>([]);
+    const [loading, setLoading] = useState<boolean>(true);
+    const [error, setError] = useState<string | null>(null);
+    const [deletingId, setDeletingId] = useState<number | null>(null);
+    const [modalOpen, setModalOpen] = useState<boolean>(false);
+    const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
 
     useEffect(() => {
         if (isAuthenticated) {
             fetchCreatedCourses();
         }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isAuthenticated]);
 
-    const fetchCreatedCourses = async () => {
+    /**
+     * Загрузить список созданных курсов.
+     */
+    const fetchCreatedCourses = async (): Promise<void> => {
         setLoading(true);
         try {
-            const response = await api.get('/courses/my_created/');
+            const response = await api.get<{ results: Course[] }>('/courses/my_created/');
             setCourses(response.data.results || response.data);
             setError(null);
-        } catch (err) {
+        } catch (err: any) {
             console.error(err);
             setError('Failed to load created courses');
         } finally {
@@ -35,24 +43,33 @@ const CreatedCoursesPage = () => {
         }
     };
 
-    const openDeleteModal = (course) => {
+    /**
+     * Открыть модальное окно удаления.
+     */
+    const openDeleteModal = (course: Course): void => {
         setSelectedCourse(course);
         setModalOpen(true);
     };
 
-    const closeModal = () => {
+    /**
+     * Закрыть модальное окно удаления.
+     */
+    const closeModal = (): void => {
         setModalOpen(false);
         setSelectedCourse(null);
     };
 
-    const handleDelete = async () => {
+    /**
+     * Удалить выбранный курс.
+     */
+    const handleDelete = async (): Promise<void> => {
         if (!selectedCourse) return;
         setDeletingId(selectedCourse.course_id);
         try {
             await api.delete(`/courses/${selectedCourse.course_id}/`);
             setCourses(prev => prev.filter(c => c.course_id !== selectedCourse.course_id));
             closeModal();
-        } catch (err) {
+        } catch (err: any) {
             console.error(err);
             alert('Error deleting course');
         } finally {
@@ -60,7 +77,10 @@ const CreatedCoursesPage = () => {
         }
     };
 
-    const handleEdit = (courseId) => {
+    /**
+     * Перейти на страницу редактирования курса.
+     */
+    const handleEdit = (courseId: number): void => {
         navigate(`/edit-course/${courseId}`);
     };
 

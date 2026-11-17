@@ -1,23 +1,58 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../services/api';
+import { Category } from '../../types';
 import styles from './CourseFilters.module.css';
 
+interface CourseFiltersProps {
+    selectedCategories?: number[];
+    priceMin?: string;
+    priceMax?: string;
+    hasDiscount?: boolean;
+    ratingMin?: string;
+    ratingMax?: string;
+    sortBy?: string;
+    onCategoryChange: (id: number) => void;
+    onPriceMinChange: (value: string) => void;
+    onPriceMaxChange: (value: string) => void;
+    onHasDiscountChange: (checked: boolean) => void;
+    onRatingMinChange: (value: string) => void;
+    onRatingMaxChange: (value: string) => void;
+    onSortChange: (value: string) => void;
+    onApplyFilters: () => void;
+    onResetFilters: () => void;
+}
+
+/**
+ * Отрисовать панель фильтрации курсов.
+ */
 const CourseFilters = ({
     selectedCategories = [],
-    priceMin, priceMax, hasDiscount, ratingMin, ratingMax, sortBy,
-    onCategoryChange, onPriceMinChange, onPriceMaxChange, onHasDiscountChange,
-    onRatingMinChange, onRatingMaxChange, onSortChange,
-    onApplyFilters, onResetFilters
-}) => {
-    const [categories, setCategories] = useState([]);
+    priceMin,
+    priceMax,
+    hasDiscount,
+    ratingMin,
+    ratingMax,
+    sortBy,
+    onCategoryChange,
+    onPriceMinChange,
+    onPriceMaxChange,
+    onHasDiscountChange,
+    onRatingMinChange,
+    onRatingMaxChange,
+    onSortChange,
+    onApplyFilters,
+    onResetFilters
+}: CourseFiltersProps): React.JSX.Element => {
+    const [categories, setCategories] = useState<Category[]>([]);
 
     useEffect(() => {
-        const fetchCategories = async () => {
+        const fetchCategories = async (): Promise<void> => {
             try {
-                const response = await api.get('/categories/');
-                const categoriesData = response.data.results || response.data;
+                const response = await api.get<{ results: Category[] } | Category[]>('/categories/');
+                // Обработать оба варианта ответа (с пагинацией и без)
+                const categoriesData = 'results' in response.data ? response.data.results : response.data;
                 setCategories(Array.isArray(categoriesData) ? categoriesData : []);
-            } catch (error) {
+            } catch (error: any) {
                 console.error('Error loading categories:', error);
                 setCategories([]);
             }
@@ -25,32 +60,43 @@ const CourseFilters = ({
         fetchCategories();
     }, []);
 
-    const filterNumberInput = (value, maxLength = null) => {
+    /**
+     * Отфильтровать ввод, оставив только цифры и точку.
+     */
+    const filterNumberInput = (value: string, maxLength: number | null = null): string => {
         let filtered = value.replace(/[^\d.]/g, '');
         const dotCount = (filtered.match(/\./g) || []).length;
+
+        // Оставить только первую точку
         if (dotCount > 1) filtered = filtered.slice(0, filtered.lastIndexOf('.'));
+
+        // Ограничить длину
         if (maxLength && filtered.length > maxLength) filtered = filtered.slice(0, maxLength);
+
         return filtered;
     };
 
-    const handlePriceMin = (e) => {
+    const handlePriceMin = (e: React.ChangeEvent<HTMLInputElement>): void => {
         let val = filterNumberInput(e.target.value, 8);
         if (val === '.') val = '';
         onPriceMinChange(val);
     };
-    const handlePriceMax = (e) => {
+
+    const handlePriceMax = (e: React.ChangeEvent<HTMLInputElement>): void => {
         let val = filterNumberInput(e.target.value, 8);
         if (val === '.') val = '';
         onPriceMaxChange(val);
     };
-    const handleRatingMin = (e) => {
+
+    const handleRatingMin = (e: React.ChangeEvent<HTMLInputElement>): void => {
         let val = filterNumberInput(e.target.value, 4);
         if (val === '.') val = '';
         const num = parseFloat(val);
         if (!isNaN(num) && num > 5) val = '5';
         onRatingMinChange(val);
     };
-    const handleRatingMax = (e) => {
+
+    const handleRatingMax = (e: React.ChangeEvent<HTMLInputElement>): void => {
         let val = filterNumberInput(e.target.value, 4);
         if (val === '.') val = '';
         const num = parseFloat(val);
@@ -58,7 +104,10 @@ const CourseFilters = ({
         onRatingMaxChange(val);
     };
 
-    const isSelected = (id) => Array.isArray(selectedCategories) && selectedCategories.includes(id);
+    /**
+     * Проверить, выбрана ли категория.
+     */
+    const isSelected = (id: number): boolean => Array.isArray(selectedCategories) && selectedCategories.includes(id);
 
     return (
         <aside className={styles.filtersSidebar}>
@@ -113,7 +162,7 @@ const CourseFilters = ({
                     <input
                         type="checkbox"
                         checked={hasDiscount}
-                        onChange={(e) => onHasDiscountChange(e.target.checked)}
+                        onChange={(e: React.ChangeEvent<HTMLInputElement>) => onHasDiscountChange(e.target.checked)}
                     />
                     Only with discount
                 </label>
@@ -155,7 +204,7 @@ const CourseFilters = ({
                             name="sort"
                             value="price_asc"
                             checked={sortBy === 'price_asc'}
-                            onChange={(e) => onSortChange(e.target.value)}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => onSortChange(e.target.value)}
                         />
                         Cheapest
                     </label>
@@ -165,7 +214,7 @@ const CourseFilters = ({
                             name="sort"
                             value="price_desc"
                             checked={sortBy === 'price_desc'}
-                            onChange={(e) => onSortChange(e.target.value)}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => onSortChange(e.target.value)}
                         />
                         Most expensive
                     </label>
@@ -175,7 +224,7 @@ const CourseFilters = ({
                             name="sort"
                             value="rating"
                             checked={sortBy === 'rating'}
-                            onChange={(e) => onSortChange(e.target.value)}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => onSortChange(e.target.value)}
                         />
                         By rating
                     </label>
@@ -185,7 +234,7 @@ const CourseFilters = ({
                             name="sort"
                             value="newest"
                             checked={sortBy === 'newest'}
-                            onChange={(e) => onSortChange(e.target.value)}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => onSortChange(e.target.value)}
                         />
                         Newest
                     </label>

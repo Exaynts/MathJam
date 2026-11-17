@@ -2,21 +2,25 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import api from '../../services/api';
-import LessonForm from '../../components/courses/LessonForm';
-import ConfirmationModal from '../../components/common/ConfirmationModal';
+import LessonForm, { LessonFormData } from '../courses/LessonForm';
+import ConfirmationModal from '../common/ConfirmationModal';
+import { Category, Course } from '../../types';
 import styles from '../../styles/pages/EditCoursePage.module.css';
 import { validatePriceInput, validateDiscountInput } from '../../utils/validators';
 
-const EditCoursePage = () => {
+/**
+ * Отрисовать страницу редактирования курса.
+ */
+const EditCoursePage = (): React.JSX.Element | null => {
     const { isAuthenticated } = useAuth();
-    const { id: courseId } = useParams();
+    const { id: courseId } = useParams<{ id: string }>();
     const navigate = useNavigate();
 
-    const [categories, setCategories] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [saving, setSaving] = useState(false);
-    const [error, setError] = useState('');
-    const [fieldErrors, setFieldErrors] = useState({});
+    const [categories, setCategories] = useState<Category[]>([]);
+    const [loading, setLoading] = useState<boolean>(true);
+    const [saving, setSaving] = useState<boolean>(false);
+    const [error, setError] = useState<string>('');
+    const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
     const [formData, setFormData] = useState({
         name: '',
@@ -25,15 +29,16 @@ const EditCoursePage = () => {
         category: '',
         description: '',
         status: 'draft',
-        image: null,
+        image: null as File | null,
     });
-    const [imagePreview, setImagePreview] = useState(null);
-    const [originalImageUrl, setOriginalImageUrl] = useState(null);
 
-    const [lessons, setLessons] = useState([]);
-    const [removedLessonIds, setRemovedLessonIds] = useState([]);
-    const [modalLessonId, setModalLessonId] = useState(null);
-    const [modalOpen, setModalOpen] = useState(false);
+    const [imagePreview, setImagePreview] = useState<string | null>(null);
+    const [originalImageUrl, setOriginalImageUrl] = useState<string | null>(null);
+
+    const [lessons, setLessons] = useState<(LessonFormData & { lesson_id: number | null })[]>([]);
+    const [removedLessonIds, setRemovedLessonIds] = useState<number[]>([]);
+    const [modalLessonId, setModalLessonId] = useState<number | null>(null);
+    const [modalOpen, setModalOpen] = useState<boolean>(false);
 
     useEffect(() => {
         if (!isAuthenticated) {
@@ -42,27 +47,34 @@ const EditCoursePage = () => {
         }
         fetchCategories();
         fetchCourseData();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isAuthenticated, courseId, navigate]);
 
-    const fetchCategories = async () => {
+    /**
+     * Загрузить список категорий.
+     */
+    const fetchCategories = async (): Promise<void> => {
         try {
-            const response = await api.get('/categories/');
-            setCategories(response.data.results || response.data);
-        } catch (err) {
+            const response = await api.get<{ results: Category[] } | Category[]>('/categories/');
+            setCategories('results' in response.data ? response.data.results : response.data);
+        } catch (err: any) {
             console.error('Failed to load categories', err);
         }
     };
 
-    const fetchCourseData = async () => {
+    /**
+     * Загрузить данные редактируемого курса.
+     */
+    const fetchCourseData = async (): Promise<void> => {
         setLoading(true);
         try {
-            const response = await api.get(`/courses/${courseId}/`);
+            const response = await api.get<Course>(`/courses/${courseId}/`);
             const course = response.data;
             setFormData({
                 name: course.name,
-                price: course.price,
+                price: course.price.toString(),
                 discount: course.discount,
-                category: course.category?.category_id || '',
+                category: course.category?.category_id?.toString() || '',
                 description: course.description || '',
                 status: course.status,
                 image: null,
@@ -71,12 +83,12 @@ const EditCoursePage = () => {
                 setOriginalImageUrl(course.image);
                 setImagePreview(course.image);
             }
-            const loadedLessons = (course.lessons || []).map(lesson => ({
+            const loadedLessons = (course.lessons || []).map((lesson: any) => ({
                 lesson_id: lesson.lesson_id,
                 name: lesson.name,
                 order: lesson.order,
                 description: lesson.description || '',
-                text: lesson.text || '',
+                text: lesson.text_content || '', // Обратите внимание: в модели text_content, в API может быть text
                 video: lesson.video || '',
                 image: null,
                 task_file: null,
@@ -84,7 +96,7 @@ const EditCoursePage = () => {
                 existing_task_file: lesson.task_file,
             }));
             setLessons(loadedLessons);
-        } catch (err) {
+        } catch (err: any) {
             console.error(err);
             setError('Failed to load course data');
         } finally {
@@ -93,14 +105,18 @@ const EditCoursePage = () => {
         }
     };
 
-    const handleChange = (e) => {
-        const { name, value, type, files } = e.target;
+    /**
+     * Обработать изменение полей формы курса.
+     */
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>): void => {
+        const { name, value, type } = e.target;
         if (type === 'file') {
-            const file = files[0];
+            const fileInput = e.target as HTMLInputElement;
+            const file = fileInput.files?.[0] || null;
             setFormData(prev => ({ ...prev, image: file }));
             if (file) {
                 const reader = new FileReader();
-                reader.onloadend = () => setImagePreview(reader.result);
+                reader.onloadend = () => setImagePreview(reader.result as string);
                 reader.readAsDataURL(file);
             } else {
                 setImagePreview(originalImageUrl || null);
@@ -108,7 +124,7 @@ const EditCoursePage = () => {
             return;
         }
 
-        let processedValue = value;
+        let processedValue: string | number = value;
         if (name === 'price') {
             processedValue = validatePriceInput(value);
         } else if (name === 'discount') {
@@ -121,7 +137,10 @@ const EditCoursePage = () => {
         }
     };
 
-    const addLesson = () => {
+    /**
+     * Добавить новый урок.
+     */
+    const addLesson = (): void => {
         setLessons([...lessons, {
             lesson_id: null,
             name: '',
@@ -134,13 +153,19 @@ const EditCoursePage = () => {
         }]);
     };
 
-    const updateLesson = (index, updatedLesson) => {
+    /**
+     * Обновить данные урока.
+     */
+    const updateLesson = (index: number, updatedLesson: LessonFormData): void => {
         const newLessons = [...lessons];
-        newLessons[index] = updatedLesson;
+        newLessons[index] = { ...newLessons[index], ...updatedLesson };
         setLessons(newLessons);
     };
 
-    const openRemoveLessonModal = (index) => {
+    /**
+     * Открыть модальное окно удаления урока.
+     */
+    const openRemoveLessonModal = (index: number): void => {
         const lesson = lessons[index];
         if (lesson.lesson_id) {
             setModalLessonId(lesson.lesson_id);
@@ -150,10 +175,13 @@ const EditCoursePage = () => {
         }
     };
 
-    const removeLesson = (index) => {
+    /**
+     * Удалить урок из локального состояния.
+     */
+    const removeLesson = (index: number): void => {
         const lessonToRemove = lessons[index];
         if (lessonToRemove.lesson_id) {
-            setRemovedLessonIds(prev => [...prev, lessonToRemove.lesson_id]);
+            setRemovedLessonIds(prev => [...prev, lessonToRemove.lesson_id as number]);
         }
         const newLessons = lessons.filter((_, i) => i !== index);
         newLessons.forEach((lesson, idx) => { lesson.order = idx; });
@@ -162,23 +190,29 @@ const EditCoursePage = () => {
         setModalLessonId(null);
     };
 
-    const confirmRemoveLesson = () => {
+    /**
+     * Подтвердить удаление урока.
+     */
+    const confirmRemoveLesson = (): void => {
         const index = lessons.findIndex(l => l.lesson_id === modalLessonId);
         if (index !== -1) removeLesson(index);
     };
 
-    const handleSubmit = async (e) => {
+    /**
+     * Отправить форму редактирования.
+     */
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>): Promise<void> => {
         e.preventDefault();
         setError('');
         setFieldErrors({});
         setSaving(true);
 
-        const errors = {};
+        const errors: Record<string, string> = {};
         if (!formData.name.trim()) errors.name = 'Course name is required';
         if (!formData.price) errors.price = 'Price is required';
         if (parseFloat(formData.price) < 0) errors.price = 'Price cannot be negative';
         if (!formData.category) errors.category = 'Please select a category';
-        if (formData.discount < 0 || formData.discount > 100) errors.discount = 'Discount must be between 0 and 100';
+        if (Number(formData.discount) < 0 || Number(formData.discount) > 100) errors.discount = 'Discount must be between 0 and 100';
 
         if (Object.keys(errors).length > 0) {
             setFieldErrors(errors);
@@ -196,7 +230,7 @@ const EditCoursePage = () => {
         const courseFormData = new FormData();
         courseFormData.append('name', formData.name);
         courseFormData.append('price', formData.price);
-        courseFormData.append('discount', formData.discount);
+        courseFormData.append('discount', formData.discount.toString());
         courseFormData.append('category', formData.category);
         courseFormData.append('description', formData.description);
         courseFormData.append('status', formData.status);
@@ -213,7 +247,7 @@ const EditCoursePage = () => {
                 await api.delete(`/lessons/${lessonId}/`);
             }
 
-            // Принудительно пересчитываем порядок уроков
+            // Принудительно пересчитать порядок уроков
             const reorderedLessons = lessons.map((lesson, idx) => ({ ...lesson, order: idx }));
             for (let i = 0; i < reorderedLessons.length; i++) {
                 const lesson = reorderedLessons[i];
@@ -221,7 +255,7 @@ const EditCoursePage = () => {
 
                 const lessonFormData = new FormData();
                 lessonFormData.append('name', lesson.name);
-                lessonFormData.append('order', lesson.order);
+                lessonFormData.append('order', lesson.order.toString());
                 if (lesson.description) lessonFormData.append('description', lesson.description);
                 if (lesson.text) lessonFormData.append('text', lesson.text);
                 if (lesson.video) lessonFormData.append('video', lesson.video);
@@ -240,7 +274,7 @@ const EditCoursePage = () => {
             }
 
             navigate(`/courses/${courseId}`);
-        } catch (err) {
+        } catch (err: any) {
             console.error(err);
             if (err.response?.data) {
                 if (typeof err.response.data === 'object') {
@@ -258,7 +292,6 @@ const EditCoursePage = () => {
 
     if (!isAuthenticated) return null;
     if (loading) return <div className={styles.loading}>Loading...</div>;
-
 
     return (
         <div className={styles.editContainer}>
@@ -354,7 +387,7 @@ const EditCoursePage = () => {
                                 id="description"
                                 name="description"
                                 className={styles.textArea}
-                                rows="5"
+                                rows={5}
                                 value={formData.description}
                                 onChange={handleChange}
                             />

@@ -3,31 +3,40 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import styles from '../../styles/pages/ChangePasswordPage.module.css';
 
-const ChangePasswordPage = () => {
-    const [oldPassword, setOldPassword] = useState('');
-    const [newPassword, setNewPassword] = useState('');
-    const [confirmPassword, setConfirmPassword] = useState('');
-    const [error, setError] = useState('');
-    const [message, setMessage] = useState('');
-    const [loading, setLoading] = useState(false);
+/**
+ * Отрисовать страницу смены пароля.
+ */
+const ChangePasswordPage = (): React.JSX.Element => {
+    const [oldPassword, setOldPassword] = useState<string>('');
+    const [newPassword, setNewPassword] = useState<string>('');
+    const [confirmPassword, setConfirmPassword] = useState<string>('');
+    const [error, setError] = useState<string>('');
+    const [message, setMessage] = useState<string>('');
+    const [loading, setLoading] = useState<boolean>(false);
+
     const { changePassword, logout } = useAuth();
     const navigate = useNavigate();
 
-    const handleSubmit = async (e) => {
+    /**
+     * Обработать отправку формы смены пароля.
+     */
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>): Promise<void> => {
         e.preventDefault();
         setError('');
         setMessage('');
         setLoading(true);
+
         const result = await changePassword(oldPassword, newPassword, confirmPassword);
         setLoading(false);
+
         if (result.success) {
-            setMessage(result.message);
+            setMessage(result.message || 'Password changed successfully');
             setTimeout(() => {
-                logout(); // очищаем локальные токены
+                logout(); // Очистить локальные токены
                 navigate('/login');
             }, 2000);
         } else {
-            setError(result.error);
+            setError(result.error || 'Failed to change password');
         }
     };
 
@@ -45,7 +54,7 @@ const ChangePasswordPage = () => {
                             id="oldPassword"
                             className={styles.textInput}
                             value={oldPassword}
-                            onChange={(e) => setOldPassword(e.target.value)}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setOldPassword(e.target.value)}
                             required
                         />
                     </div>
@@ -56,7 +65,7 @@ const ChangePasswordPage = () => {
                             id="newPassword"
                             className={styles.textInput}
                             value={newPassword}
-                            onChange={(e) => setNewPassword(e.target.value)}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setNewPassword(e.target.value)}
                             required
                         />
                         <small className={styles.hint}>Minimum 8 characters</small>
@@ -68,7 +77,7 @@ const ChangePasswordPage = () => {
                             id="confirmPassword"
                             className={styles.textInput}
                             value={confirmPassword}
-                            onChange={(e) => setConfirmPassword(e.target.value)}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setConfirmPassword(e.target.value)}
                             required
                         />
                     </div>
@@ -77,7 +86,7 @@ const ChangePasswordPage = () => {
                     </button>
                 </form>
                 <div className={styles.backLink}>
-                    <a href="/profile" onClick={(e) => { e.preventDefault(); navigate('/profile'); }}>Back to Profile</a>
+                    <a href="/profile" onClick={(e: React.MouseEvent<HTMLAnchorElement>) => { e.preventDefault(); navigate('/profile'); }}>Back to Profile</a>
                 </div>
             </div>
         </div>

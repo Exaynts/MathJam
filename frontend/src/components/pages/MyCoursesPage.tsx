@@ -1,9 +1,12 @@
 import React from 'react';
 import styles from '../../styles/pages/MyCoursesPage.module.css';
 
-const MyCoursesPage = () => {
+/**
+ * Отрисовать страницу "Мои курсы" (заглушка для будущего дашборда).
+ */
+const MyCoursesPage = (): React.JSX.Element => {
     // Здесь будет загрузка реальных данных
-    const purchasedCourses = []; // временно пусто
+    const purchasedCourses: any[] = []; // временно пусто
 
     return (
         <div className={styles.container}>

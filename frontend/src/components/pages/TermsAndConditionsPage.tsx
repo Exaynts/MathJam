@@ -1,10 +1,15 @@
 import React, { useEffect } from 'react';
 import styles from '../../styles/pages/TermsAndConditionsPage.module.css';
 
-const TermsAndConditionsPage = () => {
-    // Плавная прокрутка к якорю
+/**
+ * Отрисовать страницу с условиями использования.
+ */
+const TermsAndConditionsPage = (): React.JSX.Element => {
     useEffect(() => {
-        const handleHashClick = (e) => {
+        /**
+         * Обработать плавную прокрутку к якорю.
+         */
+        const handleHashClick = (e: Event): void => {
             const hash = window.location.hash;
             if (hash) {
                 const element = document.querySelector(hash);
@@ -22,7 +27,7 @@ const TermsAndConditionsPage = () => {
         <div className={styles.container}>
             <h1 className={styles.title}>Terms and Conditions</h1>
 
-            {/* Navigation */}
+            {/* Навигация */}
             <nav className={styles.navigation}>
                 <h2>Content</h2>
                 <ul>
@@ -37,7 +42,7 @@ const TermsAndConditionsPage = () => {
                 </ul>
             </nav>
 
-            {/* Section 1 */}
+            {/* Секция 1 */}
             <section id="section1" className={styles.section}>
                 <h2>1. General Provisions</h2>
                 <p>1.1. In this document and the relations arising from or related to it, the following terms and definitions apply:</p>
@@ -57,7 +62,7 @@ const TermsAndConditionsPage = () => {
                 <p>c) The Agreement (including any part thereof) may be changed by the Administration without any special notice. The new version of the Agreement comes into force from the moment it is posted on the Administration's Site or brought to the attention of the User in any other convenient form, unless otherwise provided by the new version of the Agreement.</p>
             </section>
 
-            {/* Section 2 */}
+            {/* Секция 2 */}
             <section id="section2" className={styles.section}>
                 <h2>2. Terms of Use</h2>
                 <p>2.1. Using the functionality of the Service is allowed only after the User has passed registration and authorization on the Site in accordance with the procedure established by the Administration.</p>
@@ -65,39 +70,39 @@ const TermsAndConditionsPage = () => {
                 <p>2.3. The login and password chosen by the User are necessary and sufficient information for the User to access the Site. The User has no right to transfer their login and password to third parties, bears full responsibility for their safety, independently choosing the way to store them.</p>
             </section>
 
-            {/* Section 3 */}
+            {/* Секция 3 */}
             <section id="section3" className={styles.section}>
                 <h2>3. License to Use the Site</h2>
                 <p>This section describes permitted ways to use the Site and the Service provided on its basis. The gratuitous nature of the license prevents the application of the Consumer Protection Law when the user is an individual.</p>
             </section>
 
-            {/* Section 4 */}
+            {/* Секция 4 */}
             <section id="section4" className={styles.section}>
                 <h2>4. User's Warranties</h2>
                 <p>This section specifies guarantees and assurances from the user regarding compliance with legal requirements and the User Agreement when using the Site and the Service based on it. These provisions are necessary, in particular, for subsequent liability of the user for violations of the law or the rights of third parties in connection with the publication of illegal materials on the site.</p>
             </section>
 
-            {/* Section 5 */}
+            {/* Секция 5 */}
             <section id="section5" className={styles.section}>
                 <h2>5. License to User Content</h2>
                 <p>When organizing a social service or platform for users to post various materials in the public domain, it is necessary to enter into a license agreement with each user for the use of their materials within the framework of such Internet service. For example, a user's permission to use their photo may be needed to publish it on the pages of other users, etc.</p>
                 <p>In addition, obtaining a license confirms the fact that the content is used with the user's permission, who is responsible for having the authority to issue such a license.</p>
             </section>
 
-            {/* Section 6 */}
+            {/* Секция 6 */}
             <section id="section6" className={styles.section}>
                 <h2>6. Restrictions on Use</h2>
                 <p>The User Agreement must clearly state the terms on limiting liability for the provision and use of the Service, including user content published with its use.</p>
                 <p>In addition, compliance with the requirements of the Federal Law "On Information" as amended by the new anti-piracy law involves the removal of disputed materials by the information intermediary at the first request of the copyright holder. Therefore, the User Agreement should give the owner of the Internet service such an opportunity without prior approval and notification of the user.</p>
             </section>
 
-            {/* Section 7 */}
+            {/* Секция 7 */}
             <section id="section7" className={styles.section}>
                 <h2>7. Notices and Newsletter</h2>
                 <p>This provision of the Agreement is aimed at complying with the requirements to prevent SPAM.</p>
             </section>
 
-            {/* Section 8 */}
+            {/* Секция 8 */}
             <section id="section8" className={styles.section}>
                 <h2>8. Use of Electronic Signature</h2>
                 <p>This section includes the procedure for using a login and password or an email address as a simple electronic signature key. This condition is necessary to give legal force to all actions of the parties and to simplify possible document flow.</p>

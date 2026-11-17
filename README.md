@@ -108,7 +108,7 @@ frontend/
 │   ├── contexts/       # AuthContext
 │   ├── services/       # API-клиент (Axios)
 │   ├── styles/         # CSS Modules
-│   └── App.jsx
+│   └── App.tsx
 ├── package.json
 └── vite.config.js
 ```

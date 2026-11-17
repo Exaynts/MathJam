@@ -2,20 +2,45 @@ import React, { useState } from 'react';
 import api from '../../services/api';
 import styles from './StarRating.module.css';
 
-const StarRating = ({ courseId, initialRating, readonly, onRatingChange }) => {
-    const [hoverRating, setHoverRating] = useState(0);
-    const [currentRating, setCurrentRating] = useState(initialRating || 0);
-    const [loading, setLoading] = useState(false);
+// Описать пропсы для компонента рейтинга
+interface StarRatingProps {
+    courseId: number;
+    initialRating?: number | null;
+    readonly?: boolean;
+    onRatingChange?: (data: { userRating: number; avgRating: number }) => void;
+}
 
-    const handleRate = async (rating) => {
+/**
+ * Отрисовать интерактивный рейтинг в виде звезд.
+ */
+const StarRating = ({
+    courseId,
+    initialRating,
+    readonly = false,
+    onRatingChange
+}: StarRatingProps): React.JSX.Element => {
+    const [hoverRating, setHoverRating] = useState<number>(0);
+    const [currentRating, setCurrentRating] = useState<number>(initialRating || 0);
+    const [loading, setLoading] = useState<boolean>(false);
+
+    /**
+     * Отправить оценку на сервер.
+     */
+    const handleRate = async (rating: number): Promise<void> => {
         if (readonly || loading) return;
+
         setLoading(true);
         try {
-            const response = await api.post(`/courses/${courseId}/rate/`, { rating });
+            const response = await api.post<{ course_rating: number }>(`/courses/${courseId}/rate/`, { rating });
             const newAvg = response.data.course_rating;
+
             setCurrentRating(rating);
-            if (onRatingChange) onRatingChange({ userRating: rating, avgRating: newAvg });
-        } catch (err) {
+
+            // Вызвать колбэк, если он был передан
+            if (onRatingChange) {
+                onRatingChange({ userRating: rating, avgRating: newAvg });
+            }
+        } catch (err: any) {
             console.error(err);
             alert(err.response?.data?.error || 'Не удалось поставить оценку');
         } finally {

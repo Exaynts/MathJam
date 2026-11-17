@@ -4,28 +4,35 @@ import { useAuth } from '../../contexts/AuthContext';
 import api from '../../services/api';
 import styles from '../../styles/pages/PurchasedCoursesPage.module.css';
 
-const PurchasedCoursesPage = () => {
+/**
+ * Отрисовать страницу с купленными курсами.
+ */
+const PurchasedCoursesPage = (): React.JSX.Element => {
     const { isAuthenticated } = useAuth();
-    const [purchasedCourses, setPurchasedCourses] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-    const [movingId, setMovingId] = useState(null);
-    const [modalCourse, setModalCourse] = useState(null); // { id, name }
+    const [purchasedCourses, setPurchasedCourses] = useState<any[]>([]);
+    const [loading, setLoading] = useState<boolean>(true);
+    const [error, setError] = useState<string | null>(null);
+    const [movingId, setMovingId] = useState<number | null>(null);
+    const [modalCourse, setModalCourse] = useState<{ id: number, name: string } | null>(null);
 
     useEffect(() => {
         if (isAuthenticated) {
             fetchPurchasedCourses();
         }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isAuthenticated]);
 
-    const fetchPurchasedCourses = async () => {
+    /**
+     * Загрузить список купленных курсов.
+     */
+    const fetchPurchasedCourses = async (): Promise<void> => {
         setLoading(true);
         try {
-            const response = await api.get('/courses/purchased_courses/');
+            const response = await api.get<{ results: any[] }>('/courses/purchased_courses/');
             const data = response.data.results || response.data;
             setPurchasedCourses(data);
             setError(null);
-        } catch (err) {
+        } catch (err: any) {
             console.error(err);
             setError('Failed to load purchased courses');
         } finally {
@@ -33,15 +40,17 @@ const PurchasedCoursesPage = () => {
         }
     };
 
-    const handleMoveToRecycleBin = async () => {
+    /**
+     * Переместить курс в корзину.
+     */
+    const handleMoveToRecycleBin = async (): Promise<void> => {
         if (!modalCourse) return;
         const courseId = modalCourse.id;
         setMovingId(courseId);
         try {
             await api.post(`/courses/${courseId}/move_to_recycle_bin/`);
-            // Удаляем курс из списка купленных
             setPurchasedCourses(prev => prev.filter(item => item.course?.course_id !== courseId));
-        } catch (err) {
+        } catch (err: any) {
             console.error(err);
             alert('Error moving course to recycle bin');
         } finally {
@@ -50,11 +59,17 @@ const PurchasedCoursesPage = () => {
         }
     };
 
-    const openModal = (courseId, courseName) => {
+    /**
+     * Открыть модальное окно подтверждения.
+     */
+    const openModal = (courseId: number, courseName: string): void => {
         setModalCourse({ id: courseId, name: courseName });
     };
 
-    const closeModal = () => {
+    /**
+     * Закрыть модальное окно.
+     */
+    const closeModal = (): void => {
         setModalCourse(null);
     };
 
@@ -98,7 +113,7 @@ const PurchasedCoursesPage = () => {
             {/* Модальное окно подтверждения */}
             {modalCourse && (
                 <div className={styles.modalOverlay} onClick={closeModal}>
-                    <div className={styles.modalContent} onClick={e => e.stopPropagation()}>
+                    <div className={styles.modalContent} onClick={(e: React.MouseEvent<HTMLDivElement>) => e.stopPropagation()}>
                         <h3>Confirm move to Recycle Bin</h3>
                         <p>
                             Are you sure you want to move the course <strong>“{modalCourse.name}”</strong> to the Recycle Bin?

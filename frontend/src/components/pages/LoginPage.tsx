@@ -4,40 +4,40 @@ import { useAuth } from '../../contexts/AuthContext';
 import styles from '../../styles/pages/LoginPage.module.css';
 import AdBanner from '../common/AdBanner';
 
-const LoginPage = () => {
-    const [usernameOrEmail, setUsernameOrEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const [error, setError] = useState('');
-    const [loading, setLoading] = useState(false);
+/**
+ * Отрисовать страницу входа в систему.
+ */
+const LoginPage = (): React.JSX.Element => {
+    const [usernameOrEmail, setUsernameOrEmail] = useState<string>('');
+    const [password, setPassword] = useState<string>('');
+    const [error, setError] = useState<string>('');
+    const [loading, setLoading] = useState<boolean>(false);
+
     const { login } = useAuth();
     const navigate = useNavigate();
 
-    const [showLeftBanner, setShowLeftBanner] = useState(true);
-    const [showRightBanner, setShowRightBanner] = useState(true);
-    const hideLeft = () => setShowLeftBanner(false);
-    const hideRight = () => setShowRightBanner(false);
+    const [showLeftBanner, setShowLeftBanner] = useState<boolean>(true);
+    const [showRightBanner, setShowRightBanner] = useState<boolean>(true);
 
-    const handleSubmit = async (e) => {
+    const hideLeft = (): void => setShowLeftBanner(false);
+    const hideRight = (): void => setShowRightBanner(false);
+
+    /**
+     * Обработать отправку формы входа.
+     */
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>): Promise<void> => {
         e.preventDefault();
         setError('');
         setLoading(true);
+
         const result = await login(usernameOrEmail, password);
         setLoading(false);
+
         if (result.success) {
             navigate('/');
         } else {
-            setError(result.error);
+            setError(result.error || 'Login failed');
         }
-    };
-
-    const showForgotPassword = (e) => {
-        e.preventDefault();
-        alert('Функция восстановления пароля будет доступна позже');
-    };
-
-    const showForgotLogin = (e) => {
-        e.preventDefault();
-        alert('Функция восстановления логина будет доступна позже');
     };
 
     return (
@@ -59,7 +59,7 @@ const LoginPage = () => {
                             className={styles.textInput}
                             placeholder="Enter your username or email"
                             value={usernameOrEmail}
-                            onChange={(e) => setUsernameOrEmail(e.target.value)}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setUsernameOrEmail(e.target.value)}
                             required
                         />
                     </div>
@@ -73,20 +73,11 @@ const LoginPage = () => {
                             className={styles.textInput}
                             placeholder="Enter your password"
                             value={password}
-                            onChange={(e) => setPassword(e.target.value)}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
                             required
                         />
                     </div>
-                    {/* // Если пригодится смена пароля или логина
-                    <div className={styles.forgotLinks}>
-                        <a href="#" className={styles.forgotLink} onClick={showForgotPassword}>
-                            forgot password?
-                        </a>
-                        <a href="#" className={styles.forgotLink} onClick={showForgotLogin}>
-                            forgot login?
-                        </a>
-                    </div>
-                    */}
+
                     <button type="submit" className={styles.signInButton} disabled={loading}>
                         {loading ? 'Signing in...' : 'Sign in'}
                     </button>

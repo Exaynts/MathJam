@@ -3,8 +3,28 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import styles from '../../styles/pages/RegisterPage.module.css';
 
-const RegisterPage = () => {
-    const [formData, setFormData] = useState({
+// Описать структуру данных формы
+interface RegisterFormData {
+    nickname: string;
+    email: string;
+    password: string;
+    password2: string;
+    first_name: string;
+    last_name: string;
+    phone_number: string;
+    date_of_birth: string;
+    sex: string;
+    math_level: string;
+}
+
+// Описать структуру ошибок (ключи совпадают с полями формы)
+type FieldErrors = Partial<Record<keyof RegisterFormData, string>>;
+
+/**
+ * Отрисовать страницу регистрации нового пользователя.
+ */
+const RegisterPage = (): React.JSX.Element => {
+    const [formData, setFormData] = useState<RegisterFormData>({
         nickname: '',
         email: '',
         password: '',
@@ -16,35 +36,33 @@ const RegisterPage = () => {
         sex: '',
         math_level: ''
     });
-    const [error, setError] = useState('');
-    const [fieldErrors, setFieldErrors] = useState({});
-    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState<string>('');
+    const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+    const [loading, setLoading] = useState<boolean>(false);
+
     const { register } = useAuth();
     const navigate = useNavigate();
 
-    // Список полей в порядке их появления в форме — для поиска первого ошибочного поля
-    const FIELD_ORDER = [
+    // Определить порядок полей для поиска первого ошибочного поля
+    const FIELD_ORDER: (keyof RegisterFormData)[] = [
         'nickname', 'password', 'password2', 'email', 'phone_number',
         'first_name', 'last_name', 'date_of_birth', 'sex', 'math_level'
     ];
 
     /**
      * Прокрутить страницу к указанному полю и поставить в него фокус.
-     * scroll-margin-top в CSS не даст хедеру перекрыть поле.
      */
-    const scrollToField = (fieldName) => {
+    const scrollToField = (fieldName: string): void => {
         const el = document.getElementById(fieldName);
         if (!el) return;
         el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        // preventScroll: true — чтобы браузер не «дёрнул» страницу повторно
         setTimeout(() => el.focus({ preventScroll: true }), 350);
     };
 
     /**
-     * Найти первое поле с ошибкой (по порядку в форме) и прокрутить к нему.
-     * Если ошибок по полям нет, но есть общая ошибка — прокрутить к началу страницы.
+     * Найти первое поле с ошибкой и прокрутить к нему.
      */
-    const scrollToFirstError = (errors, generalError) => {
+    const scrollToFirstError = (errors: FieldErrors, generalError: string): void => {
         const firstErrorField = FIELD_ORDER.find((name) => errors[name]);
         if (firstErrorField) {
             scrollToField(firstErrorField);
@@ -53,26 +71,30 @@ const RegisterPage = () => {
         }
     };
 
-    // При изменении fieldErrors или error — прокрутить к нужному месту
     useEffect(() => {
         scrollToFirstError(fieldErrors, error);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [fieldErrors, error]);
 
-    const handleChange = (e) => {
+    /**
+     * Обработать изменение полей формы.
+     */
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>): void => {
         const { name, value } = e.target;
         setFormData(prev => ({ ...prev, [name]: value }));
-        if (fieldErrors[name]) {
+        if (fieldErrors[name as keyof RegisterFormData]) {
             setFieldErrors(prev => ({ ...prev, [name]: '' }));
         }
     };
 
-    const handleSubmit = async (e) => {
+    /**
+     * Обработать отправку формы регистрации.
+     */
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>): Promise<void> => {
         e.preventDefault();
         setError('');
         setFieldErrors({});
 
-        // Клиентская валидация
         if (formData.password.length < 8) {
             setFieldErrors({ password: 'Password must be at least 8 characters' });
             return;
@@ -89,11 +111,11 @@ const RegisterPage = () => {
         if (result.success) {
             navigate('/');
         } else {
-            if (typeof result.error === 'object') {
+            if (typeof result.error === 'object' && result.error !== null) {
                 setFieldErrors(result.error);
                 setError('Please correct the errors in the form');
             } else {
-                setError(result.error);
+                setError(result.error || 'Registration failed');
             }
         }
     };

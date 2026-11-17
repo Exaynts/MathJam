@@ -3,7 +3,7 @@
 <html lang="en">
 
 <head>
-    <title>Code coverage report for components/courses/CourseCard.jsx</title>
+    <title>Code coverage report for components/courses/CourseCard.tsx</title>
     <meta charset="utf-8" />
     <link rel="stylesheet" href="../../prettify.css" />
     <link rel="stylesheet" href="../../base.css" />
@@ -19,7 +19,7 @@
 <body>
 <div class='wrapper'>
     <div class='pad1'>
-        <h1><a href="../../index.html">All files</a> / <a href="index.html">components/courses</a> CourseCard.jsx</h1>
+        <h1><a href="../../index.html">All files</a> / <a href="index.html">components/courses</a> CourseCard.tsx</h1>
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
@@ -30,9 +30,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">81.25% </span>
+                <span class="strong">68.75% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>13/16</span>
+                <span class='fraction'>11/16</span>
             </div>
         
             
@@ -126,13 +126,33 @@
 <a name='L61'></a><a href='#L61'>61</a>
 <a name='L62'></a><a href='#L62'>62</a>
 <a name='L63'></a><a href='#L63'>63</a>
-<a name='L64'></a><a href='#L64'>64</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
@@ -192,20 +212,30 @@
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import React from 'react';
 import { Link } from 'react-router-dom';
 import styles from './CourseCard.module.css';
+import { Course } from '../../types';
 &nbsp;
-const CourseCard = ({ course }) =&gt; {
+interface CourseCardProps {
+    course: Course;
+}
+&nbsp;
+/**
+ * Отрисовать карточку курса в каталоге.
+ */
+const CourseCard = ({ course }: CourseCardProps): React.JSX.Element =&gt; {
     const discountedPrice = course.discounted_price || <span class="branch-1 cbranch-no" title="branch not covered" >course.price;</span>
     const hasDiscount = course.discount &amp;&amp; course.discount &gt; 0;
 &nbsp;
-    // форматировать цену (2 знака после запятой, убрать лишние нули)
-    const formatPrice = (price) =&gt; {
+    /**
+     * Отформатировать цену (2 знака после запятой, убрать лишние нули).
+     */
+    const formatPrice = (price: number | string): string =&gt; {
         const num = Number(price);
         return num % 1 === 0 ? num.toFixed(0) : <span class="branch-1 cbranch-no" title="branch not covered" >num.toFixed(2);</span>
     };
 &nbsp;
     const formattedPrice = formatPrice(course.price);
     const formattedDiscountedPrice = formatPrice(discountedPrice);
-    const formattedRating = Number(course.rating || 0).toFixed(1);
+    const formattedRating = Number(course.rating || <span class="branch-1 cbranch-no" title="branch not covered" >0)</span>.toFixed(1);
 &nbsp;
     return (
         &lt;div className={styles.courseCard}&gt;
@@ -230,7 +260,7 @@ const CourseCard = ({ course }) =&gt; {
                 &lt;/div&gt;
                 &lt;div className={styles.cardBody}&gt;
                     &lt;p className={styles.description}&gt;
-                        {course.description || 'No description'}
+                        {course.description || <span class="branch-1 cbranch-no" title="branch not covered" >'No description'}</span>
                     &lt;/p&gt;
                     {course.image &amp;&amp; (
                         &lt;div className={styles.imageWrapper}&gt;
@@ -259,7 +289,7 @@ export default CourseCard;</pre></td></tr></table></pre>
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-05-31T13:34:58.064Z
+                at 2026-11-17T16:15:15.535Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

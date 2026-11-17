@@ -1,15 +1,33 @@
 import React, { useState, useEffect } from 'react';
 import styles from '../../styles/pages/FAQPage.module.css';
 
-const FAQPage = () => {
-    const [activeCategory, setActiveCategory] = useState('all');
-    const [openSections, setOpenSections] = useState({});
-    const [openQuestions, setOpenQuestions] = useState({});
-    const [searchTerm, setSearchTerm] = useState('');
-    const [filteredResults, setFilteredResults] = useState({});
+// Описать интерфейс для одного вопроса
+interface FAQItem {
+    question: string;
+    answer: string;
+}
 
-    // Данные FAQ (статические, можно вынести в отдельный файл)
-    const faqData = [
+// Описать интерфейс для секции с вопросами
+interface FAQSection {
+    category: string;
+    title: string;
+    icon: string;
+    items: FAQItem[];
+    id?: string;
+}
+
+/**
+ * Отрисовать страницу с часто задаваемыми вопросами.
+ */
+const FAQPage = (): React.JSX.Element => {
+    const [activeCategory, setActiveCategory] = useState<string>('all');
+    const [openSections, setOpenSections] = useState<Record<string, boolean>>({});
+    const [openQuestions, setOpenQuestions] = useState<Record<string, boolean>>({});
+    const [searchTerm, setSearchTerm] = useState<string>('');
+    const [filteredResults, setFilteredResults] = useState<Record<string, FAQItem[]>>({});
+
+    // Данные FAQ
+    const faqData: FAQSection[] = [
         {
             category: 'courses',
             title: 'Courses and Teachers',
@@ -102,13 +120,12 @@ const FAQPage = () => {
                 }
             ]
         }
-
     ];
 
-    // Инициализация состояний открытых секций и вопросов
+    // Инициализировать состояния открытых секций и вопросов
     useEffect(() => {
-        const initialOpenSections = {};
-        const initialOpenQuestions = {};
+        const initialOpenSections: Record<string, boolean> = {};
+        const initialOpenQuestions: Record<string, boolean> = {};
         faqData.forEach(section => {
             initialOpenSections[section.category] = false;
             section.items.forEach((_, idx) => {
@@ -119,14 +136,14 @@ const FAQPage = () => {
         setOpenQuestions(initialOpenQuestions);
     }, []);
 
-    // Фильтрация по поиску и категории
+    // Отфильтровать по поиску
     useEffect(() => {
         if (!searchTerm.trim()) {
             setFilteredResults({});
             return;
         }
         const term = searchTerm.toLowerCase();
-        const filtered = {};
+        const filtered: Record<string, FAQItem[]> = {};
         faqData.forEach(section => {
             const matchingItems = section.items.filter(item =>
                 item.question.toLowerCase().includes(term) ||
@@ -139,24 +156,32 @@ const FAQPage = () => {
         setFilteredResults(filtered);
     }, [searchTerm]);
 
-    const toggleSection = (category) => {
+    /**
+     * Переключить видимость секции.
+     */
+    const toggleSection = (category: string): void => {
         setOpenSections(prev => ({ ...prev, [category]: !prev[category] }));
     };
 
-    const toggleQuestion = (category, idx) => {
+    /**
+     * Переключить видимость вопроса.
+     */
+    const toggleQuestion = (category: string, idx: number): void => {
         const key = `${category}-${idx}`;
         setOpenQuestions(prev => ({ ...prev, [key]: !prev[key] }));
     };
 
-    const handleCategoryClick = (category) => {
+    /**
+     * Обработать клик по категории.
+     */
+    const handleCategoryClick = (category: string): void => {
         setActiveCategory(category);
         setSearchTerm('');
         setFilteredResults({});
     };
 
-    const getVisibleCategories = () => {
+    const getVisibleCategories = (): string[] => {
         if (searchTerm.trim()) {
-            // При поиске показываем только категории, где есть совпадения
             return Object.keys(filteredResults);
         }
         return activeCategory === 'all'
@@ -164,7 +189,7 @@ const FAQPage = () => {
             : [activeCategory];
     };
 
-    const getVisibleQuestions = (section) => {
+    const getVisibleQuestions = (section: FAQSection): FAQItem[] => {
         if (searchTerm.trim()) {
             return filteredResults[section.category] || [];
         }
@@ -177,19 +202,19 @@ const FAQPage = () => {
         <div className={styles.faqContainer}>
             <h1 className={styles.title}>Frequently Asked Questions (FAQ)</h1>
 
-            {/* Search */}
+            {/* Поиск */}
             <div className={styles.searchContainer}>
                 <input
                     type="text"
                     placeholder="Type your question or keyword..."
                     value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSearchTerm(e.target.value)}
                     className={styles.searchInput}
                 />
                 <i className={`fas fa-search ${styles.searchIcon}`}></i>
             </div>
 
-            {/* Category tabs */}
+            {/* Вкладки категорий */}
             <div className={styles.categories}>
                 <button
                     className={`${styles.categoryBtn} ${activeCategory === 'all' ? styles.active : ''}`}
@@ -229,13 +254,14 @@ const FAQPage = () => {
                 </button>
             </div>
 
-            {/* FAQ sections */}
+            {/* Секции FAQ */}
             <div className={styles.faqSections}>
                 {faqData.map(section => {
                     if (!visibleCategories.includes(section.category)) return null;
                     const visibleQuestions = getVisibleQuestions(section);
                     if (visibleQuestions.length === 0) return null;
                     const isSectionOpen = openSections[section.category];
+
                     return (
                         <div key={section.category} className={styles.faqSection}>
                             <div
@@ -287,7 +313,7 @@ const FAQPage = () => {
                 )}
             </div>
 
-            {/* Support link */}
+            {/* Ссылка на поддержку */}
             <div className={styles.supportLink}>
                 <p>
                     <span>Didn't find an answer to your question? </span>

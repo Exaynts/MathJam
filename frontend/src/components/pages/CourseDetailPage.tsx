@@ -2,12 +2,15 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import api from '../../services/api';
-import ConfirmationModal from '../../components/common/ConfirmationModal';
-import StarRating from '../../components/common/StarRating';
+import ConfirmationModal from '../common/ConfirmationModal';
+import StarRating from '../common/StarRating';
+import { Course } from '../../types';
 import styles from '../../styles/pages/CourseDetailPage.module.css';
 
-// Иконка корзины (SVG)
-const TrashIcon = () => (
+/**
+ * Отрисовать иконку корзины (SVG).
+ */
+const TrashIcon = (): React.JSX.Element => (
     <svg className={styles.trashIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M3 6h18" />
         <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
@@ -17,33 +20,41 @@ const TrashIcon = () => (
     </svg>
 );
 
-const CourseDetailPage = () => {
-    const { id } = useParams();   // ← id курса из URL
+/**
+ * Отрисовать страницу с детальной информацией о курсе.
+ */
+const CourseDetailPage = (): React.JSX.Element | null => {
+    const { id } = useParams<{ id: string }>();
     const navigate = useNavigate();
     const { isAuthenticated, user } = useAuth();
-    const [course, setCourse] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-    const [isSaved, setIsSaved] = useState(false);
-    const [isPurchased, setIsPurchased] = useState(false);
-    const [progress, setProgress] = useState(0);
-    const [completedLessons, setCompletedLessons] = useState([]);
-    const [actionLoading, setActionLoading] = useState(false);
-    const [showPurchaseModal, setShowPurchaseModal] = useState(false);
-    const [showDeleteModal, setShowDeleteModal] = useState(false);
-    const [userRating, setUserRating] = useState(null);
+
+    const [course, setCourse] = useState<Course | null>(null);
+    const [loading, setLoading] = useState<boolean>(true);
+    const [error, setError] = useState<string | null>(null);
+    const [isSaved, setIsSaved] = useState<boolean>(false);
+    const [isPurchased, setIsPurchased] = useState<boolean>(false);
+    const [progress, setProgress] = useState<number>(0);
+    const [completedLessons, setCompletedLessons] = useState<number[]>([]);
+    const [actionLoading, setActionLoading] = useState<boolean>(false);
+    const [showPurchaseModal, setShowPurchaseModal] = useState<boolean>(false);
+    const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false);
+    const [userRating, setUserRating] = useState<number | null>(null);
 
     useEffect(() => {
         fetchCourseDetails();
         if (isAuthenticated) {
             fetchUserStatus();
         }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [id, isAuthenticated]);
 
-    const fetchCourseDetails = async () => {
+    /**
+     * Загрузить детали курса.
+     */
+    const fetchCourseDetails = async (): Promise<void> => {
         setLoading(true);
         try {
-            const response = await api.get(`/courses/${id}/`);
+            const response = await api.get<Course>(`/courses/${id}/`);
             const courseData = response.data;
             setCourse(courseData);
             setError(null);
@@ -51,9 +62,8 @@ const CourseDetailPage = () => {
             // Если пользователь является автором курса – редирект на редактирование
             if (isAuthenticated && user && courseData.created_by_id === user.id) {
                 navigate(`/edit-course/${id}`, { replace: true });
-                return;
             }
-        } catch (err) {
+        } catch (err: any) {
             console.error(err);
             setError('Failed to load course');
         } finally {
@@ -61,23 +71,26 @@ const CourseDetailPage = () => {
         }
     };
 
-    const fetchUserStatus = async () => {
+    /**
+     * Загрузить статус пользователя относительно курса (куплен, сохранен, оценен).
+     */
+    const fetchUserStatus = async (): Promise<void> => {
         try {
-            const savedRes = await api.get('/courses/saved_courses/');
-            const savedCourses = savedRes.data.results || savedRes.data;
-            const isCourseSaved = savedCourses.some(item => item.course?.course_id === parseInt(id));
+            const savedRes = await api.get<{ results: any[] }>('/courses/saved_courses/');
+            const savedCourses = savedRes.data.results || [];
+            const isCourseSaved = savedCourses.some(item => item.course?.course_id === parseInt(id as string));
             setIsSaved(isCourseSaved);
 
-            const purchasedRes = await api.get('/courses/my_courses/');
-            const purchasedCourses = purchasedRes.data.results || purchasedRes.data;
-            const purchased = purchasedCourses.find(item => item.course?.course_id === parseInt(id));
+            const purchasedRes = await api.get<{ results: any[] }>('/courses/my_courses/');
+            const purchasedCourses = purchasedRes.data.results || [];
+            const purchased = purchasedCourses.find(item => item.course?.course_id === parseInt(id as string));
 
             if (purchased) {
                 setIsPurchased(true);
                 setProgress(purchased.progress || 0);
-                const progressRes = await api.get('/lesson-progress/my-progress/');
+                const progressRes = await api.get<any[]>('/lesson-progress/my-progress/');
                 const progressData = progressRes.data;
-                const courseProgress = progressData.find(p => p.course_id === parseInt(id));
+                const courseProgress = progressData.find(p => p.course_id === parseInt(id as string));
                 if (courseProgress) {
                     setCompletedLessons(courseProgress.completed_lessons || []);
                 }
@@ -85,19 +98,21 @@ const CourseDetailPage = () => {
                 setIsPurchased(false);
             }
 
-            // Получить оценку пользователя (если есть)
             try {
-                const ratingRes = await api.get(`/courses/${id}/my-rating/`);
+                const ratingRes = await api.get<{ rating: number | null }>(`/courses/${id}/my-rating/`);
                 setUserRating(ratingRes.data.rating);
             } catch (err) {
                 console.error('Failed to load user rating', err);
             }
-        } catch (err) {
+        } catch (err: any) {
             console.error('Error loading user status:', err);
         }
     };
 
-    const handlePurchaseConfirm = async () => {
+    /**
+     * Обработать покупку курса.
+     */
+    const handlePurchaseConfirm = async (): Promise<void> => {
         setActionLoading(true);
         try {
             await api.post(`/courses/${id}/purchase/`);
@@ -105,7 +120,7 @@ const CourseDetailPage = () => {
             setProgress(0);
             alert('The course has been successfully purchased!');
             await fetchUserStatus();
-        } catch (err) {
+        } catch (err: any) {
             console.error(err);
             alert('Error when purchasing course');
         } finally {
@@ -114,14 +129,17 @@ const CourseDetailPage = () => {
         }
     };
 
-    const handleDeleteCourse = async () => {
+    /**
+     * Обработать перемещение курса в корзину.
+     */
+    const handleDeleteCourse = async (): Promise<void> => {
         setActionLoading(true);
         try {
             await api.post(`/courses/${id}/move_to_recycle_bin/`);
             setIsPurchased(false);
             alert('Course moved to recycle bin');
             navigate('/courses');
-        } catch (err) {
+        } catch (err: any) {
             console.error(err);
             alert('Error moving course to bin');
         } finally {
@@ -130,7 +148,10 @@ const CourseDetailPage = () => {
         }
     };
 
-    const handleSaveToggle = async () => {
+    /**
+     * Переключить состояние избранного.
+     */
+    const handleSaveToggle = async (): Promise<void> => {
         if (!isAuthenticated) {
             navigate('/login');
             return;
@@ -144,7 +165,7 @@ const CourseDetailPage = () => {
                 await api.post(`/courses/${id}/save/`);
                 setIsSaved(true);
             }
-        } catch (err) {
+        } catch (err: any) {
             console.error(err);
             alert('Error saving course');
         } finally {
@@ -152,7 +173,10 @@ const CourseDetailPage = () => {
         }
     };
 
-    const handleContinue = () => {
+    /**
+     * Перейти к первому непройденному уроку.
+     */
+    const handleContinue = (): void => {
         if (course && course.lessons && course.lessons.length) {
             const firstIncomplete = course.lessons.find(lesson => !completedLessons.includes(lesson.lesson_id));
             if (firstIncomplete) {
@@ -163,7 +187,10 @@ const CourseDetailPage = () => {
         }
     };
 
-    const handleBuyClick = () => {
+    /**
+     * Обработать клик по кнопке "Купить".
+     */
+    const handleBuyClick = (): void => {
         if (!isAuthenticated) {
             navigate('/login');
             return;
@@ -171,7 +198,10 @@ const CourseDetailPage = () => {
         setShowPurchaseModal(true);
     };
 
-    const formatPrice = (price) => {
+    /**
+     * Отформатировать цену.
+     */
+    const formatPrice = (price: number | string): string => {
         const num = Number(price);
         return num % 1 === 0 ? num.toFixed(0) : num.toFixed(2);
     };
@@ -201,7 +231,7 @@ const CourseDetailPage = () => {
                         <span className={styles.category}>
                             Category: <Link to={`/courses?category=${course.category?.slug}`}>{course.category?.title}</Link>
                         </span>
-                        <span className={styles.author}>Author: {course.author || course.author_name || 'MathJam'}</span>
+                        <span className={styles.author}>Author: {course.author_name || 'MathJam'}</span>
                     </div>
                 </div>
                 <div className={styles.headerRight}>
@@ -278,13 +308,13 @@ const CourseDetailPage = () => {
 
             {isPurchased && (
                 <div className={styles.ratingSection}>
-                    <div className={styles.ratingLabel}>Your course raring:</div>
+                    <div className={styles.ratingLabel}>Your course rating:</div>
                     <StarRating
                         courseId={course.course_id}
                         initialRating={userRating}
                         readonly={false}
-                        onRatingChange={(data) => {
-                            setCourse(prev => ({ ...prev, rating: data.avgRating }));
+                        onRatingChange={(data: { userRating: number; avgRating: number }) => {
+                            setCourse(prev => prev ? { ...prev, rating: data.avgRating } : null);
                             setUserRating(data.userRating);
                         }}
                     />
