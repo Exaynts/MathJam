@@ -8,20 +8,23 @@ body {
 
 .main {
   position: relative;
-  flex-direction: column;
   flex: 1;
+  flex-direction: column;
   min-height: calc(100vh - 80px - 200px);
   margin-top: 80px;
 }
 
 .main::before {
-  content: "";
   position: absolute;
-  top: 0; right: 0; bottom: 0; left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: -1;
-  opacity: 0.3;
+  content: "";
   background-image: url("/images/math_bg.PNG");
   background-repeat: repeat;
   background-position: top;
   background-size: contain;
+  opacity: 0.3;
 }

@@ -1,14 +1,14 @@
 .container {
     max-width: 1200px;
-    margin: 0 auto;
     padding: 20px;
+    margin: 0 auto;
 }
 
 .title {
-    font-size: 2rem;
     margin-bottom: 30px;
-    text-align: center;
+    font-size: 2rem;
     color: #000;
+    text-align: center;
 }
 
 .coursesGrid {
@@ -18,51 +18,58 @@
 }
 
 .courseCard {
+    padding: 20px;
     background: white;
     border: 2px solid #eee;
     border-radius: 20px;
-    padding: 20px;
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .courseCard:hover {
-    transform: translateY(-4px);
     box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transform: translateY(-4px);
 }
 
 .cardLink {
-    text-decoration: none;
-    color: inherit;
     display: block;
+    color: inherit;
+    text-decoration: none;
 }
 
 .courseName {
-    font-size: 1.2rem;
     margin: 0 0 10px;
+    font-size: 1.2rem;
     color: #000;
 }
 
-.coursePrice {
-    color: var(--brandColor);
-    font-weight: bold;
+.courseAuthor {
     margin: 0 0 5px;
+    font-size: 0.8rem;
+    color: #666;
 }
 
 .courseRating {
-    color: #ffd700;
     margin: 0;
+    color: #ffd700;
+}
+
+.courseImage {
+    flex: 1;
+    max-width: 80%;
+    height: auto;
+    border-radius: 20px;
 }
 
 .recycleButton {
+    width: 100%;
+    padding: 8px 16px;
     margin-top: 15px;
-    background: var(--brandColor08);
     color: white;
+    cursor: pointer;
+    background: var(--brandColor08);
     border: none;
     border-radius: 30px;
-    padding: 8px 16px;
-    cursor: pointer;
     transition: background 0.2s;
-    width: 100%;
 }
 
 .recycleButton:hover {
@@ -70,37 +77,37 @@
 }
 
 .recycleButton:disabled {
-    opacity: 0.6;
     cursor: not-allowed;
+    opacity: 0.6;
 }
 
 .loading, .error, .empty, .message {
-    text-align: center;
     padding: 40px;
     font-size: 1.2rem;
+    text-align: center;
 }
 
 /* Модальное окно */
 .modalOverlay {
     position: fixed;
     top: 0;
-    left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(0, 0, 0, 0.6);
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    left: 0;
     z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.6);
 }
 
 .modalContent {
+    width: 90%;
+    max-width: 450px;
+    padding: 30px;
+    text-align: center;
     background: white;
     border-radius: 20px;
-    padding: 30px;
-    max-width: 450px;
-    width: 90%;
-    text-align: center;
     box-shadow: 0 20px 30px rgba(0,0,0,0.2);
 }
 
@@ -119,19 +126,19 @@
 
 .modalButtons {
     display: flex;
-    justify-content: center;
     gap: 15px;
+    justify-content: center;
     margin-top: 20px;
 }
 
 .confirmBtn {
-    background: var(--brandColor08);
+    padding: 10px 20px;
+    font-weight: bold;
     color: white;
+    cursor: pointer;
+    background: var(--brandColor08);
     border: none;
     border-radius: 30px;
-    padding: 10px 20px;
-    cursor: pointer;
-    font-weight: bold;
     transition: background 0.2s;
 }
 
@@ -140,13 +147,13 @@
 }
 
 .cancelBtn {
-    background: #ccc;
+    padding: 10px 20px;
+    font-weight: bold;
     color: #333;
+    cursor: pointer;
+    background: #ccc;
     border: none;
     border-radius: 30px;
-    padding: 10px 20px;
-    cursor: pointer;
-    font-weight: bold;
     transition: background 0.2s;
 }
 

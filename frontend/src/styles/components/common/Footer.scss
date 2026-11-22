@@ -1,0 +1,160 @@
+// Явно импортировать переменные и миксины
+@use '../../abstracts/variables' as *;
+@use '../../abstracts/mixins' as *;
+
+// Стилизовать подвал сайта (красный фон, белый текст — как в оригинале)
+.footer {
+  position: relative;
+  width: 100%;
+  padding: 40px 0 20px;
+  color: black;
+  background-color: $color-brand;
+  border-top: 2px solid $color-text-default;
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    max-width: 1000px;
+    padding: 0 20px;
+    margin: 0 auto;
+
+    @include respond-to('tablet') {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
+  &__column {
+    flex: 1;
+    min-width: 250px;
+    text-align: left;
+
+    @include respond-to('tablet') {
+      min-width: 100%;
+      text-align: center;
+    }
+  }
+
+  &__title {
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    font-size: $font-size-h3;
+    font-weight: 700;
+    color: black;
+    border-bottom: 2px solid $color-brand-light;
+
+    @include respond-to('tablet') {
+      font-size: 28px;
+    }
+  }
+
+  &__list {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  &__item {
+    margin-bottom: 10px;
+    font-size: $font-size-body;
+    color: $color-neutral;
+  }
+
+  &__link {
+    color: $color-neutral;
+    text-decoration: none;
+    transition: color 0.5s ease;
+
+    &:hover {
+      color: $color-brand-light;
+      text-decoration: underline;
+    }
+  }
+
+  // Стилизовать слоган (по центру, крупный)
+  &__slogan {
+    padding: 10px 0 5px;
+    font-size: 30px;
+    font-weight: 700;
+    color: $color-text-default; // Чёрный текст на красном фоне для контраста
+    text-align: center;
+
+    p {
+      margin: 0;
+    }
+
+    @include respond-to('tablet') {
+      font-size: 24px;
+    }
+
+    @include respond-to('mobile') {
+      font-size: 20px;
+    }
+  }
+
+  // Стилизовать нижнюю полосу (розовый фон, чёрный текст)
+  &__bottom {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 0;
+    margin: 0 auto;
+    font-size: 24px;
+    color: $color-text-default;
+    text-align: center;
+    background-color: $color-brand-light;
+
+    @include respond-to('mobile') {
+      font-size: 20px;
+    }
+  }
+
+  &__copyright {
+    margin: 0;
+    font-size: 24px;
+    color: $color-text-default;
+
+    @include respond-to('mobile') {
+      font-size: 20px;
+    }
+  }
+
+  // Стилизовать кнопку языка (абсолютное позиционирование — как в оригинале)
+  &__lang-btn {
+    position: absolute;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 40px;
+    padding: 10px;
+    font-family: $font-main;
+    font-size: 20px;
+    font-weight: 700;
+    color: $color-text-default;
+    text-align: center;
+    cursor: pointer;
+    background-color: $color-brand-light;
+    border: 2px solid $color-text-default;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: $color-text-default;
+      background-color: rgba(0, 0, 0, 0.2);
+      transform: scale(1.1);
+    }
+
+    @include respond-to('tablet') {
+      position: static;
+      margin: 20px auto 0;
+    }
+  }
+}

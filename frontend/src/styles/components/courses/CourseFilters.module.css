@@ -1,21 +1,21 @@
 .filtersSidebar {
     width: 280px;
-    background: #fff;
-    border-radius: 24px;
     padding: 20px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    border: 1px solid #eee;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
 .title {
-    font-size: 1.8rem;
-    font-weight: 700;
-    margin: 0 0 20px 0;
-    color: #f55;
-    border-bottom: 2px solid #f88;
     display: inline-block;
     padding-bottom: 6px;
+    margin: 0 0 20px 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #f55;
+    border-bottom: 2px solid #f88;
 }
 
 .filterGroup {
@@ -23,9 +23,9 @@
 }
 
 .groupTitle {
+    margin: 0 0 12px 0;
     font-size: 1.2rem;
     font-weight: 600;
-    margin: 0 0 12px 0;
     color: #333;
 }
 
@@ -37,8 +37,8 @@
 
 .checkboxLabel {
     display: flex;
-    align-items: center;
     gap: 8px;
+    align-items: center;
     font-size: 0.95rem;
     color: #444;
     cursor: pointer;
@@ -55,25 +55,25 @@
 
 .rangeGroup {
     display: flex;
-    align-items: center;
     gap: 10px;
+    align-items: center;
 }
 .rangeInput {
     flex: 1;
     padding: 8px 10px;
+    font-size: 0.9rem;
     border: 1px solid #ddd;
     border-radius: 16px;
-    font-size: 0.9rem;
     transition: border 0.2s;
 }
 .rangeInput:focus {
-    border-color: #f55;
     outline: none;
+    border-color: #f55;
     box-shadow: 0 0 0 2px rgba(255, 85, 85, 0.2);
 }
 .rangeSeparator {
-    color: #999;
     font-weight: 500;
+    color: #999;
 }
 
 .radioGroup {
@@ -83,8 +83,8 @@
 }
 .radioLabel {
     display: flex;
-    align-items: center;
     gap: 8px;
+    align-items: center;
     font-size: 0.95rem;
     color: #444;
     cursor: pointer;
@@ -92,14 +92,14 @@
 .radioLabel input {
     width: 16px;
     height: 16px;
-    cursor: pointer;
     accent-color: #f55;
+    cursor: pointer;
 }
 
 .hint {
     font-size: 0.85rem;
-    color: #aaa;
     font-style: italic;
+    color: #aaa;
 }
 
 .buttonsGroup {
@@ -110,24 +110,24 @@
 .applyBtn, .resetBtn {
     flex: 1;
     padding: 10px 0;
-    border-radius: 40px;
-    font-weight: 600;
     font-size: 0.9rem;
+    font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s;
     border: none;
+    border-radius: 40px;
+    transition: all 0.2s;
 }
 .applyBtn {
-    background: #f55;
     color: white;
+    background: #f55;
 }
 .applyBtn:hover {
     background: #e44;
     transform: translateY(-2px);
 }
 .resetBtn {
-    background: #f0f0f0;
     color: #333;
+    background: #f0f0f0;
 }
 .resetBtn:hover {
     background: #e0e0e0;
@@ -136,17 +136,17 @@
 
 /* Разделители */
 .divider {
-    margin: 20px 0;
-    border: none;
     height: 1px;
+    margin: 20px 0;
     background-color: #e0e0e0;
+    border: none;
 }
 
 /* Исправление вылезания полей */
 .rangeInput {
     box-sizing: border-box;
-    max-width: calc(50% - 12px);
     min-width: 0;
+    max-width: calc(50% - 12px);
 }
 
 /* Глобальное box-sizing для сайдбара */

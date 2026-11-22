@@ -1,0 +1,135 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.footer {
+  padding: 40px 0 20px;
+  margin-top: 60px;
+  background-color: $color-brand-light;
+
+  &__inner {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    padding: 0 20px;
+    margin: 0 auto;
+
+    @include respond-to('tablet') {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+  }
+
+  &__column {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  &__title {
+    margin-bottom: 10px;
+    font-size: $font-size-h3;
+    font-weight: 700;
+    color: $color-text-default;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  &__item {
+    font-size: $font-size-body;
+    color: $color-text-default;
+  }
+
+  &__link {
+    color: $color-text-default;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $color-brand-shaded;
+      text-decoration: underline;
+    }
+  }
+
+  &__button {
+    display: inline-block;
+    padding: 8px 16px;
+    font-size: $font-size-body;
+    color: $color-text-default;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    background-color: transparent;
+    border: $border-thin solid $color-text-default;
+    border-radius: $radius-sm;
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: $color-neutral;
+      background-color: $color-brand;
+      border-color: $color-brand;
+    }
+  }
+
+  &__contact-item {
+    font-size: $font-size-body;
+    line-height: 1.6;
+    color: $color-text-default;
+
+    a {
+      color: $color-text-default;
+      text-decoration: none;
+
+      &:hover {
+        color: $color-brand-shaded;
+        text-decoration: underline;
+      }
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    padding: 20px 20px 0;
+    margin: 30px auto 0;
+    border-top: $border-thin solid $color-brand-shaded;
+
+    @include respond-to('tablet') {
+      flex-direction: column;
+      gap: 15px;
+      text-align: center;
+    }
+  }
+
+  &__copyright {
+    margin: 0;
+    font-size: $font-size-small;
+    color: $color-text-default;
+  }
+
+  &__lang-btn {
+    padding: 8px 16px;
+    font-size: $font-size-body;
+    color: $color-text-default;
+    cursor: pointer;
+    background-color: transparent;
+    border: $border-thin solid $color-text-default;
+    border-radius: $radius-sm;
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: $color-neutral;
+      background-color: $color-brand;
+      border-color: $color-brand;
+    }
+  }
+}

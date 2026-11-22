@@ -1,14 +1,14 @@
 .container {
     max-width: 1200px;
-    margin: 0 auto;
     padding: 20px;
+    margin: 0 auto;
 }
 
 .title {
-    font-size: 2rem;
     margin-bottom: 30px;
-    text-align: center;
+    font-size: 2rem;
     color: #000;
+    text-align: center;
 }
 
 .coursesGrid {
@@ -18,71 +18,71 @@
 }
 
 .courseCard {
+    position: relative;
+    padding: 20px;
     background: white;
     border: 2px solid #eee;
     border-radius: 20px;
-    padding: 20px;
     transition: transform 0.2s, box-shadow 0.2s;
-    position: relative;
 }
 
 .courseCard:hover {
-    transform: translateY(-4px);
     box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transform: translateY(-4px);
 }
 
 .cardLink {
-    text-decoration: none;
-    color: inherit;
     display: block;
+    color: inherit;
+    text-decoration: none;
 }
 
 .courseName {
-    font-size: 1.2rem;
     margin: 0 0 10px;
+    font-size: 1.2rem;
     color: #000;
 }
 
 .coursePrice {
-    color: var(--brandColor, #f55);
-    font-weight: bold;
     margin: 0 0 5px;
+    font-weight: bold;
+    color: var(--brandColor, #f55);
 }
 
 .courseRating {
-    color: #ffd700;
     margin: 0 0 10px;
+    color: #ffd700;
 }
 
 .imageWrapper {
     margin-top: 10px;
-    border-radius: 12px;
     overflow: hidden;
+    border-radius: 12px;
 }
 
 .imageWrapper img {
+    display: block;
     width: 100%;
     height: auto;
-    display: block;
 }
 
 .actionButtons {
     display: flex;
     gap: 10px;
-    margin-top: 15px;
     justify-content: flex-end;
-    border-top: 1px solid #f0f0f0;
     padding-top: 12px;
+    margin-top: 15px;
+    border-top: 1px solid #f0f0f0;
 }
 
 .editBtn, .deleteBtn {
-    background: none;
-    border: none;
+    padding: 5px 10px;
     font-size: 1.3rem;
     cursor: pointer;
-    transition: transform 0.2s;
-    padding: 5px 10px;
+    background: none;
+    border: none;
     border-radius: 30px;
+    transition: transform 0.2s;
 }
 
 .editBtn:hover {
@@ -96,14 +96,14 @@
 }
 
 .deleteBtn:disabled {
-    opacity: 0.5;
     cursor: not-allowed;
+    opacity: 0.5;
 }
 
 .loading, .error, .empty, .message {
-    text-align: center;
     padding: 40px;
     font-size: 1.2rem;
+    text-align: center;
 }
 
 @media (max-width: 768px) {

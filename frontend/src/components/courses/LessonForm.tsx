@@ -1,5 +1,5 @@
 import React from 'react';
-import styles from './LessonForm.module.css';
+import styles from '../../styles/components/courses/LessonForm.module.css';
 
 /**
  * Описать структуру данных для одного урока в форме.

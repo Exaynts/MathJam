@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import styles from './CourseCard.module.css';
+import styles from '../../styles/components/courses/CourseCard.module.css';
 import { Course } from '../../types';
 
 interface CourseCardProps {

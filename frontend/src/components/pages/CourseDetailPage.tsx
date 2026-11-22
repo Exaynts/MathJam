@@ -77,13 +77,18 @@ const CourseDetailPage = (): React.JSX.Element | null => {
     const fetchUserStatus = async (): Promise<void> => {
         try {
             const savedRes = await api.get<{ results: any[] }>('/courses/saved_courses/');
-            const savedCourses = savedRes.data.results || [];
-            const isCourseSaved = savedCourses.some(item => item.course?.course_id === parseInt(id as string));
+            const savedCourses = savedRes.data.results || savedRes.data || [];
+            const isCourseSaved = savedCourses.some(
+                item => Number(item.course?.course_id) === parseInt(id as string)
+            );
             setIsSaved(isCourseSaved);
 
-            const purchasedRes = await api.get<{ results: any[] }>('/courses/my_courses/');
-            const purchasedCourses = purchasedRes.data.results || [];
-            const purchased = purchasedCourses.find(item => item.course?.course_id === parseInt(id as string));
+            const purchasedRes = await api.get<{ results: any[] }>('/courses/purchased_courses/');
+            console.log('Purchased status raw response:', purchasedRes.data);
+            const purchasedCourses = purchasedRes.data.results || purchasedRes.data || [];
+            const purchased = purchasedCourses.find(
+                item => Number(item.course?.course_id ?? item.course_id) === parseInt(id as string)
+            );
 
             if (purchased) {
                 setIsPurchased(true);
@@ -219,7 +224,7 @@ const CourseDetailPage = (): React.JSX.Element | null => {
         <div className={styles.container}>
             <div className={styles.navigation}>
                 <button onClick={() => navigate('/courses')} className={styles.backButton}>
-                    ← Back to courses
+                    ← Go to courses
                 </button>
             </div>
 

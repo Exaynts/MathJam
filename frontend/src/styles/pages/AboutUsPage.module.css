@@ -1,29 +1,29 @@
-h1 {
+.aboutContainer h1 {
     width: 100%;
     margin-bottom: 50px;
-    color: #f55;
     font-size: clamp(40px, 6vw, 75px);
-    text-align: center;
-}
-
-h2 {
-    margin-bottom: 20px;
-    border-bottom: 3px solid #f88;
-    padding-bottom: 15px;
-    color: #000;
-    font-size: clamp(30px, 4vw, 50px);
-    text-align: center;
-}
-
-h3 {
     color: #f55;
-    font-weight: 600;
-    font-size: 28px;
-    word-wrap: break-word;
-    hyphens: auto;
+    text-align: center;
 }
 
-p {
+.card h2 {
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    font-size: clamp(30px, 4vw, 50px);
+    color: #000;
+    text-align: center;
+    border-bottom: 3px solid #f88;
+}
+
+.card h3 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #f55;
+    hyphens: auto;
+    word-wrap: break-word;
+}
+
+.card p {
     font-size: 20px;
     color: #000;
 }
@@ -32,23 +32,23 @@ p {
 .card {
     position: relative;
     width: 100%;
+    padding: 40px;
     margin-bottom: 60px;
+    background-color: white;
     border: 2px solid #000;
     border-radius: 25px;
-    padding: 40px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-    background-color: white;
 }
 
 .card::before {
-    content: '';
     position: absolute;
     top: 0;
     right: 0;
     left: 0;
     height: 10px;
-    border-radius: 25px 25px 0 0;
+    content: '';
     background: linear-gradient(90deg, #f55, #ff8c8c, #f55);
+    border-radius: 25px 25px 0 0;
 }
 
 .cardGrid {
@@ -59,10 +59,10 @@ p {
 }
 
 .cardItem {
-    border: 2px solid #ddd;
-    border-radius: 20px;
     padding: 25px;
     background-color: #f9f9f9;
+    border: 2px solid #ddd;
+    border-radius: 20px;
     transition: all 0.5s ease;
 }
 
@@ -73,16 +73,16 @@ p {
 }
 
 .missionStatement {
-    color: #000;
-    font-weight: 600;
     font-size: 28px;
+    font-weight: 600;
+    color: #000;
     text-align: center;
 }
 
 .aboutContainer {
+    width: 100%;
     max-width: 1000px;
     margin: 0 auto;
-    width: 100%;
 }
 
 /* Responsive Design */
@@ -104,8 +104,8 @@ p {
         font-size: 24px;
     }
     .card {
-        margin-bottom: 40px;
         padding: 25px;
+        margin-bottom: 40px;
     }
     .cardGrid {
         grid-template-columns: 1fr;

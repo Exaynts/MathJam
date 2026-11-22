@@ -29,7 +29,11 @@ const PurchasedCoursesPage = (): React.JSX.Element => {
         setLoading(true);
         try {
             const response = await api.get<{ results: any[] }>('/courses/purchased_courses/');
+            // Проверить вид ответа от бэкенда в консоли браузера
+            console.log('Purchased courses raw response:', response.data);
             const data = response.data.results || response.data;
+            // Проверить структуру первой записи
+            console.log('First item structure:', data[0]);
             setPurchasedCourses(data);
             setError(null);
         } catch (err: any) {
@@ -73,6 +77,22 @@ const PurchasedCoursesPage = (): React.JSX.Element => {
         setModalCourse(null);
     };
 
+    /**
+     * Получить ссылку на изображение курса из записи о покупке.
+     */
+    const getCourseImage = (item: any): string | null => {
+        const course = item.course ?? item;
+        const raw = course?.image || course?.image_url || course?.preview_image || null;
+        if (!raw) return null;
+        // Проверить относительный путь и дополнить адресом API, если нужно
+        if (raw.startsWith('/')) {
+            const base = api.defaults.baseURL || '';
+            const origin = base.replace(/\/api\/?$/, '');
+            return `${origin}${raw}`;
+        }
+        return raw;
+    };
+
     if (!isAuthenticated) {
         return <div className={styles.message}>Please log in to view purchased courses.</div>;
     }
@@ -87,15 +107,29 @@ const PurchasedCoursesPage = (): React.JSX.Element => {
                 <p className={styles.empty}>You haven't purchased any courses yet.</p>
             ) : (
                 <div className={styles.coursesGrid}>
-                    {purchasedCourses.map(item => {
-                        const course = item.course;
+                    {purchasedCourses.map((item) => {
+                        // Проверить вложенный курс в записи о покупке
+                        const course = item.course ?? item;
                         if (!course) return null;
+                        const image = getCourseImage(item);
                         return (
-                            <div key={course.course_id} className={styles.courseCard}>
+                            <div key={course.course_id ?? item.id} className={styles.courseCard}>
                                 <Link to={`/courses/${course.course_id}`} className={styles.cardLink}>
-                                    <h3 className={styles.courseName}>{course.name}</h3>
-                                    <p className={styles.coursePrice}>{course.price} ₽</p>
-                                    <p className={styles.courseRating}>★ {course.rating || 0}</p>
+                                    <div className={styles.cardContent}>
+                                        <div className={styles.cardInfo}>
+                                            <h3 className={styles.courseName}>{course.name}</h3>
+                                            <p className={styles.courseAuthor}>Author: {course.author}</p>
+                                        </div>
+                                        {image ? (
+                                            <img
+                                                className={styles.courseImage}
+                                                src={image}
+                                                alt={course.name}
+                                            />
+                                        ) : (
+                                            <div className={styles.courseImagePlaceholder} />
+                                        )}
+                                    </div>
                                 </Link>
                                 <button
                                     onClick={() => openModal(course.course_id, course.name)}

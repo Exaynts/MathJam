@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../services/api';
 import { Category } from '../../types';
-import styles from './CourseFilters.module.css';
+import styles from '../../styles/components/courses/CourseFilters.module.css';
 
 interface CourseFiltersProps {
     selectedCategories?: number[];

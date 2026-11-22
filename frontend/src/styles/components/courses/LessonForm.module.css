@@ -1,9 +1,9 @@
 .lessonCard {
+    padding: 20px;
+    margin-bottom: 25px;
     background: #fafafa;
     border: 1px solid #eee;
     border-radius: 20px;
-    padding: 20px;
-    margin-bottom: 25px;
     transition: box-shadow 0.2s;
 }
 
@@ -13,33 +13,33 @@
 
 .lessonHeader {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    margin-bottom: 15px;
+    justify-content: space-between;
     padding-bottom: 10px;
+    margin-bottom: 15px;
     border-bottom: 2px solid #f0f0f0;
 }
 
 .lessonHeader h3 {
     margin: 0;
-    color: #f55;
     font-size: 1.2rem;
+    color: #f55;
 }
 
 .removeLessonBtn {
+    padding: 5px 12px;
+    font-weight: bold;
+    color: #f55;
+    cursor: pointer;
     background: #ffdddd;
     border: none;
-    color: #f55;
-    padding: 5px 12px;
     border-radius: 30px;
-    cursor: pointer;
-    font-weight: bold;
     transition: 0.2s;
 }
 
 .removeLessonBtn:hover {
-    background: #f55;
     color: white;
+    background: #f55;
 }
 
 .formGroup {
@@ -50,23 +50,23 @@
 }
 
 .formGroup label {
-    font-weight: 600;
     font-size: 0.9rem;
+    font-weight: 600;
     color: #444;
 }
 
 .textInput, .textArea, .fileInput {
     padding: 10px 12px;
+    font-family: inherit;
+    font-size: 0.9rem;
     border: 1px solid #ccc;
     border-radius: 12px;
-    font-size: 0.9rem;
     transition: 0.2s;
-    font-family: inherit;
 }
 
 .textInput:focus, .textArea:focus {
-    border-color: #f55;
     outline: none;
+    border-color: #f55;
     box-shadow: 0 0 0 2px rgba(255,85,85,0.2);
 }
 
@@ -80,22 +80,22 @@
 }
 .fileExisting {
     display: flex;
-    align-items: center;
-    gap: 12px;
     flex-wrap: wrap;
-    border: 1px solid #ccc;
-    border-radius: 12px;
+    gap: 12px;
+    align-items: center;
     padding: 8px 12px;
     background: #f9f9f9;
+    border: 1px solid #ccc;
+    border-radius: 12px;
 }
 
 .fileLink {
-    color: #007bff;
-    text-decoration: none;
     max-width: 300px;
     overflow: hidden;
     text-overflow: ellipsis;
+    color: #007bff;
     white-space: nowrap;
+    text-decoration: none;
 }
 
 .fileLink:hover {
@@ -103,12 +103,12 @@
 }
 
 .changeFileButton {
-    background: #f0f0f0;
-    border: 1px solid #ccc;
-    border-radius: 20px;
     padding: 4px 12px;
     font-size: 0.8rem;
     cursor: pointer;
+    background: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 20px;
     transition: 0.2s;
 }
 

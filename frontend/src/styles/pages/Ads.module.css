@@ -1,11 +1,11 @@
 .ad-banner {
   position: relative;
   width: 300px;
-  border-radius: 12px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
   overflow: hidden;
   font-family: "Segoe UI", sans-serif;
   background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
   transition:
     transform 0.5s ease,
     box-shadow 0.5s ease;
@@ -19,8 +19,8 @@
 .ad-banner__top {
   position: relative;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   height: 180px;
   background-color: #f0f0f0;
 }
@@ -36,12 +36,12 @@
   top: 12px;
   left: 12px;
   z-index: 2;
-  border-radius: 4px;
   padding: 4px 10px;
-  color: white;
-  font-weight: 600;
   font-size: 12px;
+  font-weight: 600;
+  color: white;
   background-color: rgba(0, 0, 0, 0.7);
+  border-radius: 4px;
   backdrop-filter: blur(2px);
 }
 
@@ -56,16 +56,16 @@
   justify-content: space-between;
   width: 36px;
   height: 36px;
-  border-radius: 4px;
   padding: 8px 6px;
   cursor: pointer;
+  border-radius: 4px;
 }
 
 .ad-banner__dot {
   width: 4px;
   height: 4px;
-  border-radius: 50%;
   background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 50%;
 }
 
 .ad-banner__bottom {
@@ -76,10 +76,10 @@
 .ad-banner__link {
   display: block;
   margin-right: 36px;
-  color: #1a1a1a;
-  font-weight: 700;
   font-size: 16px;
+  font-weight: 700;
   line-height: 1.4;
+  color: #1a1a1a;
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -111,8 +111,8 @@
 .ad-banner__bottom-container {
   position: relative;
   display: block;
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
 }
 
 /* Report mode styles */
@@ -136,9 +136,9 @@
 
 .ad-banner__feedback-title {
   margin-bottom: 16px;
-  color: #333;
-  font-weight: 600;
   font-size: 16px;
+  font-weight: 600;
+  color: #333;
   text-align: center;
 }
 
@@ -151,25 +151,25 @@
 
 .ad-banner__feedback-button {
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   min-height: 60px;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
   padding: 12px 8px;
-  color: #333;
   font-size: 12px;
   line-height: 1.3;
+  color: #333;
   text-align: center;
-  background-color: #f5f5f5;
-  transition: all 0.2s ease;
   cursor: pointer;
+  background-color: #f5f5f5;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  transition: all 0.2s ease;
 }
 
 .ad-banner__feedback-button:hover {
-  border-color: #2a5bd7;
   color: #2a5bd7;
   background-color: #e9e9e9;
+  border-color: #2a5bd7;
 }
 
 .ad-banner__feedback-actions {
@@ -179,30 +179,30 @@
 }
 
 .ad-banner__feedback-back {
+  padding: 8px 16px;
+  font-size: 14px;
+  color: #666;
+  cursor: pointer;
+  background-color: transparent;
   border: 1px solid #e0e0e0;
   border-radius: 6px;
-  padding: 8px 16px;
-  color: #666;
-  font-size: 14px;
-  background-color: transparent;
   transition: all 0.2s ease;
-  cursor: pointer;
 }
 
 .ad-banner__feedback-back:hover {
-  border-color: #666;
   background-color: #f5f5f5;
+  border-color: #666;
 }
 
 .ad-banner__feedback-submit {
+  padding: 8px 16px;
+  font-size: 14px;
+  color: white;
+  cursor: pointer;
+  background-color: #2a5bd7;
   border: none;
   border-radius: 6px;
-  padding: 8px 16px;
-  color: white;
-  font-size: 14px;
-  background-color: #2a5bd7;
   transition: all 0.2s ease;
-  cursor: pointer;
 }
 
 .ad-banner__feedback-submit:hover {
@@ -216,14 +216,14 @@
   right: 12px;
   z-index: 3;
   display: none;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   width: 24px;
   height: 24px;
-  border-radius: 50%;
-  background-color: #f5f5f5;
-  transition: background-color 0.2s ease;
   cursor: pointer;
+  background-color: #f5f5f5;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
 }
 
 .ad-banner--feedback-mode .ad-banner__close-feedback {
@@ -242,12 +242,12 @@
 
 .ad-banner__close-icon::before,
 .ad-banner__close-icon::after {
-  content: "";
   position: absolute;
   top: 50%;
   left: 0;
   width: 100%;
   height: 2px;
+  content: "";
   background-color: #666;
 }
 
@@ -263,9 +263,9 @@
 .ad-container {
   display: flex;
   flex-direction: column;
+  gap: 20px;
   align-items: center;
   justify-content: flex-start;
-  gap: 20px;
 }
 
 .ad-container.horizontal {

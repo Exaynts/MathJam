@@ -36,3 +36,12 @@ $breakpoints: (
     'laptop': 992px,
     'desktop': 1200px,
 );
+
+:root {
+  --brandColor: rgb(255, 85, 85); /* #f55 */
+  --brandColor02: rgba(255, 85, 85, 0.2);
+  --brandColor05: rgba(255, 85, 85, 0.5);
+  --brandColor08: rgba(255, 85, 85, 0.8);
+  --brandColorLight: rgb(255, 85, 85); /* #fee */
+  --lightText: #F66;
+}

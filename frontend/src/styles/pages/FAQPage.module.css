@@ -1,15 +1,15 @@
 .faqContainer {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 20px;
     width: 100%;
+    max-width: 1000px;
+    padding: 20px;
+    margin: 0 auto;
 }
 
 .title {
-    text-align: center;
-    font-size: 2.5rem;
     margin-bottom: 30px;
+    font-size: 2.5rem;
     color: #000;
+    text-align: center;
 }
 
 /* Search */
@@ -22,45 +22,45 @@
 .searchInput {
     width: 100%;
     padding: 14px 20px 14px 50px;
+    font-size: 1rem;
     border: 2px solid #ddd;
     border-radius: 50px;
-    font-size: 1rem;
     transition: all 0.3s;
 }
 
 .searchInput:focus {
-    border-color: #f55;
     outline: none;
+    border-color: #f55;
     box-shadow: 0 0 0 2px rgba(255, 85, 85, 0.2);
 }
 
 .searchIcon {
     position: absolute;
-    left: 20px;
     top: 50%;
-    transform: translateY(-50%);
-    color: #888;
+    left: 20px;
     font-size: 1.2rem;
+    color: #888;
+    transform: translateY(-50%);
 }
 
 /* Categories */
 .categories {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: 12px;
+    justify-content: center;
     margin-bottom: 40px;
 }
 
 .categoryBtn {
-    background: white;
-    border: 2px solid #f55;
-    border-radius: 40px;
     padding: 10px 20px;
     font-size: 0.9rem;
     font-weight: 600;
     color: #f55;
     cursor: pointer;
+    background: white;
+    border: 2px solid #f55;
+    border-radius: 40px;
     transition: all 0.2s;
 }
 
@@ -70,8 +70,8 @@
 }
 
 .categoryBtn.active {
-    background: #f55;
     color: white;
+    background: #f55;
 }
 
 /* FAQ Sections */
@@ -82,20 +82,20 @@
 }
 
 .faqSection {
+    overflow: visible;
     background: white;
+    border: 1px solid #eee;
     border-radius: 20px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-    border: 1px solid #eee;
-    overflow: visible;
 }
 
 .sectionHeader {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     padding: 20px 25px;
-    background: #f9f9f9;
     cursor: pointer;
+    background: #f9f9f9;
     transition: background 0.2s;
 }
 
@@ -105,8 +105,8 @@
 
 .sectionTitle {
     display: flex;
-    align-items: center;
     gap: 12px;
+    align-items: center;
 }
 
 .sectionIcon {
@@ -120,8 +120,8 @@
 }
 
 .toggleIcon {
-    color: #f55;
     font-size: 1.2rem;
+    color: #f55;
     transition: transform 0.3s;
 }
 
@@ -143,8 +143,8 @@
 
 .question {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     padding: 18px 25px;
     cursor: pointer;
     transition: background 0.2s;
@@ -156,16 +156,16 @@
 
 .question span {
     flex: 1;
-    font-weight: 600;
-    font-size: 1rem;
-    color: #000;
     padding-right: 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #000;
 }
 
 .questionIcon {
-    color: #f55;
     font-size: 1.4rem;
     font-weight: bold;
+    color: #f55;
     transition: transform 0.3s;
 }
 
@@ -180,41 +180,41 @@
 
 .answer p {
     margin: 0;
-    color: #333;
     font-size: 0.95rem;
+    color: #333;
 }
 
 /* No results */
 .noResults {
-    text-align: center;
     padding: 50px;
     color: #666;
+    text-align: center;
 }
 
 .noResults i {
-    font-size: 3rem;
-    margin-bottom: 15px;
     display: block;
+    margin-bottom: 15px;
+    font-size: 3rem;
     color: #ccc;
 }
 
 /* Support link */
 .supportLink {
+    padding: 20px;
     margin-top: 50px;
     text-align: center;
-    padding: 20px;
     border-top: 2px solid #eee;
 }
 
 .supportLink p {
-    color: #000;
     font-size: 1rem;
+    color: #000;
 }
 
 .supportLink a {
+    font-weight: 600;
     color: #f55;
     text-decoration: none;
-    font-weight: 600;
 }
 
 .supportLink a:hover {

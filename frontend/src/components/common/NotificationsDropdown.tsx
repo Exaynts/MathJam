@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { fetchNotifications, markNotificationRead, markAllNotificationsRead } from '../../services/api';
-import styles from './NotificationsDropdown.module.css';
+import styles from '../../styles/components/common/NotificationsDropdown.module.css';
 
 const NotificationsDropdown = () => {
   const [notifications, setNotifications] = useState([]);

@@ -1,0 +1,50 @@
+// Стилизовать секцию преимуществ (Our Advantages)
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.advantages {
+  padding: 60px 0;
+  background-color: $color-neutral;
+
+  &__inner {
+    max-width: 1200px;
+    padding: 0 20px;
+    margin: 0 auto;
+  }
+
+  &__title {
+    margin-bottom: 40px;
+    font-size: $font-size-h2;
+    font-weight: 700;
+    color: $color-text-default;
+    text-align: center;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 800px;
+    padding: 0;
+    margin: 0;
+    margin: 0 auto;
+    list-style: none;
+  }
+
+  &__item {
+    position: relative;
+    padding-left: 30px;
+    font-size: $font-size-body;
+    line-height: 1.6;
+    color: $color-text-default;
+
+    &::before {
+      position: absolute;
+      left: 0;
+      font-size: 24px;
+      line-height: 1.4;
+      color: $color-brand;
+      content: '•';
+    }
+  }
+}

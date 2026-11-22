@@ -1,7 +1,7 @@
 .registerContainer {
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   min-height: calc(100vh - var(--header-height) - 100px);
   padding: 40px 20px;
 }
@@ -12,22 +12,22 @@
   flex-direction: column;
   width: fit-content;
   min-width: 500px;
+  padding: 30px;
+  background-color: #f9f9f9;
   border: 2px solid #000;
   border-radius: 20px;
-  padding: 30px;
   box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
-  background-color: #f9f9f9;
 }
 
 .dataForm::before {
-  content: '';
   position: absolute;
   top: 0;
   right: 0;
   left: 0;
   height: 10px;
-  border-radius: 25px 25px 0 0;
+  content: '';
   background: linear-gradient(90deg, #f55, #ff8c8c, #f55);
+  border-radius: 25px 25px 0 0;
 }
 
 .dataForm h1 {
@@ -51,26 +51,26 @@
 }
 
 .formGroup label {
-  color: #000;
-  font-weight: bold;
   font-size: 32px;
+  font-weight: bold;
+  color: #000;
 }
 
 .textInput {
   width: 100%;
   height: 50px;
-  border: 2px solid #000;
-  border-radius: 20px;
   padding: 0 20px;
   font-size: 24px;
   background-color: white;
+  border: 2px solid #000;
+  border-radius: 20px;
   transition: all 0.5s ease;
 }
 
 .textInput:focus {
+  outline: none;
   border-color: #f55;
   box-shadow: 0 0 8px rgba(255, 85, 85, 0.5);
-  outline: none;
 }
 
 /* select style */
@@ -83,36 +83,36 @@ select.textInput {
 }
 
 .fieldset {
-  border: 2px solid #ddd;
-  border-radius: 15px;
   padding: 25px;
   margin-bottom: 30px;
   background-color: white;
+  border: 2px solid #ddd;
+  border-radius: 15px;
 }
 
 .legend {
   padding: 0 15px;
-  color: #f55;
-  font-weight: bold;
   font-size: 28px;
+  font-weight: bold;
+  color: #f55;
   background-color: white;
   border-radius: 10px;
 }
 
 .formDescription h2 {
-  font-size: 40px;
   margin-bottom: 20px;
+  font-size: 40px;
   text-align: center;
 }
 
 .errorMessage {
+  padding: 10px;
+  margin-bottom: 20px;
+  color: #f55;
+  text-align: center;
   background-color: #fee;
   border: 1px solid #f55;
-  color: #f55;
-  padding: 10px;
   border-radius: 8px;
-  margin-bottom: 20px;
-  text-align: center;
 }
 
 .errorField input,
@@ -121,52 +121,52 @@ select.textInput {
 }
 
 .fieldError {
-  color: #f55;
-  font-size: 12px;
   display: block;
   margin-top: 5px;
+  font-size: 12px;
+  color: #f55;
 }
 
 .passwordHint {
-  color: #666;
-  font-size: 12px;
   display: block;
   margin-top: 5px;
+  font-size: 12px;
+  color: #666;
 }
 
 .signUpButton {
   width: 100%;
   height: 60px;
   margin-top: 10px;
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  background-color: #f55;
   border: 2px solid #000;
   border-radius: 20px;
-  color: white;
-  font-weight: bold;
-  font-size: 24px;
-  background-color: #f55;
   transition: all 0.5s ease;
-  cursor: pointer;
 }
 
 .signUpButton:hover {
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
   background-color: #f88;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
   transform: translateY(-2px);
 }
 
 .signUpButton:disabled {
-  opacity: 0.6;
   cursor: not-allowed;
+  opacity: 0.6;
 }
 
 .loginLink {
-  text-align: center;
   margin-top: 20px;
+  text-align: center;
 }
 
 .loginLink p {
-  color: #000;
   font-size: 18px;
+  color: #000;
 }
 
 .faqLink {
@@ -175,8 +175,8 @@ select.textInput {
 }
 
 .faqLink p {
-  color: #000;
   font-size: 16px;
+  color: #000;
 }
 
 .faqText {

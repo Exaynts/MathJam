@@ -55,12 +55,25 @@ const SavedCoursesPage = (): React.JSX.Element => {
         }
     };
 
+    const getCourseImage = (course: any): string | null => {
+        const raw = course?.image || course?.image_url || course?.preview_image || null;
+        if (!raw) return null;
+        // Проверить относительный путь и дополнить адресом API
+        if (raw.startsWith('/')) {
+            const base = api.defaults.baseURL || '';
+            const origin = base.replace(/\/api\/?$/, '');
+            return `${origin}${raw}`;
+        }
+        return raw;
+    };
+
     if (!isAuthenticated) {
         return <div className={styles.message}>Please log in to view saved courses.</div>;
     }
 
     if (loading) return <div className={styles.loading}>Loading...</div>;
     if (error) return <div className={styles.error}>{error}</div>;
+
 
     return (
         <div className={styles.container}>
@@ -75,9 +88,21 @@ const SavedCoursesPage = (): React.JSX.Element => {
                         return (
                             <div key={course.course_id} className={styles.courseCard}>
                                 <Link to={`/courses/${course.course_id}`} className={styles.cardLink}>
-                                    <h3 className={styles.courseName}>{course.name}</h3>
-                                    <p className={styles.coursePrice}>{course.price} ₽</p>
-                                    <p className={styles.courseRating}>★ {course.rating || 0}</p>
+                                    <div className={styles.cardContent}>
+                                        <div className={styles.cardInfo}>
+                                            <h3 className={styles.courseName}>{course.name}</h3>
+                                            <p className={styles.coursePrice}>{course.price} ₽</p>
+                                            <p className={styles.courseRating}>★ {course.rating || 0}</p>
+                                        </div>
+                                        {/* Отобразить изображение курса */}
+                                        {getCourseImage(course) && (
+                                            <img
+                                                className={styles.courseImage}
+                                                src={getCourseImage(course)}
+                                                alt={course.name}
+                                            />
+                                        )}
+                                    </div>
                                 </Link>
                                 <button
                                     onClick={() => handleRemove(course.course_id)}

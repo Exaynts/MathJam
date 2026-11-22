@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../services/api';
-import styles from './LiveSearch.module.css';
+import styles from '../../styles/components/common/LiveSearch.module.css';
 
 // Построить абсолютный URL для картинки, если бэкенд вернул относительный путь
 const buildImageUrl = (url) => {

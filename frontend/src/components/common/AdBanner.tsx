@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import styles from './AdBanner.module.css';
-import studentImage from './../../assets/images/studentLearning.PNG';
+import styles from '../../styles/components/common/AdBanner.module.css';
+import studentImage from '../../assets/images/studentLearning.PNG';
 
 // Описать пропсы, которые принимает компонент
 interface AdBannerProps {

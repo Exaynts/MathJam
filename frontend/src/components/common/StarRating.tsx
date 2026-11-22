@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import api from '../../services/api';
-import styles from './StarRating.module.css';
+import styles from '../../styles/components/common/StarRating.module.css';
 
 // Описать пропсы для компонента рейтинга
 interface StarRatingProps {

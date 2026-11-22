@@ -1,0 +1,75 @@
+// Создать сеточную систему для адаптивной вёрстки
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 20px;
+  margin: 0 auto;
+
+  @include respond-to('tablet') {
+    padding: 0 15px;
+  }
+}
+
+.grid {
+  display: grid;
+  gap: 20px;
+
+  &--cards {
+    grid-template-columns: 1fr;
+
+    @include respond-to('tablet') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to('laptop') {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @include respond-to('desktop') {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  &--footer {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+
+    @include respond-to('tablet') {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -15px;
+
+  &__col {
+    flex: 1;
+    padding: 0 15px;
+
+    &--half {
+      flex: 0 0 50%;
+      max-width: 50%;
+
+      @include respond-to('tablet') {
+        flex: 0 0 100%;
+        max-width: 100%;
+      }
+    }
+
+    &--third {
+      flex: 0 0 33.333%;
+      max-width: 33.333%;
+
+      @include respond-to('tablet') {
+        flex: 0 0 100%;
+        max-width: 100%;
+      }
+    }
+  }
+}

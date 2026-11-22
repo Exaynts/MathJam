@@ -1,8 +1,8 @@
 /* general styles */
 * {
   box-sizing: border-box;
-  margin: 0;
   padding: 0;
+  margin: 0;
   font-size: 100%;
 }
 
@@ -10,33 +10,33 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  margin: 0;
   padding-top: 0;
-  color: #f55;
+  margin: 0;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #f55;
   background-color: white;
 }
 
 .main {
   position: relative;
   display: flex;
-  flex-direction: column;
   flex: 1;
+  flex-direction: column;
   margin-top: var(--header-height);
 }
 
 .main::before {
-  content: "";
   position: absolute;
   top: 0;
   right: 0;
   bottom: 0;
   left: 0;
   z-index: -1;
-  opacity: 0.2;
+  content: "";
   background-image: url("../images/math_bg.PNG");
   background-repeat: repeat;
   background-position: top left;
+  opacity: 0.2;
 }
 
 h1,
@@ -47,34 +47,34 @@ p {
   font-size: 24px;
 }
 h1 {
-  font-size: 96px;
-  color: #f55;
-  font-weight: 700;
   margin: 0 0 10px 0;
+  font-size: 96px;
+  font-weight: 700;
+  color: #f55;
 }
 
 .visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
-  margin: -1px;
-  border: 0;
   padding: 0;
+  margin: -1px;
   overflow: hidden;
+  border: 0;
   clip: rect(0 0 0 0);
 }
 
 /* loader styles */
 .loader-container {
+  position: relative;
+  position: fixed;
   display: flex;
   flex-direction: column;
-  position: relative;
+  align-items: center;
+  justify-content: start;
   width: 100vw;
   height: 100vh;
-  justify-content: start;
-  align-items: center;
   border-radius: 100%;
-  position: fixed;
   transform: translateY(calc(100% / 5));
 }
 
@@ -83,9 +83,9 @@ h1 {
   width: 20px;
   height: 20px;
   margin: 35px 5px;
+  background-color: #f55;
   border-radius: 100%;
   opacity: 0;
-  background-color: #f55;
 }
 
 #loader-3dots span:nth-child(1) {

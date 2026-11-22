@@ -1,3 +1,13 @@
+// Abstracts
+@use 'abstracts/variables';
+@use 'abstracts/mixins';
+
+// Base
 @use 'base/reset';
 @use 'base/base';
-@use 'components/get-started-button';
+
+// Layout
+@use 'components/common/Header';
+@use 'components/common/Footer';
+
+@use 'pages/HomePage';

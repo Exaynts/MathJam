@@ -1,5 +1,5 @@
 import React from 'react';
-import styles from './ConfirmationModal.module.css';
+import styles from '../../styles/components/common/ConfirmationModal.module.css';
 
 // Описать пропсы для модального окна подтверждения
 interface ConfirmationModalProps {

@@ -1,0 +1,564 @@
+// Явно импортировать переменные и миксины
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Стилизовать обёртку главной страницы
+.home-page {
+  width: 100%;
+}
+
+// Стилизовать Hero-секцию
+.hero {
+  display: flex;
+  flex-direction: row;
+  gap: 40px;
+  align-items: stretch;
+  justify-content: space-between;
+  max-width: 90%;
+  padding-top: 100px;
+  padding-bottom: 40px;
+  margin: 0 auto 20px;
+
+  @include respond-to('laptop') {
+    flex-direction: column;
+    align-items: center;
+    padding-top: 80px;
+  }
+
+  &__intro {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    height: auto;
+    padding: 30px 20px;
+    margin-right: 20px;
+    font-size: 40px;
+    font-weight: 500;
+    color: $color-text-default;
+    background-color: rgba(255, 255, 255, 0.7);
+    border: 2px solid $color-brand-02;
+    border-radius: 25px;
+
+    @include respond-to('laptop') {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 30px;
+    }
+
+    @include respond-to('tablet') {
+        padding: 25px 20px;
+        font-size: 32px;
+    }
+  }
+
+  &__title {
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    font-size: $font-size-h1;
+    font-weight: 700;
+    line-height: 1.1;
+    color: $color-text-default;
+    border-bottom: 3px solid $color-brand;
+
+    @include respond-to('tablet') {
+      font-size: 56px;
+    }
+
+    @include respond-to('mobile') {
+      font-size: 42px;
+    }
+  }
+
+  &__subtitle {
+    margin-bottom: 40px;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: $color-text-default;
+
+    @include respond-to('tablet') {
+      font-size: 20px;
+    }
+
+    @include respond-to('mobile') {
+      font-size: 18px;
+    }
+  }
+
+  &__carousel-wrapper {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    min-width: 300px;
+    max-width: 600px;
+
+    @include respond-to('laptop') {
+      width: 100%;
+      max-width: 100%;
+    }
+  }
+
+  &__promo-phrase {
+    max-width: 100%;
+    padding: 10px 20px;
+    margin-top: 20px;
+    margin-bottom: 0;
+    font-size: 28px;
+    font-weight: 600;
+    color: $color-text-default;
+    text-align: center;
+    word-break: break-word;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    background: $color-brand-02;
+    border-radius: 15px;
+
+    @include respond-to('tablet') {
+      font-size: 24px;
+    }
+
+    @include respond-to('mobile') {
+      font-size: 20px;
+    }
+  }
+}
+
+// Стилизовать кнопку Get Started (гибрид: стиль оригинала + правильный hover)
+.get-started-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 700px;
+  height: 200px;
+  margin: 40px 20px 20px 0;
+  font-family: $font-main;
+  font-size: 64px; // Уменьшено с 96px для баланса
+  font-weight: 700;
+  color: $color-text-default;
+  text-align: center;
+  text-decoration: none; // Убрано underline (UX-антипаттерн для кнопок)
+  cursor: pointer;
+  background-color: $color-brand;
+  border: 4px solid $color-text-default;
+  border-radius: 20px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: $color-brand-light; // Светлеет (как в оригинале)
+    transform: scale(1.05);
+  }
+
+  @include respond-to('tablet') {
+    height: 150px;
+    margin: 30px 0 20px 0;
+    font-size: 48px;
+  }
+
+  @include respond-to('mobile') {
+    height: 120px;
+    font-size: 36px;
+  }
+}
+
+// Стилизовать компонент карусели (независимый блок)
+.carousel {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 600px;
+  height: 520px;
+  overflow: hidden;
+  background-color: $color-neutral;
+  border: 4px solid $color-text-default;
+  border-radius: 25px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+
+  // Красный градиентный стрип сверху (как на AboutUsPage)
+  &::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 1;
+    height: 10px;
+    content: '';
+    background: linear-gradient(90deg, $color-brand, $color-brand-light, $color-brand);
+    border-radius: 25px 25px 0 0;
+  }
+
+  @include respond-to('laptop') {
+    max-width: 100%;
+    height: 450px;
+  }
+
+  @include respond-to('tablet') {
+    height: 380px;
+  }
+
+  @include respond-to('mobile') {
+    height: 300px;
+  }
+
+  &__slides {
+    display: flex;
+    width: 300%;
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+  }
+
+  &__slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 33.333%;
+    height: 100%;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; // contain, чтобы не обрезать текст на слайдах
+    background-color: $color-neutral;
+  }
+
+  &__btn {
+    position: absolute;
+    bottom: 20px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+    font-weight: bold;
+    color: $color-text-default;
+    cursor: pointer;
+    background-color: $color-brand-08;
+    border: 4px solid $color-text-default;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: $color-brand;
+      transform: scale(1.1);
+    }
+
+    &--prev {
+      left: 10px;
+    }
+
+    &--next {
+      right: 10px;
+    }
+  }
+
+  &__indicators {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    z-index: 2;
+    display: flex;
+    gap: 10px;
+    transform: translateX(-50%);
+  }
+
+  &__indicator {
+    width: 12px;
+    height: 12px;
+    cursor: pointer;
+    background-color: rgba(255, 255, 255, 0.5);
+    border: 2px solid $color-text-default;
+    border-radius: 50%;
+    transition: all 0.5s ease;
+
+    &--active {
+      background-color: $color-brand;
+      transform: scale(1.2);
+    }
+  }
+}
+
+// Стилизовать информационный блок (белая плашка с красной рамкой)
+.info-block {
+  max-width: 90%;
+  padding: 20px 30px;
+  margin: 20px auto 30px;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: $color-text-default;
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 2px solid $color-brand;
+  border-radius: 30px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+
+  p {
+    margin: 0;
+    font-family: inherit;
+  }
+
+  @include respond-to('tablet') {
+    padding: 20px;
+    font-size: 24px;
+  }
+
+  @include respond-to('mobile') {
+    padding: 15px;
+    font-size: 20px;
+  }
+}
+
+// Стилизовать секции преимуществ и отзывов
+.advantages,
+.reviews {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 90%;
+  max-width: 90%;
+  padding: 0 20px;
+  margin: 25px auto 40px;
+  text-align: center;
+
+  @include respond-to('mobile') {
+    padding: 0 15px;
+    margin: 40px auto 30px;
+  }
+}
+
+// Стилизовать универсальную карточку (чёрная рамка + градиентный стрип)
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.95);
+  border: 4px solid $color-text-default;
+  border-radius: 25px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+
+  // Красный градиентный стрип сверху
+  &::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 8px;
+    content: '';
+    background: linear-gradient(90deg, $color-brand, $color-brand-light, $color-brand);
+    border-radius: 25px 25px 0 0;
+  }
+
+  &:hover {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    transform: translateY(-5px);
+  }
+
+  &__title {
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+    font-size: $font-size-h2;
+    font-weight: 700;
+    color: $color-text-default;
+    text-align: center;
+    border-bottom: 3px solid $color-brand; // Красная линия-разделитель
+
+    @include respond-to('tablet') {
+      font-size: 40px;
+    }
+
+    @include respond-to('mobile') {
+      font-size: 32px;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding: 0 50px 40px;
+    margin: 0;
+    text-align: left;
+    list-style: none;
+
+    @include respond-to('tablet') {
+      gap: 20px;
+      padding: 0 30px 30px;
+    }
+
+    @include respond-to('mobile') {
+      padding: 0 20px 25px;
+    }
+  }
+
+  &__list-item {
+    position: relative;
+    padding-left: 30px;
+    line-height: 1.5;
+    transition: transform 0.3s ease;
+
+    &::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 0.75;
+      color: $color-text-default;
+      content: '•';
+      transition: color 0.3s ease;
+    }
+
+    &:hover {
+      transform: translateX(5px);
+
+      &::before {
+        color: $color-brand; // Точка краснеет при наведении
+      }
+    }
+
+    span {
+      padding: 5px 0;
+      margin: 0;
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: $color-text-default;
+      transition: all 1s ease;
+
+      @include respond-to('tablet') {
+        font-size: 18px;
+      }
+
+      @include respond-to('mobile') {
+        font-size: 16px;
+      }
+    }
+  }
+
+  &__link {
+    font-weight: 600;
+    color: $color-brand;
+    text-decoration: underline;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: $color-brand-shaded;
+    }
+  }
+}
+
+// Стилизовать список отзывов (grid 3 колонки — улучшение автора)
+.reviews__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  padding: 0 50px 50px;
+  margin: 0;
+  list-style: none;
+
+  @include respond-to('laptop') {
+    grid-template-columns: 1fr;
+    padding: 0 30px 40px;
+  }
+
+  @include respond-to('mobile') {
+    padding: 0 20px 30px;
+  }
+}
+
+// Стилизовать отдельный отзыв (независимый блок)
+.review {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 25px 30px;
+  background-color: rgba(249, 249, 249, 0.8);
+  border: 2px solid $color-text-default;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: $color-brand;
+    box-shadow: 0 8px 16px rgba(245, 85, 85, 0.1);
+    transform: scale(1.02);
+  }
+
+  &__text {
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 15px;
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.5;
+    color: $color-text-default;
+
+    // Декоративные кавычки
+    &::before {
+      position: absolute;
+      top: -5px;
+      left: 0;
+      font-family: serif;
+      font-size: 32px;
+      font-weight: bold;
+      color: $color-brand;
+      content: '"';
+    }
+
+    &::after {
+      font-family: serif;
+      font-size: 32px;
+      font-weight: bold;
+      color: $color-brand;
+      content: '"';
+    }
+
+    @include respond-to('tablet') {
+      padding-left: 20px;
+      font-size: 18px;
+
+      &::before {
+        font-size: 28px;
+      }
+    }
+
+    @include respond-to('mobile') {
+      padding-left: 18px;
+      font-size: 16px;
+
+      &::before {
+        font-size: 24px;
+      }
+    }
+  }
+
+  &__author {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: flex-end;
+    font-size: 18px;
+    font-weight: 600;
+    color: $color-text-default;
+    text-align: right;
+
+    @include respond-to('mobile') {
+      font-size: 16px;
+    }
+  }
+
+  &__rating {
+    font-size: 20px;
+    color: $color-star;
+    letter-spacing: 2px;
+  }
+}
