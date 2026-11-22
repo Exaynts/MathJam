@@ -1,0 +1,20 @@
+@use 'variables' as *;
+@use 'sass:map';
+
+// Миксин для медиа-запросов
+@mixin respond-to($breakpoint) {
+    @if map.has-key($breakpoints, $breakpoint) {
+        @media (max-width: map.get($breakpoints, $breakpoint)) {
+            @content;
+        }
+    } @else {
+        @warn "Unknown breakpoint: #{$breakpoint}";
+    }
+}
+
+// Миксин для центрирования
+@mixin flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

@@ -2,12 +2,6 @@ import React, { ReactNode } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 
-// Глобальные стили
-import './index.css';
-import './styles/global.css';
-import './components/common/Header.css';
-import './components/common/Footer.css';
-
 // Компоненты
 import Header from './components/common/Header';
 import Footer from './components/common/Footer';

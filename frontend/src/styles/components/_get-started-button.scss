@@ -1,0 +1,39 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.get-started-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 450px;
+    padding: 20px 40px;
+    border: $border-black;
+    border-radius: $radius-md;
+    background-color: $color-brand;
+    color: $color-text-default;
+    font-family: $font-main;
+    font-weight: 800;
+    font-size: 36px;
+    text-decoration: underline;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+        background-color: $color-brand-light;
+        transform: scale(1.05);
+    }
+
+    // Адаптив для кнопки
+    @include respond-to('tablet') {
+        font-size: 28px;
+        padding: 15px 30px;
+    }
+
+    @include respond-to('mobile') {
+        font-size: 24px;
+        padding: 15px 20px;
+        max-width: 100%;
+    }
+}

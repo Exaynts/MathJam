@@ -1,0 +1,181 @@
+@use '../../styles/abstracts/variables' as *;
+@use '../../styles/abstracts/mixins' as *;
+
+.header {
+    position: fixed;
+    top: 0; right: 0; left: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 80px;
+    padding: 0 20px;
+    border-bottom: $border-thin;
+    background-color: $color-brand;
+    font-family: $font-main;
+    font-weight: 700;
+
+    &__logo_link {
+        display: flex;
+        align-items: center;
+    }
+
+    &__icon {
+        width: 60px;
+        height: 60px;
+        object-fit: contain;
+    }
+
+    // Бургер скрыт на десктопе
+    &__burger {
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+
+        @include respond-to('tablet') {
+            display: block;
+            z-index: 110; // Чтобы был поверх меню
+        }
+    }
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+
+    // Мобильное меню
+    @include respond-to('tablet') {
+        position: fixed;
+        top: 80px;
+        left: -100%; // Скрыто за экраном
+        width: 100%;
+        height: calc(100vh - 80px);
+        background-color: $color-brand;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+        transition: left 0.3s ease-in-out;
+        overflow-y: auto;
+
+        // Модификатор открытого меню
+        &--open {
+            left: 0;
+        }
+    }
+
+    &__list {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        @include respond-to('tablet') {
+            flex-direction: column;
+            align-items: stretch;
+            width: 100%;
+            gap: 10px;
+        }
+    }
+
+    &__item {
+        position: relative;
+    }
+
+    &__link {
+        display: block;
+        padding: 10px 15px;
+        border-radius: $radius-sm;
+        color: $color-text-default;
+        text-decoration: none;
+        font-size: 18px;
+        background-color: $color-brand-light;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        text-align: center;
+
+        &:hover {
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        @include respond-to('tablet') {
+            text-align: left;
+            font-size: 20px;
+        }
+    }
+
+    &__logout_btn {
+        padding: 10px 15px;
+        border: none;
+        border-radius: $radius-sm;
+        background-color: $color-brand-light;
+        font-family: inherit;
+        font-size: 18px;
+        font-weight: inherit;
+        cursor: pointer;
+
+        @include respond-to('tablet') {
+            width: 100%;
+            text-align: left;
+            font-size: 20px;
+        }
+    }
+}
+
+// Стили для выпадающих списков
+.dropdown {
+    &:hover .dropdown__content {
+        @media (min-width: 769px) {
+            display: flex; // На десктопе открываем при наведении
+        }
+    }
+
+    &__content {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        flex-direction: column;
+        min-width: 200px;
+        background-color: $color-brand-light;
+        border: $border-thin;
+        border-radius: $radius-sm;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        z-index: 100;
+
+        // Мобильная адаптация выпадающего списка
+        @include respond-to('tablet') {
+            position: static;
+            width: 100%;
+            border: none;
+            box-shadow: none;
+            background-color: rgba(255, 255, 255, 0.2);
+            margin-top: 5px;
+
+            // Показываем, если есть модификатор
+            &--open {
+                display: flex;
+            }
+        }
+    }
+
+    &__item {
+        padding: 12px 15px;
+        color: $color-text-default;
+        text-decoration: none;
+        font-weight: 500;
+        border-bottom: 1px solid rgba(0,0,0,0.1);
+
+        &:last-child {
+            border-bottom: none;
+        }
+
+        &:hover {
+            background-color: $color-brand;
+            color: white;
+        }
+    }
+}

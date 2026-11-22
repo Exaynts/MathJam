@@ -1,10 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import styles from '../../styles/pages/HomePage.module.css';
+import styles from '../../styles/pages/HomePage.module.scss'; // Переименуй файл!
 
-/**
- * Отрисовать главную страницу с каруселью и преимуществами.
- */
 const HomePage = (): React.JSX.Element => {
     const [currentSlide, setCurrentSlide] = useState<number>(0);
     const totalSlides: number = 3;
@@ -28,55 +25,43 @@ const HomePage = (): React.JSX.Element => {
         return () => clearInterval(interval);
     }, []);
 
-    /**
-     * Переключить на предыдущий слайд.
-     */
     const goToPrevSlide = (): void => {
         setCurrentSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
     };
 
-    /**
-     * Переключить на следующий слайд.
-     */
     const goToNextSlide = (): void => {
         setCurrentSlide((prev) => (prev + 1) % totalSlides);
     };
 
-    /**
-     * Перейти к конкретному слайду по индексу.
-     */
     const goToSlide = (index: number): void => {
         setCurrentSlide(index);
     };
 
     return (
-        <>
-            {/* Секция интро и карусели */}
-            <div className={styles.introAndCarousel}>
-                <div className={styles.introBlock}>
-                    <h2>Learn with MathJam!</h2>
-                    <p className={styles.introText}>
+        <div className={styles.home}>
+            {/* 1. Hero Section */}
+            <section className={styles.hero}>
+                <div className={styles.hero__intro}>
+                    <h1 className={styles.hero__title}>Learn with MathJam!</h1>
+                    <p className={styles.hero__subtitle}>
                         Would you like to start <br />
                         your educational journey Right Now?
                     </p>
-                    <div className={styles.getStarted}>
-                        <p>
-                            <Link to="/register">Get Started</Link>
-                        </p>
-                    </div>
+                    <Link to="/register" className="get-started-btn">
+                        Get Started
+                    </Link>
                 </div>
 
-                {/* Карусель */}
-                <div className={styles.carouselContainer}>
+                <div className={styles.hero__carousel_wrapper}>
                     <div className={styles.carousel}>
                         <div
-                            className={styles.carouselSlides}
+                            className={styles.carousel__slides}
                             style={{ transform: `translateX(-${currentSlide * 33.333}%)` }}
                         >
                             {images.map((img, index) => (
-                                <div className={styles.carouselSlide} key={index}>
+                                <div className={styles.carousel__slide} key={index}>
                                     <img
-                                        className={styles.carouselImage}
+                                        className={styles.carousel__image}
                                         src={img}
                                         alt={`Math concept ${index + 1}`}
                                         aria-description={descriptions[index]}
@@ -84,101 +69,78 @@ const HomePage = (): React.JSX.Element => {
                                 </div>
                             ))}
                         </div>
-                        <button
-                            className={`${styles.carouselBtn} ${styles.prev}`}
-                            onClick={goToPrevSlide}
-                        >
-                            ‹
-                        </button>
-                        <button
-                            className={`${styles.carouselBtn} ${styles.next}`}
-                            onClick={goToNextSlide}
-                        >
-                            ›
-                        </button>
-                        <div className={styles.carouselIndicators}>
+
+                        <button className={`${styles.carousel__btn} ${styles['carousel__btn--prev']}`} onClick={goToPrevSlide}>‹</button>
+                        <button className={`${styles.carousel__btn} ${styles['carousel__btn--next']}`} onClick={goToNextSlide}>›</button>
+
+                        <div className={styles.carousel__indicators}>
                             {[0, 1, 2].map((index) => (
                                 <span
                                     key={index}
-                                    className={`${styles.carouselIndicator} ${currentSlide === index ? styles.active : ''}`}
-                                    data-slide={index}
+                                    className={`${styles.carousel__indicator} ${currentSlide === index ? styles['carousel__indicator--active'] : ''}`}
                                     onClick={() => goToSlide(index)}
                                 />
                             ))}
                         </div>
                     </div>
-                    <p className={styles.promotionPhrase}>
+                    <p className={styles.hero__promo_phrase}>
                         Don't be afraid to try! The first lesson is free!
                     </p>
                 </div>
+            </section>
+
+            {/* 2. Info Block */}
+            <div className={styles.info_block}>
+                <p>MathJam is a website for online mathematics courses for children and students.</p>
             </div>
 
-            {/* Блок с информацией */}
-            <div className={styles.infoBlock}>
-                <p> MathJam is a website for online mathematics courses for children and students.</p>
-            </div>
-
-            {/* Секция преимуществ */}
-            <div className={styles.advantages}>
-                <div className={styles.advantagesCard}>
-                    <h2>What can we give</h2>
-                    <ul className={styles.advantagesList}>
-                        <li>
-                            <span>We have a specially prepared database of video lessons and practical assignments</span>
-                        </li>
-                        <li>
-                            <span>A system that allows you to fully unlock learning potential by choosing the right topic for each lesson</span>
-                        </li>
-                        <li>
-                            <span>We also learn better than working through long school textbooks</span>
-                        </li>
-                        <li>
-                            <span>We break down complex concepts into simple ones and analyze them individually for a complete understanding of the material</span>
-                        </li>
-                        <li>
+            {/* 3. Advantages Section */}
+            <section className={styles.advantages}>
+                <div className={styles.card}>
+                    <h2 className={styles.card__title}>What can we give</h2>
+                    <ul className={styles.card__list}>
+                        <li className={styles.card__list_item}><span>We have a specially prepared database of video lessons and practical assignments</span></li>
+                        <li className={styles.card__list_item}><span>A system that allows you to fully unlock learning potential by choosing the right topic for each lesson</span></li>
+                        <li className={styles.card__list_item}><span>We also learn better than working through long school textbooks</span></li>
+                        <li className={styles.card__list_item}><span>We break down complex concepts into simple ones and analyze them individually for a complete understanding of the material</span></li>
+                        <li className={styles.card__list_item}>
                             <span>More information can be found in the section </span>
-                            <span><Link to="/aboutUs">About us</Link></span>
+                            <Link to="/aboutUs" className={styles.card__link}>About us</Link>
                         </li>
                     </ul>
                 </div>
-            </div>
+            </section>
 
-            {/* Секция отзывов */}
-            <div className={styles.reviews}>
-                <div className={styles.reviewsCard}>
-                    <h2>Our reviews</h2>
-                    <ul className={styles.reviewsList}>
-                        <li className={styles.reviewItem}>
-                            <p className={styles.reviewText}>
-                                MathJam completely changed my attitude towards mathematics...
-                            </p>
-                            <div className={styles.reviewAuthor}>
+            {/* 4. Reviews Section */}
+            <section className={styles.reviews}>
+                <div className={styles.card}>
+                    <h2 className={styles.card__title}>Our reviews</h2>
+                    <ul className={styles.reviews__list}>
+                        <li className={styles.review}>
+                            <p className={styles.review__text}>MathJam completely changed my attitude towards mathematics...</p>
+                            <div className={styles.review__author}>
                                 <span>Alex M.</span>
-                                <div className={styles.reviewRating}>★★★★★</div>
+                                <div className={styles.review__rating}>★★★★★</div>
                             </div>
                         </li>
-                        <li className={styles.reviewItem}>
-                            <p className={styles.reviewText}>
-                                As a teacher, I recommend MathJam to all my students...
-                            </p>
-                            <div className={styles.reviewAuthor}>
+                        <li className={styles.review}>
+                            <p className={styles.review__text}>As a teacher, I recommend MathJam to all my students...</p>
+                            <div className={styles.review__author}>
                                 <span>Sarah K., Math Teacher</span>
-                                <div className={styles.reviewRating}>★★★★★</div>
+                                <div className={styles.review__rating}>★★★★★</div>
                             </div>
                         </li>
-                        <li className={styles.reviewItem}>
-                            <p className={styles.reviewText}>
-                                I was struggling with calculus for months until I found MathJam...
-                            </p>
-                            <div className={styles.reviewAuthor}>
+                        <li className={styles.review}>
+                            <p className={styles.review__text}>I was struggling with calculus for months until I found MathJam...</p>
+                            <div className={styles.review__author}>
                                 <span>Michael R.</span>
-                                <div className={styles.reviewRating}>★★★★☆</div>
+                                <div className={styles.review__rating}>★★★★☆</div>
                             </div>
                         </li>
                     </ul>
                 </div>
-            </div>
-        </>
+            </section>
+        </div>
     );
 };
 

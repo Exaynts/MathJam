@@ -1,82 +1,99 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import NotificationsDropdown from './NotificationsDropdown';
-import './Header.css';
+import styles from './Header.module.scss';
 
-/**
- * Отрисовать главное навигационное меню приложения.
- */
 const Header = (): React.JSX.Element => {
     const { isAuthenticated, user, logout } = useAuth();
     const navigate = useNavigate();
 
-    /**
-     * Выполнить выход пользователя из системы и перенаправить на главную.
-     */
+    // Состояния для мобильного меню
+    const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
+    const [activeSubmenu, setActiveSubmenu] = useState<string | null>(null);
+
     const handleLogout = (): void => {
         logout();
         navigate('/');
+        setIsMenuOpen(false);
+    };
+
+    const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+    const toggleSubmenu = (menuName: string) => {
+        setActiveSubmenu(activeSubmenu === menuName ? null : menuName);
     };
 
     return (
-        <header className="header">
-            <Link to="/" className="logo-link">
-                <img className="icon" src="/images/logo.png" alt="Logo" />
+        <header className={styles.header}>
+            <Link to="/" className={styles.header__logo_link}>
+                <img className={styles.header__icon} src="/images/logo.png" alt="Logo" />
             </Link>
-            <nav className="nav">
-                <ul className="nav-list">
-                    <li><Link to="/">MathJam</Link></li>
-                    <li className="dropdown">
-                        <Link to="/courses">Courses</Link>
-                        <div className="dropdown-content">
-                            <Link to="/courses?category=primary">For Primary School</Link>
-                            <Link to="/courses?category=ege">Preparation for USE</Link>
-                            <Link to="/courses?category=students">For Students</Link>
+
+            {/* Бургер для мобильных */}
+            <button className={styles.header__burger} onClick={toggleMenu} aria-label="Toggle menu">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 12H21M3 6H21M3 18H21" stroke="black" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+            </button>
+
+            {/* Навигация */}
+            <nav className={`${styles.nav} ${isMenuOpen ? styles['nav--open'] : ''}`}>
+                <ul className={styles.nav__list}>
+                    <li className={styles.nav__item}>
+                        <Link to="/" className={styles.nav__link} onClick={() => setIsMenuOpen(false)}>MathJam</Link>
+                    </li>
+
+                    {/* Courses */}
+                    <li className={`${styles.nav__item} ${styles.dropdown}`}>
+                        <Link to="/courses" className={styles.nav__link} onClick={() => setIsMenuOpen(false)}>Courses</Link>
+                        <div className={styles.dropdown__content}>
+                            <Link to="/courses?category=primary" className={styles.dropdown__item}>For Primary School</Link>
+                            <Link to="/courses?category=ege" className={styles.dropdown__item}>Preparation for USE</Link>
+                            <Link to="/courses?category=students" className={styles.dropdown__item}>For Students</Link>
                         </div>
                     </li>
+
+                    {/* Авторизация */}
                     {!isAuthenticated && (
-                        <li className="dropdown">
-                            <Link to="#">Sign-in/up</Link>
-                            <div className="dropdown-content">
-                                <Link to="/login">Sign-in</Link>
-                                <Link to="/register">Sign-up</Link>
+                        <li className={`${styles.nav__item} ${styles.dropdown}`}>
+                            <div
+                                className={styles.nav__link}
+                                onClick={() => toggleSubmenu('auth')}
+                            >
+                                Sign-in/up
+                            </div>
+                            <div className={`${styles.dropdown__content} ${activeSubmenu === 'auth' ? styles['dropdown__content--open'] : ''}`}>
+                                <Link to="/login" className={styles.dropdown__item} onClick={() => setIsMenuOpen(false)}>Sign-in</Link>
+                                <Link to="/register" className={styles.dropdown__item} onClick={() => setIsMenuOpen(false)}>Sign-up</Link>
                             </div>
                         </li>
                     )}
+
+                    {/* Мой профиль */}
                     {isAuthenticated && (
                         <>
-                            <li><Link to="/profile">Profile</Link></li>
-                            <li className="notification-item"><NotificationsDropdown/></li>
-                            <li className="dropdown">
-                                <Link to="#">My Courses</Link>
-                                <div className="dropdown-content">
-                                    <Link to="/saved-courses" className="dropdown-item">
-                                        <span className="dropdown-icon">★</span>
-                                        <span className="dropdown-label">Saved</span>
-                                    </Link>
-                                    <Link to="/purchased-courses" className="dropdown-item">
-                                        <span className="dropdown-icon">📘</span>
-                                        <span className="dropdown-label">Purchased</span>
-                                    </Link>
-                                    <Link to="/recycle-bin" className="dropdown-item">
-                                        <span className="dropdown-icon">🗑</span>
-                                        <span className="dropdown-label">Recycle Bin</span>
-                                    </Link>
-                                    <Link to="/created-courses" className="dropdown-item">
-                                        <span className="dropdown-icon">✎</span>
-                                        <span className="dropdown-label">Created</span>
-                                    </Link>
-                                    <Link to="/create-course" className="dropdown-item dropdown-item-primary">
-                                        <span className="dropdown-icon">+</span>
-                                        <span className="dropdown-label">Create Course</span>
-                                    </Link>
+                            <li className={styles.nav__item}>
+                                <Link to="/profile" className={styles.nav__link} onClick={() => setIsMenuOpen(false)}>Profile</Link>
+                            </li>
+                            <li className={styles.nav__item}>
+                                <NotificationsDropdown />
+                            </li>
+                            <li className={`${styles.nav__item} ${styles.dropdown}`}>
+                                <div
+                                    className={styles.nav__link}
+                                    onClick={() => toggleSubmenu('my-courses')}
+                                >
+                                    My Courses
+                                </div>
+                                <div className={`${styles.dropdown__content} ${activeSubmenu === 'my-courses' ? styles['dropdown__content--open'] : ''}`}>
+                                    <Link to="/saved-courses" className={styles.dropdown__item} onClick={() => setIsMenuOpen(false)}>Saved</Link>
+                                    <Link to="/purchased-courses" className={styles.dropdown__item} onClick={() => setIsMenuOpen(false)}>Purchased</Link>
+                                    <Link to="/recycle-bin" className={styles.dropdown__item} onClick={() => setIsMenuOpen(false)}>Recycle Bin</Link>
+                                    <Link to="/create-course" className={styles.dropdown__item} onClick={() => setIsMenuOpen(false)}>Create Course</Link>
                                 </div>
                             </li>
-                            <li>
-                                <button onClick={handleLogout} className="logout-btn">
-                                    Exit
-                                </button>
+                            <li className={styles.nav__item}>
+                                <button onClick={handleLogout} className={styles.nav__logout_btn}>Exit</button>
                             </li>
                         </>
                     )}
