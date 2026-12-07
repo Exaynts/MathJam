@@ -1,9 +1,33 @@
 {
-  "extends": ["stylelint-config-recess-order"],
+  "extends": ["stylelint-config-standard-scss"],
   "overrides": [
     {
       "files": ["**/*.scss"],
       "customSyntax": "postcss-scss"
     }
-  ]
+  ],
+  "rules": {
+    "selector-class-pattern": [
+      "^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$",
+      {
+        "message": "Класс должен следовать БЭМ-нотации (например, block__element--modifier)"
+      }
+    ],
+    "scss/at-mixin-pattern": [
+      "^[a-z][a-z0-9-]*$",
+      {
+        "message": "Название миксина должно быть в kebab-case"
+      }
+    ],
+    "scss/dollar-variable-pattern": [
+      "^[a-z][a-z0-9-]*$",
+      {
+        "message": "Имя переменной должно быть в kebab-case"
+      }
+    ],
+    "max-nesting-depth": 3,
+    "selector-max-compound-selectors": 3,
+    "no-descending-specificity": null,
+    "declaration-block-no-redundant-longhand-properties": null
+  }
 }

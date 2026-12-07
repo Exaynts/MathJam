@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "lint:css": "stylelint \"src/**/*.scss\" --fix",
+    "lint:css:check": "stylelint \"src/**/*.scss\"",
     "test": "vitest",
     "test:e2e": "cypress run",
     "test:e2e:open": "cypress open",
@@ -50,6 +52,6 @@
      "src/**/*.{css,scss}": [
        "stylelint --fix"
      ]
-   }
+   },
 }
 
