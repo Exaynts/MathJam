@@ -160,7 +160,7 @@
   position: relative;
 
   &:hover .dropdown__content {
-    @media (min-width: 769px) {
+    @media (width >= 769px) {
       display: flex;
     }
   }
@@ -176,13 +176,13 @@
     background-color: $color-brand-light;
     border: $border-thin solid $color-brand-shaded;
     border-radius: $radius-sm;
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 8px 16px rgb(0 0 0 / 20%);
 
     @include respond-to('tablet') {
       position: static;
       width: 100%;
       margin-top: 5px;
-      background-color: rgba(255, 255, 255, 0.2);
+      background-color: rgb(255 255 255 / 20%);
       border: none;
       box-shadow: none;
     }
@@ -199,7 +199,7 @@
     font-weight: 500;
     color: $color-text-default;
     text-decoration: none;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgb(0 0 0 / 10%);
 
     &:last-child {
       border-bottom: none;

@@ -18,7 +18,7 @@
 
 // Затемнить цвет на определённый процент
 @function darken-color($color, $amount: 10%) {
-  @return color.adjust($color, $lightness: -$amount);
+  @return color.adjust($color, $lightness: $amount);
 }
 
 // Осветлить цвет на определённый процент
@@ -30,5 +30,6 @@
 @function fluid($min-size, $max-size, $min-vw: 375px, $max-vw: 1440px) {
   $slope: math.div($max-size - $min-size, $max-vw - $min-vw);
   $intercept: $min-size - $slope * $min-vw;
+
   @return clamp(#{$min-size}, #{$intercept} + #{$slope * 100}vw, #{$max-size});
 }

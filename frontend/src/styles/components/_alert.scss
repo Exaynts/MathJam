@@ -39,25 +39,25 @@
 
   // Стилизовать успешный алерт
   &--success {
-    background: rgba(39, 174, 96, 0.08);
+    background: rgb(39 174 96 / 8%);
     border-color: var(--color-success);
   }
 
   // Стилизовать алерт ошибки
   &--error {
-    background: rgba(231, 76, 60, 0.08);
+    background: rgb(231 76 60 / 8%);
     border-color: var(--color-error);
   }
 
   // Стилизовать предупреждающий алерт
   &--warning {
-    background: rgba(243, 156, 18, 0.08);
+    background: rgb(243 156 18 / 8%);
     border-color: var(--color-warning);
   }
 
   // Стилизовать информационный алерт
   &--info {
-    background: rgba(74, 144, 226, 0.08);
+    background: rgb(74 144 226 / 8%);
     border-color: var(--color-primary);
   }
 }

@@ -31,7 +31,7 @@
 
 // Focus visible state for accessibility
 %focus-visible {
-  outline: 3px solid rgba(245, 85, 85, 0.4);
+  outline: 3px solid rgb(245 85 85 / 40%);
   outline-offset: 2px;
 }
 
@@ -43,7 +43,7 @@
   padding: 0;
   margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(0);
   white-space: nowrap;
   border: 0;
 }

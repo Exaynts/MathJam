@@ -52,6 +52,6 @@
      "src/**/*.{css,scss}": [
        "stylelint --fix"
      ]
-   },
+   }
 }
 

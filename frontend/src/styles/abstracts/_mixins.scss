@@ -19,15 +19,18 @@
   justify-content: center;
   align-items: center;
 }
+
 @mixin flex($direction: row, $justify: flex-start, $align: stretch, $gap: 0) {
   display: flex;
   flex-direction: $direction;
   justify-content: $justify;
   align-items: $align;
+
   @if $gap != 0 {
     gap: $gap;
   }
 }
+
 @mixin flex-between {
   display: flex;
   align-items: center;
@@ -37,16 +40,18 @@
 // Переход с несколькими свойствами
 @mixin transition($props...) {
   $result: ();
+
   @each $prop in $props {
-    $result: append($result, $prop 0.2s ease-out, comma);
+    $result: list.append($result, $prop 0.2s ease-out, comma);
   }
+
   transition: $result;
 }
 
 // Кольцо фокусировки
 @mixin focus-ring($color: var(--color-primary), $width: 3px) {
   &:focus-visible {
-    outline: $width solid rgba(245, 85, 85, 0.4);
+    outline: $width solid rgb(245 85 85 / 40%);
     outline-offset: 2px;
   }
 }
@@ -73,7 +78,7 @@
   padding: 0;
   margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(0);
   white-space: nowrap;
   border: 0;
 }

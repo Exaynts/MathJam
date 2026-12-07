@@ -148,7 +148,6 @@
     justify-content: center;
     align-items: center;
     margin: 40px auto 0;
-    padding-top: 25px;
     border-top: 1px solid var(--color-brand-hover);
     background-color: var(--footer-bottom-bg);
     padding: 15px 20px;
@@ -191,7 +190,7 @@
     background-color: var(--footer-btn-bg);
     border: 2px solid var(--footer-btn-border);
     border-radius: $radius-sm;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 5px 15px rgb(0 0 0 / 20%);
     transition: all 0.2s ease;
 
     &:hover {

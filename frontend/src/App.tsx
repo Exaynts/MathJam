@@ -24,6 +24,7 @@ import PurchasedCoursesPage from './components/pages/PurchasedCoursesPage';
 import RegisterPage from './components/pages/RegisterPage';
 import RecycleBinPage from './components/pages/RecycleBinPage';
 import SavedCoursesPage from './components/pages/SavedCoursesPage';
+import StyleGuidePage from './components/pages/StyleGuidePage';
 import TermsAndConditionsPage from './components/pages/TermsAndConditionsPage';
 
 // Описать пропсы для обёртки страниц
@@ -94,6 +95,7 @@ function AppRoutes(): React.JSX.Element {
             <Route path="/login" element={<PageWrapper><LoginPage /></PageWrapper>} />
             <Route path="/register" element={<PageWrapper><RegisterPage /></PageWrapper>} />
             <Route path="/terms" element={<PageWrapper><TermsAndConditionsPage /></PageWrapper>} />
+            <Route path="/style-guide" element={<PageWrapper><StyleGuidePage /></PageWrapper>} />
 
             <Route path="/profile" element={
                 <ProtectedRoute>

@@ -15,7 +15,7 @@
   --color-text: #{$color-text-default};
   --color-text-secondary: #{$color-text-secondary};
   --color-text-inverse: #{$color-neutral};
-  --color-text-muted: #666666;
+  --color-text-muted: #666;
 
   // Фоновые цвета
   --color-bg: #{$color-neutral};
@@ -24,15 +24,15 @@
   --color-bg-subtle: #f8f9fa;
 
   // Полупрозрачные фоны для оверлеев и карточек
-  --color-bg-overlay: rgba(255, 255, 255, 0.7);
-  --color-bg-overlay-strong: rgba(255, 255, 255, 0.85);
-  --color-bg-card: rgba(255, 255, 255, 0.95);
-  --color-bg-alpha: rgba(255, 255, 255, 0.5);
+  --color-bg-overlay: rgb(255 255 255 / 70%);
+  --color-bg-overlay-strong: rgb(255 255 255 / 85%);
+  --color-bg-card: rgb(255 255 255 / 95%);
+  --color-bg-alpha: rgb(255 255 255 / 50%);
 
   // Цвета рамок
   --color-border: #e5e5e5;
   --color-border-dark: #{$color-text-default};
-  --color-border-alpha: rgba(0, 0, 0, 0.1);
+  --color-border-alpha: rgb(0 0 0 / 10%);
 
   // Статусные цвета
   --color-success: #27ae60;
@@ -45,12 +45,12 @@
   --color-icon: #{$color-icon};
 
   // Тени
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.08);
-  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.12);
-  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.16);
-  --shadow-xl: 0 15px 30px rgba(0, 0, 0, 0.2);
-  --shadow-strong: 0 10px 20px rgba(0, 0, 0, 0.5);
-  --shadow-brand: 0 8px 16px rgba(245, 85, 85, 0.1);
+  --shadow-sm: 0 2px 6px rgb(0 0 0 / 8%);
+  --shadow-md: 0 6px 16px rgb(0 0 0 / 12%);
+  --shadow-lg: 0 12px 32px rgb(0 0 0 / 16%);
+  --shadow-xl: 0 15px 30px rgb(0 0 0 / 20%);
+  --shadow-strong: 0 10px 20px rgb(0 0 0 / 50%);
+  --shadow-brand: 0 8px 16px rgb(245 85 85 / 10%);
 
   // Отступы
   --space-xs: 4px;
@@ -124,7 +124,7 @@
   --color-text: #ddd;
   --color-text-secondary: #c8c8c8;
   --color-text-inverse: #000;
-  --color-text-muted: #aaaaaa;
+  --color-text-muted: #aaa;
 
   // Фоновые цвета
   --color-bg: #000;
@@ -133,23 +133,23 @@
   --color-bg-subtle: #444;
 
   // Полупрозрачные фоны
-  --color-bg-overlay: rgba(48, 48, 48, 0.7);
-  --color-bg-overlay-strong: rgba(26, 26, 26, 0.85);
-  --color-bg-card: rgba(36, 36, 36, 0.95);
-  --color-bg-alpha: rgba(255, 255, 255, 0.15);
+  --color-bg-overlay: rgb(48 48 48 / 70%);
+  --color-bg-overlay-strong: rgb(26 26 26 / 85%);
+  --color-bg-card: rgb(36 36 36 / 95%);
+  --color-bg-alpha: rgb(255 255 255 / 15%);
 
   // Цвета рамок
-  --color-border: #444444;
+  --color-border: #444;
   --color-border-dark: #333;
-  --color-border-alpha: rgba(255, 255, 255, 0.1);
+  --color-border-alpha: rgb(255 255 255 / 10%);
 
   // Тени
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
-  --shadow-xl: 0 15px 30px rgba(0, 0, 0, 0.6);
-  --shadow-strong: 0 10px 20px rgba(0, 0, 0, 0.8);
-  --shadow-brand: 0 8px 16px rgba(245, 85, 85, 0.3);
+  --shadow-sm: 0 2px 6px rgb(0 0 0 / 30%);
+  --shadow-md: 0 6px 16px rgb(0 0 0 / 40%);
+  --shadow-lg: 0 12px 32px rgb(0 0 0 / 50%);
+  --shadow-xl: 0 15px 30px rgb(0 0 0 / 60%);
+  --shadow-strong: 0 10px 20px rgb(0 0 0 / 80%);
+  --shadow-brand: 0 8px 16px rgb(245 85 85 / 30%);
 
   // Header (тёмная тема)
   --header-bg: #000;
@@ -163,7 +163,7 @@
   --header-dropdown-item-text: #f0f0f0;
   --header-dropdown-item-hover-bg: #333;
   --header-dropdown-item-hover-text: #fff;
-  --header-dropdown-mobile-bg: rgba(255, 255, 255, 0.05);
+  --header-dropdown-mobile-bg: rgb(255 255 255 / 5%);
 
   // Footer (тёмная тема)
   --footer-bg: #000;
@@ -177,6 +177,6 @@
   --footer-btn-border: #000;
   --footer-btn-text: #ddd;
   --footer-btn-hover-bg: #f55;
-  --footer-btn-hover-text: #ffffff;
+  --footer-btn-hover-text: #fff;
   --footer-btn-hover-border: #f55;
 }

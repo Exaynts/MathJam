@@ -1,12 +1,12 @@
 {
   "extends": ["stylelint-config-standard-scss"],
-  "overrides": [
-    {
-      "files": ["**/*.scss"],
-      "customSyntax": "postcss-scss"
-    }
-  ],
   "rules": {
+    "custom-property-pattern": [
+      "^([a-z][a-z0-9]*(-[a-z0-9]+)*)|(brandColor[a-z0-9]*)|(lightText)$",
+      {
+        "message": "Custom property should be kebab-case (except legacy variables)"
+      }
+    ],
     "selector-class-pattern": [
       "^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$",
       {
@@ -29,5 +29,11 @@
     "selector-max-compound-selectors": 3,
     "no-descending-specificity": null,
     "declaration-block-no-redundant-longhand-properties": null
-  }
+  },
+  "overrides": [
+    {
+      "files": ["**/*.scss"],
+      "customSyntax": "postcss-scss"
+    }
+  ]
 }

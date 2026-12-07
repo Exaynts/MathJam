@@ -30,7 +30,7 @@
     width: 60px;
     height: 60px;
     object-fit: contain;
-    border: 0px;
+    border: 0;
   }
 
   &__nav {
@@ -173,7 +173,7 @@
   position: relative;
 
   &:hover .dropdown__content {
-    @media (min-width: 769px) {
+    @media (width >= 769px) {
       display: flex;
     }
   }

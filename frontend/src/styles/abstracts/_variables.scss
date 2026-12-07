@@ -1,22 +1,22 @@
 // Определить сырые значения для инициализации токенов
 
 // Цвета
-$color-neutral: #ffffff;
+$color-neutral: #fff;
 $color-bg-default: #fcfcfc;
 $color-bg-secondary: #f4f4f4;
 $color-brand: #f55;
-$color-brand-02: rgba(245, 85, 85, 0.2);
-$color-brand-05: rgba(245, 85, 85, 0.5);
-$color-brand-08: rgba(245, 85, 85, 0.8);
+$color-brand-02: rgb(245 85 85 / 20%);
+$color-brand-05: rgb(245 85 85 / 50%);
+$color-brand-08: rgb(245 85 85 / 80%);
 $color-brand-shaded: #d44;
 $color-brand-light: #f88;
-$color-text-default: #000000;
-$color-text-secondary: #666666;
+$color-text-default: #000;
+$color-text-secondary: #666;
 $color-star: #ffd700;
-$color-icon: #333333;
+$color-icon: #333;
 
 // Типографика
-$font-main: 'Segoe UI', 'Inter', Tahoma, Geneva, Verdana, sans-serif;
+$font-main: 'Segoe UI', 'Inter', tahoma, geneva, verdana, sans-serif;
 $font-size-h1: 72px;
 $font-size-h2: 48px;
 $font-size-h3: 32px;
