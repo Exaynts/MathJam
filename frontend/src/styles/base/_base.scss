@@ -12,6 +12,8 @@ body {
   flex-direction: column;
   min-height: calc(100vh - 80px - 200px);
   margin-top: 80px;
+  background-color: var(--color-bg);
+  opacity: 0.99;
 }
 
 .main::before {
@@ -27,4 +29,10 @@ body {
   background-position: top;
   background-size: contain;
   opacity: 0.3;
+}
+
+[data-theme="dark"] {
+  .main::before {
+    filter: invert(1) hue-rotate(180deg) brightness(0.9);
+  }
 }

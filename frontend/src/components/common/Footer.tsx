@@ -76,7 +76,7 @@ const Footer = (): React.JSX.Element => {
       </div>
 
       <div className="footer__bottom">
-        <p className="footer__copyright">© Mathjam 2026</p>
+        <p className="footer__copyright">© Mathjam 2026. All rights reserved</p>
         <button className="footer__lang-btn" type="button">
             language
         </button>

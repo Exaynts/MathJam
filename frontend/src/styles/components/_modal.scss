@@ -1,0 +1,81 @@
+// Стилизовать компонент модального окна UI-кита
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+
+  // Показать модальное окно при активном модификаторе
+  &--open {
+    display: block;
+  }
+
+  // Стилизовать затемняющий фон
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    animation: modal-fadeIn 0.2s ease-out;
+  }
+
+  // Стилизовать содержимое модального окна
+  &__content {
+    position: relative;
+    max-width: 480px;
+    margin: 10vh auto;
+    background: var(--color-bg);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    animation: modal-slideUp 0.3s ease-out;
+    box-shadow: var(--shadow-xl);
+  }
+
+  // Стилизовать кнопку закрытия
+  &__close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: var(--color-text);
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background: var(--color-bg-subtle);
+    }
+  }
+}
+
+// Определить анимацию появления фона
+@keyframes modal-fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+// Определить анимацию появления содержимого
+@keyframes modal-slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

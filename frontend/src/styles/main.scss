@@ -1,13 +1,26 @@
-// Abstracts
+// Подключить абстракции
+@use 'abstracts/tokens';
 @use 'abstracts/variables';
+@use 'abstracts/functions';
 @use 'abstracts/mixins';
+@use 'abstracts/placeholders';
 
-// Base
+// Подключить базовые стили
 @use 'base/reset';
 @use 'base/base';
 
-// Layout
+// Подключить общие компоненты
 @use 'components/common/Header';
 @use 'components/common/Footer';
 
+// Подключить компоненты UI-кита
+@use 'components/button';
+@use 'components/field';
+@use 'components/card';
+@use 'components/badge';
+@use 'components/alert';
+@use 'components/modal';
+@use 'components/common/theme-toggle';
+
+// Подключить страницы
 @use 'pages/HomePage';

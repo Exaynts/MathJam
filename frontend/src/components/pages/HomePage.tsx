@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-// Импортировать стили глобально
+import ThemeToggle from '../common/ThemeToggle';
 import '../../styles/pages/HomePage.scss';
 
 
@@ -20,11 +20,11 @@ const HomePage = (): React.JSX.Element => {
         'The result is noticed even after two weeks of learning'
     ];
 
-    // Auto-play carousel every 15 seconds
+    // Auto-play carousel every 30 seconds
     useEffect(() => {
         const interval = setInterval(() => {
             setCurrentSlide((prev) => (prev + 1) % totalSlides);
-        }, 15000);
+        }, 30000);
         return () => clearInterval(interval);
     }, [totalSlides]);
 
@@ -47,6 +47,8 @@ const HomePage = (): React.JSX.Element => {
         <div className="home-page">
             {/* Render Hero section */}
             <section className="hero">
+                {/* Переключатель темы в правом верхнем углу */}
+                <ThemeToggle />
                 <div className="hero__content">
                     <h1 className="hero__title">Learn with MathJam!</h1>
                     <p className="hero__subtitle">

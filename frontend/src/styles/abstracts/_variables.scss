@@ -1,4 +1,6 @@
-// ЦВЕТА (по UI-киту)
+// Определить сырые значения для инициализации токенов
+
+// Цвета
 $color-neutral: #ffffff;
 $color-bg-default: #fcfcfc;
 $color-bg-secondary: #f4f4f4;
@@ -13,7 +15,7 @@ $color-text-secondary: #666666;
 $color-star: #ffd700;
 $color-icon: #333333;
 
-// ТИПОГРАФИКА
+// Типографика
 $font-main: 'Segoe UI', 'Inter', Tahoma, Geneva, Verdana, sans-serif;
 $font-size-h1: 72px;
 $font-size-h2: 48px;
@@ -21,27 +23,17 @@ $font-size-h3: 32px;
 $font-size-body: 18px;
 $font-size-small: 14px;
 
-// ОТСТУПЫ И РАДИУСЫ
+// Отступы и радиусы
 $radius-sm: 12px;
 $radius-md: 18px;
 $radius-lg: 24px;
 $border-width: 2px;
 $border-thin: 1px;
-$border-black: $border-width solid $color-text-default;
 
-// === БРЕЙКПОИНТЫ ===
+// Брейкпоинты
 $breakpoints: (
-    'mobile': 480px,
-    'tablet': 768px,
-    'laptop': 992px,
-    'desktop': 1200px,
+  'mobile': 480px,
+  'tablet': 768px,
+  'laptop': 992px,
+  'desktop': 1200px,
 );
-
-:root {
-  --brandColor: rgb(255, 85, 85); /* #f55 */
-  --brandColor02: rgba(255, 85, 85, 0.2);
-  --brandColor05: rgba(255, 85, 85, 0.5);
-  --brandColor08: rgba(255, 85, 85, 0.8);
-  --brandColorLight: rgb(255, 85, 85); /* #fee */
-  --lightText: #F66;
-}

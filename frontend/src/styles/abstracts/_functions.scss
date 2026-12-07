@@ -1,0 +1,34 @@
+@use 'sass:math';
+@use 'sass:color';
+
+// Convert px to rem
+@function rem($px, $base: 16) {
+  @return math.div($px, $base) * 1rem;
+}
+
+// Convert px to em
+@function em($px, $base: 16) {
+  @return math.div($px, $base) * 1em;
+}
+
+// Добавить прозрачность к цвету
+@function alpha($color, $opacity) {
+  @return rgba($color, $opacity);
+}
+
+// Затемнить цвет на определённый процент
+@function darken-color($color, $amount: 10%) {
+  @return color.adjust($color, $lightness: -$amount);
+}
+
+// Осветлить цвет на определённый процент
+@function lighten-color($color, $amount: 10%) {
+  @return color.adjust($color, $lightness: $amount);
+}
+
+// Рассчитать адаптивный размер шрифта
+@function fluid($min-size, $max-size, $min-vw: 375px, $max-vw: 1440px) {
+  $slope: math.div($max-size - $min-size, $max-vw - $min-vw);
+  $intercept: $min-size - $slope * $min-vw;
+  @return clamp(#{$min-size}, #{$intercept} + #{$slope * 100}vw, #{$max-size});
+}

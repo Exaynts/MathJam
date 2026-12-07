@@ -1,0 +1,63 @@
+// Стилизовать компонент алерта UI-кита
+@use '../abstracts/variables' as *;
+
+.alert {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border-left: 4px solid;
+  margin-bottom: var(--space-md);
+
+  // Стилизовать иконку алерта
+  &__icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  // Стилизовать контейнер содержимого
+  &__content {
+    flex: 1;
+  }
+
+  // Стилизовать заголовок алерта
+  &__title {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--color-text);
+  }
+
+  // Стилизовать текст алерта
+  &__text {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    margin: 0;
+    line-height: var(--line-height-normal);
+  }
+
+  // Стилизовать успешный алерт
+  &--success {
+    background: rgba(39, 174, 96, 0.08);
+    border-color: var(--color-success);
+  }
+
+  // Стилизовать алерт ошибки
+  &--error {
+    background: rgba(231, 76, 60, 0.08);
+    border-color: var(--color-error);
+  }
+
+  // Стилизовать предупреждающий алерт
+  &--warning {
+    background: rgba(243, 156, 18, 0.08);
+    border-color: var(--color-warning);
+  }
+
+  // Стилизовать информационный алерт
+  &--info {
+    background: rgba(74, 144, 226, 0.08);
+    border-color: var(--color-primary);
+  }
+}

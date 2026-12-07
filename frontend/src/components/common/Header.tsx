@@ -40,11 +40,13 @@ const Header = (): React.JSX.Element => {
 
   return (
     <header className="header">
-      <Link to="/" className="header__logo-link" onClick={handleNavClick}>
-        <div className="header__icon">
-          MJ
-        </div>
-      </Link>
+      <Link to="/" className="header__logo-link">
+          <img
+            className="header__icon"
+            src="/images/logo.png"
+            alt="MathJam logo"
+          />
+        </Link>
 
       <nav className={`header__nav ${isMenuOpen ? 'header__nav--open' : ''}`}>
         <ul className="header__nav-list">

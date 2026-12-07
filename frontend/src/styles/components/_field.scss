@@ -1,0 +1,80 @@
+// Стилизовать компонент поля ввода UI-кита
+@use '../abstracts/variables' as *;
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: var(--space-md);
+
+  // Стилизовать метку поля
+  &__label {
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--color-text);
+  }
+
+  // Стилизовать само поле ввода
+  &__input {
+    padding: 10px 14px;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-md);
+    font-family: $font-main;
+    color: var(--color-text);
+    background: var(--color-bg);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    width: 100%;
+    box-sizing: border-box;
+
+    // Обработать наведение
+    &:hover {
+      border-color: #b0b0b0;
+    }
+
+    // Обработать фокус
+    &:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 4px rgba(245, 85, 85, 0.15);
+    }
+
+    // Стилизовать placeholder
+    &::placeholder {
+      color: var(--color-text-muted);
+    }
+  }
+
+  // Стилизовать подсказку под полем
+  &__hint {
+    font-size: 13px;
+    color: var(--color-text-muted);
+  }
+
+  // Стилизовать сообщение об ошибке
+  &__error {
+    font-size: 13px;
+    color: var(--color-error);
+    font-weight: 500;
+  }
+
+  // Стилизовать состояние с ошибкой
+  &--error {
+    .field__input {
+      border-color: var(--color-error);
+
+      &:focus {
+        box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.15);
+      }
+    }
+  }
+
+  // Стилизовать неактивное состояние
+  &--disabled {
+    .field__input {
+      background: #f5f5f5;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  }
+}

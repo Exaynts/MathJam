@@ -1,0 +1,47 @@
+// Стилизовать кнопку переключения темы
+@use '../../abstracts/variables' as *;
+@use '../../abstracts/mixins' as *;
+
+.theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 2px solid var(--color-border-dark);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: $font-main;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  cursor: pointer;
+  z-index: 10;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    transform: scale(1.05);
+    background: var(--color-bg-subtle);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &__icon {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  &__label {
+    line-height: 1;
+  }
+}
+
+[data-theme="dark"] {
+    .theme-toggle {
+
+    }
+}

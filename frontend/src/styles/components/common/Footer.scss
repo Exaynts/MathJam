@@ -1,15 +1,14 @@
-// Явно импортировать переменные и миксины
+// Стилизовать подвал сайта
 @use '../../abstracts/variables' as *;
 @use '../../abstracts/mixins' as *;
 
-// Стилизовать подвал сайта (красный фон, белый текст — как в оригинале)
 .footer {
   position: relative;
   width: 100%;
   padding: 40px 0 20px;
-  color: black;
-  background-color: $color-brand;
-  border-top: 2px solid $color-text-default;
+  background-color: var(--footer-bg);
+  border-top: 2px solid var(--color-border-dark);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 
   &__inner {
     display: flex;
@@ -42,8 +41,9 @@
     margin-bottom: 20px;
     font-size: $font-size-h3;
     font-weight: 700;
-    color: black;
-    border-bottom: 2px solid $color-brand-light;
+    color: var(--footer-title-text);
+    border-bottom: 2px solid var(--color-brand-light);
+    transition: color 0.3s ease;
 
     @include respond-to('tablet') {
       font-size: 28px;
@@ -59,17 +59,64 @@
   &__item {
     margin-bottom: 10px;
     font-size: $font-size-body;
-    color: $color-neutral;
+    color: var(--footer-text);
+    transition: color 0.3s ease;
+  }
+
+  &__button {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid var(--footer-btn-border);
+    border-radius: $radius-sm;
+    background-color: transparent;
+    color: var(--footer-btn-text);
+    font-size: $font-size-body;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.2s ease;
+    cursor: pointer;
+
+    &:hover {
+      background-color: var(--footer-btn-hover-bg);
+      color: var(--footer-btn-hover-text);
+      border-color: var(--footer-btn-hover-border);
+    }
+
+    @include respond-to('tablet') {
+      max-width: 250px;
+      margin: 0 auto;
+    }
   }
 
   &__link {
-    color: $color-neutral;
+    color: var(--footer-link-text);
     text-decoration: none;
     transition: color 0.5s ease;
 
     &:hover {
-      color: $color-brand-light;
+      color: var(--footer-link-hover-text);
       text-decoration: underline;
+    }
+  }
+
+  &__contact-item {
+    font-size: $font-size-body;
+    color: var(--footer-text);
+    line-height: 1.6;
+
+    strong {
+      font-weight: 700;
+    }
+
+    a {
+      color: var(--footer-link-text);
+      text-decoration: none;
+      transition: color 0.5s ease;
+
+      &:hover {
+        color: var(--footer-link-hover-text);
+        text-decoration: underline;
+      }
     }
   }
 
@@ -78,8 +125,9 @@
     padding: 10px 0 5px;
     font-size: 30px;
     font-weight: 700;
-    color: $color-text-default; // Чёрный текст на красном фоне для контраста
+    color: var(--footer-title-text);
     text-align: center;
+    transition: color 0.3s ease;
 
     p {
       margin: 0;
@@ -97,34 +145,34 @@
   // Стилизовать нижнюю полосу (розовый фон, чёрный текст)
   &__bottom {
     display: flex;
-    flex-direction: column;
-    flex-wrap: wrap;
-    gap: 20px;
-    align-items: center;
     justify-content: center;
-    padding: 15px 0;
-    margin: 0 auto;
-    font-size: 24px;
-    color: $color-text-default;
-    text-align: center;
-    background-color: $color-brand-light;
+    align-items: center;
+    margin: 40px auto 0;
+    padding-top: 25px;
+    border-top: 1px solid var(--color-brand-hover);
+    background-color: var(--footer-bottom-bg);
+    padding: 15px 20px;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 
     @include respond-to('mobile') {
-      font-size: 20px;
+      flex-direction: column;
+      gap: 15px;
+      text-align: center;
     }
   }
 
   &__copyright {
-    margin: 0;
     font-size: 24px;
-    color: $color-text-default;
+    color: var(--footer-bottom-text);
+    margin: 0;
+    transition: color 0.3s ease;
 
     @include respond-to('mobile') {
       font-size: 20px;
     }
   }
 
-  // Стилизовать кнопку языка (абсолютное позиционирование — как в оригинале)
+  // Стилизовать кнопку языка
   &__lang-btn {
     position: absolute;
     right: 20px;
@@ -135,26 +183,21 @@
     height: 40px;
     padding: 10px;
     font-family: $font-main;
-    font-size: 20px;
+    font-size: $font-size-body;
     font-weight: 700;
     color: $color-text-default;
     text-align: center;
     cursor: pointer;
-    background-color: $color-brand-light;
-    border: 2px solid $color-text-default;
-    border-radius: 15px;
+    background-color: var(--footer-btn-bg);
+    border: 2px solid var(--footer-btn-border);
+    border-radius: $radius-sm;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
     transition: all 0.2s ease;
 
     &:hover {
       color: $color-text-default;
-      background-color: rgba(0, 0, 0, 0.2);
+      background-color: var(--footer-btn-hover-bg);
       transform: scale(1.1);
-    }
-
-    @include respond-to('tablet') {
-      position: static;
-      margin: 20px auto 0;
     }
   }
 }

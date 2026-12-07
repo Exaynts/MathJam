@@ -1,0 +1,46 @@
+// Стилизовать компонент бейджа UI-кита
+@use '../abstracts/variables' as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  line-height: 1.4;
+
+  // Стилизовать успешный бейдж
+  &--success {
+    background: rgba(39, 174, 96, 0.15);
+    color: #1e8449;
+  }
+
+  // Стилизовать предупреждающий бейдж
+  &--warning {
+    background: rgba(243, 156, 18, 0.15);
+    color: #b9770e;
+  }
+
+  // Стилизовать бейдж ошибки
+  &--error {
+    background: rgba(231, 76, 60, 0.15);
+    color: #b03a2e;
+  }
+
+  // Стилизовать информационный бейдж
+  &--info {
+    background: rgba(74, 144, 226, 0.15);
+    color: #2e6da4;
+  }
+
+  // Стилизовать большой размер бейджа
+  &--lg {
+    padding: 4px 12px;
+    font-size: var(--font-size-sm);
+  }
+}

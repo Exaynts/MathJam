@@ -1,0 +1,91 @@
+// Стилизовать компонент карточки UI-кита
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  border: 2px solid var(--color-border-dark);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+
+  // Обработать состояние наведения
+  &:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-4px);
+  }
+
+  // Стилизовать изображение карточки
+  &__image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  // Стилизовать тело карточки
+  &__body {
+    padding: var(--space-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  // Стилизовать заголовок карточки
+  &__title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--color-text);
+    margin: 0;
+  }
+
+  // Стилизовать текст карточки
+  &__text {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    margin: 0;
+    line-height: var(--line-height-normal);
+  }
+
+  // Стилизовать подвал карточки
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: var(--space-sm);
+  }
+
+  // Стилизовать цену в подвале
+  &__price {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  // Стилизовать горизонтальный вариант карточки
+  &--horizontal {
+    flex-direction: row;
+
+    .card__image {
+      width: 40%;
+      aspect-ratio: 1;
+    }
+
+    .card__body {
+      flex: 1;
+    }
+  }
+
+  // Стилизовать компактный вариант карточки
+  &--compact {
+    .card__body {
+      padding: 12px;
+    }
+
+    .card__title {
+      font-size: var(--font-size-md);
+    }
+  }
+}

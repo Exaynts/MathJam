@@ -1,0 +1,133 @@
+// Стилизовать компонент кнопки UI-кита
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-md);
+  font-weight: 500;
+  font-family: $font-main;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+  line-height: 1.4;
+
+  // Обработать состояние наведения
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  // Обработать состояние нажатия
+  &:active {
+    transform: translateY(0);
+  }
+
+  // Обработать фокус для доступности
+  &:focus-visible {
+    outline: 3px solid rgba(245, 85, 85, 0.4);
+    outline-offset: 2px;
+  }
+
+  // Стилизовать основной вариант кнопки
+  &--primary {
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
+    border-color: var(--color-primary);
+
+    &:hover {
+      background: var(--color-primary-hover);
+      border-color: var(--color-primary-hover);
+      box-shadow: var(--shadow-sm);
+    }
+  }
+
+  // Стилизовать вторичный вариант кнопки
+  &--secondary {
+    background: transparent;
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+
+    &:hover {
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+    }
+  }
+
+  // Стилизовать прозрачный вариант кнопки
+  &--ghost {
+    background: transparent;
+    color: var(--color-text);
+    border-color: transparent;
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.05);
+    }
+  }
+
+  // Стилизовать опасный вариант кнопки
+  &--danger {
+    background: var(--color-error);
+    color: var(--color-text-inverse);
+    border-color: var(--color-error);
+
+    &:hover {
+      background: #c0392b;
+      border-color: #c0392b;
+    }
+  }
+
+  // Стилизовать маленький размер
+  &--sm {
+    padding: 6px 14px;
+    font-size: var(--font-size-sm);
+  }
+
+  // Стилизовать большой размер
+  &--lg {
+    padding: 14px 28px;
+    font-size: var(--font-size-lg);
+  }
+
+  // Растянуть кнопку на всю ширину
+  &--full {
+    width: 100%;
+  }
+
+  // Стилизовать неактивное состояние
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  // Стилизовать состояние загрузки
+  &--loading {
+    pointer-events: none;
+    opacity: 0.7;
+    position: relative;
+
+    &::after {
+      content: '';
+      width: 14px;
+      height: 14px;
+      border: 2px solid currentColor;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: btn-spin 0.6s linear infinite;
+      margin-left: 8px;
+    }
+  }
+}
+
+// Определить анимацию вращения для индикатора загрузки
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
