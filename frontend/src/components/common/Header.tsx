@@ -98,7 +98,7 @@ const Header = (): React.JSX.Element => {
               </li>
               <li className="header__nav-item">
                 <button className="header__nav-link header__logout-btn" onClick={handleLogout} type="button">
-                  Logout
+                  Log out
                 </button>
               </li>
             </>
