@@ -1,21 +1,33 @@
 import React from 'react';
-import styles from '../../styles/pages/AboutUsPage.module.css';
+import styles from '../../styles/pages/AboutUsPage.module.scss';
+
+import { usePinSection } from '../../hooks/usePinSection';
 
 /**
  * Отрисовать страницу с информацией о компании.
  */
 const AboutPage = (): React.JSX.Element => {
+    usePinSection();
     return (
          <div className={styles.aboutContainer}>
             <h1>About us</h1>
 
             {/* Секция миссии */}
-            <section className={styles.card}>
+            <section className="pin-section">
+            <div className="pin-section__inner">
+              <div className="pin-section__slide">
                 <h2>Our mission</h2>
-                <p className={styles.missionStatement}>
-                    We help people learn mathematics<br />
-                    better, faster, and more interestingly!
-                </p>
+                <p>We help people learn mathematics better, faster, and more interestingly!</p>
+              </div>
+              <div className="pin-section__slide">
+                <h2>Our advantages</h2>
+                <p>Quality education, personalized approach, and continuous improvement.</p>
+              </div>
+              <div className="pin-section__slide">
+                <h2>Our approach</h2>
+                <p>Targeted practice, interactive lessons, and real-world applications.</p>
+              </div>
+            </div>
             </section>
 
             {/* Секция что мы даем */}

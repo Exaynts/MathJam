@@ -5,6 +5,7 @@ import { AuthProvider, useAuth } from './contexts/AuthContext';
 // Компоненты
 import Header from './components/common/Header';
 import Footer from './components/common/Footer';
+import ScrollProgress from './components/common/ScrollProgress';
 
 // Страницы
 import HomePage from './components/pages/HomePage';
@@ -27,6 +28,12 @@ import SavedCoursesPage from './components/pages/SavedCoursesPage';
 import StyleGuidePage from './components/pages/StyleGuidePage';
 import TermsAndConditionsPage from './components/pages/TermsAndConditionsPage';
 
+// Хуки
+import { useParallax } from './hooks/useParallax';
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import { ScrollTrigger } from './animations/index';
+
 // Описать пропсы для обёртки страниц
 interface PageWrapperProps {
     children: ReactNode;
@@ -36,15 +43,18 @@ interface PageWrapperProps {
  * Отрисовать обёртку для страниц с Header и Footer.
  */
 const PageWrapper = ({ children }: PageWrapperProps): React.JSX.Element => {
-    return (
-        <>
-            <Header />
-            <main className="main">
-                {children}
-            </main>
-            <Footer />
-        </>
-    );
+  useParallax();
+
+  return (
+    <>
+      <Header />
+      <main className="main">
+        <div className="bg-pattern" aria-hidden="true"></div>
+        {children}
+      </main>
+      <Footer />
+    </>
+  );
 };
 
 /**
@@ -85,6 +95,15 @@ const PublicRoute = ({ children }: PageWrapperProps): React.JSX.Element => {
  * Отрисовать основные маршруты приложения.
  */
 function AppRoutes(): React.JSX.Element {
+    const location = useLocation();
+
+    // Обновить триггеры после смены маршрута
+    useEffect(() => {
+    const timer = setTimeout(() => ScrollTrigger.refresh(), 100);
+    return () => clearTimeout(timer);
+    }, [location.pathname]);
+
+    // Маршруты
     return (
         <Routes>
             <Route path="/" element={<PageWrapper><HomePage /></PageWrapper>} />
@@ -157,13 +176,14 @@ function AppRoutes(): React.JSX.Element {
  * Отрисовать корневой компонент приложения.
  */
 function App(): React.JSX.Element {
-    return (
-        <BrowserRouter>
-            <AuthProvider>
-                <AppRoutes />
-            </AuthProvider>
-        </BrowserRouter>
-    );
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <ScrollProgress />
+        <AppRoutes />
+      </AuthProvider>
+    </BrowserRouter>
+  );
 }
 
 export default App;

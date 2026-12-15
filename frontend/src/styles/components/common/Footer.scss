@@ -161,7 +161,7 @@
   }
 
   &__copyright {
-    font-size: 24px;
+    font-size: clamp(1em, 24px, 1.5em);
     color: var(--footer-bottom-text);
     margin: 0;
     transition: color 0.3s ease;
@@ -192,6 +192,10 @@
     border-radius: $radius-sm;
     box-shadow: 0 5px 15px rgb(0 0 0 / 20%);
     transition: all 0.2s ease;
+
+    @include respond-to('mobile') {
+      font-size: 20px;
+    }
 
     &:hover {
       color: $color-text-default;

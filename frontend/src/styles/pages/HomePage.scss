@@ -85,7 +85,7 @@
   }
 
     // Стилизовать кнопку Get Started
-    .get-started-btn {
+    &__get-started-btn {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -105,6 +105,8 @@
       border-radius: 20px;
       box-shadow: var(--shadow-strong);
       transition: all 0.2s ease;
+      opacity: 1 !important;
+      transform: none;
 
       &:hover {
         background-color: var(--color-brand-light);
@@ -277,7 +279,36 @@
   }
 }
 
-// Стилизовать информационный блок
+// Секция достижений
+.achievements {
+  padding: 0 20px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+
+  &__title {
+    font-size: $font-size-h2;
+    font-weight: 700;
+    color: $color-text-default;
+    margin-bottom: 40px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+
+    @include respond-to('tablet') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to('mobile') {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+// Информационный блок
 .info-block {
   max-width: 90%;
   padding: 20px 30px;
@@ -450,7 +481,7 @@
 }
 
 .reviews {
-  padding-bottom: 10px;
+  padding-bottom: 24px;
 }
 
 // Стилизовать список отзывов
@@ -458,7 +489,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 25px;
-  padding: 0 50px 50px;
+  padding: 0 50px 24px;
   margin: 0;
   list-style: none;
 
@@ -556,6 +587,44 @@
     font-size: 20px;
     color: var(--color-star);
     letter-spacing: 2px;
+  }
+}
+
+// Стилизовать отдельное достижение
+.achievement {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 30px 20px;
+  background-color: var(--color-bg-card);
+  border: 2px solid var(--color-border-dark);
+  border-radius: $radius-lg;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+  }
+
+  &__counter {
+    font-size: 64px;
+    font-weight: 700;
+    color: var(--color-brand);
+    line-height: 1;
+
+    @include respond-to('tablet') {
+      font-size: 48px;
+    }
+
+    @include respond-to('mobile') {
+      font-size: 40px;
+    }
+  }
+
+  &__label {
+    font-size: $font-size-body;
+    font-weight: 500;
+    color: var(--color-text-secondary);
   }
 }
 
