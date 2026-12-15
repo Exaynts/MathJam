@@ -9,22 +9,22 @@ const AboutPage = (): React.JSX.Element => {
             <h1>About us</h1>
 
             {/* Секция миссии */}
-            <section className={styles.card}>
-            <div className={styles.cardGrid}>
-              <div className="">
-                <h2>Our mission</h2>
-                <p>We help people learn mathematics better, faster, and more interestingly!</p>
+            <section className="pin-section">
+              <div className="pin-section__inner">
+                <div className="pin-section__slide">
+                  <h2>Our mission</h2>
+                  <p>We help people learn mathematics better, faster, and more interestingly!</p>
+                </div>
+                <div className="pin-section__slide">
+                  <h2>Our advantages</h2>
+                  <p>Quality education, personalized approach, and continuous improvement.</p>
+                </div>
+                <div className="pin-section__slide">
+                  <h2>Our approach</h2>
+                  <p>Targeted practice, interactive lessons, and real-world applications.</p>
+                </div>
               </div>
-              <div className="">
-                <h2>Our advantages</h2>
-                <p>Quality education, personalized approach, and continuous improvement.</p>
-              </div>
-              <div className="">
-                <h2>Our approach</h2>
-                <p>Targeted practice, interactive lessons, and real-world applications.</p>
-              </div>
-            </div>
-            </section>
+</section>
 
             {/* Секция что мы даем */}
             <section className={styles.card}>

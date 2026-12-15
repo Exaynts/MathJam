@@ -24,17 +24,16 @@ export const initPinSection = (): (() => void) => {
 
       // Закрепить секцию и сдвигать контент по мере прокрутки
       gsap.to(inner, {
-        xPercent: xPercent,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top',
-          end: () => '+=' + (section.offsetWidth * (slideCount - 1)),
-          pin: true,
-          pinSpacing: false,
-          scrub: 1,
-          invalidateOnRefresh: true,
-        },
+          xPercent: xPercent,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top top',
+            end: () => '+=' + (section.offsetWidth * (slideCount - 1)),
+            pin: true,
+            scrub: 1,
+            invalidateOnRefresh: true,
+          },
       });
     });
   });
