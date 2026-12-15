@@ -31,6 +31,7 @@ export const initPinSection = (): (() => void) => {
             start: 'top top',
             end: () => '+=' + (section.offsetWidth * (slideCount - 1)),
             pin: true,
+            pinSpacing: true,
             scrub: 1,
             invalidateOnRefresh: true,
           },

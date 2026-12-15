@@ -12,7 +12,7 @@ export const initParallax = (): (() => void) => {
 
     // Сдвигать фон медленнее контента при прокрутке
     gsap.to(bg, {
-      yPercent: -0,
+      yPercent: -30, // Согласовать смещение с .bg-pattern {bottom: -30%;}
       ease: 'none',
       scrollTrigger: {
         trigger: '.main',
