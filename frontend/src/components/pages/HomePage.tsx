@@ -12,7 +12,7 @@ const HomePage = (): React.JSX.Element => {
 
   // Получить refs из хуков
   const heroRefs = useHeroAnimation();
-  const scrollRefs = useScrollAnimations();
+  const scrollContainerRef = useScrollAnimations();
   const counterRefs = useCounters();
 
   const images: string[] = [
@@ -47,15 +47,15 @@ const HomePage = (): React.JSX.Element => {
   };
 
   return (
-    <div className="home-page">
+    <div className="home-page" ref={scrollContainerRef}>
       {/* Hero Section */}
-      <section className="hero" ref={heroRefs.containerRef}>
+      <section className="hero">
         <ThemeToggle />
         <div className="hero__content">
-          <h1 className="hero__title" ref={heroRefs.titleRef}>
+          <h1 className="hero__title">
             Learn with MathJam!
           </h1>
-          <p className="hero__subtitle" ref={heroRefs.subtitleRef}>
+          <p className="hero__subtitle">
             Would you like to start <br />
             your educational journey Right Now?
           </p>
@@ -67,7 +67,7 @@ const HomePage = (): React.JSX.Element => {
             Get Started
           </Link>
         </div>
-        <div className="hero__carousel-wrapper" ref={heroRefs.carouselRef}>
+        <div className="hero__carousel-wrapper">
           <div className="carousel">
             <div
               className="carousel__slides"
@@ -112,7 +112,7 @@ const HomePage = (): React.JSX.Element => {
               ))}
             </div>
           </div>
-          <div className="hero__promo-phrase" ref={heroRefs.promoRef}>
+          <div className="hero__promo-phrase">
             <p>
                 Don't be afraid to try! The first lesson is free!
             </p>
@@ -121,7 +121,7 @@ const HomePage = (): React.JSX.Element => {
       </section>
 
       {/* Advantages Section */}
-      <section className="advantages" ref={scrollRefs.advantagesRef}>
+      <section className="advantages">
         <div className="card">
           <h2 className="card__title">What can we give</h2>
           <ul className="card__list">
@@ -146,7 +146,7 @@ const HomePage = (): React.JSX.Element => {
       </section>
 
       {/* Reviews Section */}
-      <section className="reviews" ref={scrollRefs.reviewsRef}>
+      <section className="reviews">
         <div className="card">
           <h2 className="card__title">Our reviews</h2>
           <ul className="reviews__list">
@@ -176,7 +176,7 @@ const HomePage = (): React.JSX.Element => {
       </section>
 
       {/* Achievements Section */}
-      <section className="achievements" ref={counterRefs.containerRef}>
+      <section className="achievements">
         <h2 className="achievements__title">Our achievements</h2>
         <div className="achievements__grid">
           <div className="achievement">

@@ -1,51 +1,32 @@
 @use '../abstracts/variables' as *;
 
+#root {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
 body {
+  display: flex;
+  flex-direction: column;
   font-family: $font-main;
   color: $color-text-default;
   background-color: $color-neutral;
-}
-
-.main {
-  position: relative;
-  flex-direction: column;
-  flex: 1;
-  min-height: calc(100vh - 80px - 200px);
-  margin-top: 80px;
+  min-height: 100vh;
 }
 
 .main {
   position: relative;
   flex: 1;
-  flex-direction: column;
-  min-height: calc(100vh - 80px - 200px);
-  margin-top: 80px;
-  background-color: var(--color-bg);
-  opacity: 0.99;
-  overflow: hidden;
+  margin-top: var(--header-height);
 }
 
-.main::before {
+// Фоновый паттерн как отдельный слой для параллакса
+.bg-pattern {
   position: absolute;
   top: 0;
   right: 0;
   bottom: 0;
-  left: 0;
-  z-index: -1;
-  content: "";
-  background-image: url("/images/math_bg.PNG");
-  background-repeat: repeat;
-  background-position: top;
-  background-size: contain;
-  opacity: 0.3;
-}
-
-// Стилизовать фоновый паттерн как отдельный слой для параллакса
-.bg-pattern {
-  position: absolute;
-  top: -15%;
-  right: 0;
-  bottom: -15%;
   left: 0;
   z-index: -1;
   opacity: 0.3;
@@ -57,7 +38,7 @@ body {
 }
 
 [data-theme="dark"] {
-  .main::before {
+  .bg-pattern {
     filter: invert(1) hue-rotate(180deg) brightness(0.9);
   }
 }

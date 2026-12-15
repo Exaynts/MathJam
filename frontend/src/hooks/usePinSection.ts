@@ -13,7 +13,7 @@ export const usePinSection = (): void => {
     // Обновить триггеры после полной отрисовки
     const refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 100);
 
-    // Очистить таймер и триггеры при размонтировании
+    // Очистить таймер и свои триггеры (pin-spacer удалится через ctx.revert)
     return () => {
       clearTimeout(refreshTimer);
       cleanup();
