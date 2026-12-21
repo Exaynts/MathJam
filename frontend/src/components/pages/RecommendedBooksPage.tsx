@@ -1,63 +1,40 @@
 import React, { useState, useEffect } from 'react';
 import { useBookSearch } from '../../hooks/useBookSearch';
+import { booksApi } from '../../api/books';
 import { bookFavorites } from '../../storage/favorites';
-import { openLibraryApi } from '../../api/openlibrary';
-import type { Book, BookFilters } from '../../types/book';
+import type { BookItem, BookSortOption } from '../../types/book';
 import styles from '../../styles/pages/RecommendedBooksPage.module.scss';
 
 /**
  * Отрисовать страницу с поиском и отображением книг.
  */
 const RecommendedBooksPage = (): React.JSX.Element => {
-  // Инициализировать фильтры с дефолтными значениями
-  const [filters, setFilters] = useState<BookFilters>({
-    search: '',
-    sort: 'relevance',
-  });
+  const [search, setSearch] = useState('');
+  const [sort, setSort] = useState<BookSortOption>('relevance');
   const [favoritesCount, setFavoritesCount] = useState(0);
 
-  // Использовать хук поиска книг
-  const { state, setFilters: setSearchFilters } = useBookSearch(filters);
+  const state = useBookSearch(search, sort);
 
   // Обновить счётчик избранного при монтировании
   useEffect(() => {
     setFavoritesCount(bookFavorites.count());
   }, []);
 
-  // Обработчик изменения поискового запроса
-  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const newFilters = { ...filters, search: e.target.value };
-    setFilters(newFilters);
-    setSearchFilters(newFilters);
-  };
-
-  // Обработчик изменения сортировки
-  const handleSortChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const newFilters = { ...filters, sort: e.target.value as BookSortOption };
-    setFilters(newFilters);
-    setSearchFilters(newFilters);
-  };
-
   // Переключить статус избранного
-  const toggleFavorite = (bookKey: string) => {
-    bookFavorites.toggle(bookKey);
+  const toggleFavorite = (bookId: string): void => {
+    bookFavorites.toggle(bookId);
     setFavoritesCount(bookFavorites.count());
   };
 
-  // Получить URL обложки книги
-  const getCoverUrl = (book: Book): string => {
-    if (book.cover_i) {
-      return openLibraryApi.getCoverUrl(book.cover_i, 'M');
-    }
-    return '/images/book-placeholder.png'; // Заглушка
+  // Получить обложку книги или заглушку
+  const getCover = (book: BookItem): string => {
+    const url = booksApi.getCoverUrl(book.volumeInfo.imageLinks?.thumbnail);
+    return url ?? '/images/book-placeholder.png';
   };
 
   // Получить авторов книги
-  const getAuthors = (book: Book): string => {
-    if (book.author_name && book.author_name.length > 0) {
-      return book.author_name.slice(0, 3).join(', ');
-    }
-    return 'Unknown author';
+  const getAuthors = (book: BookItem): string => {
+    return book.volumeInfo.authors?.slice(0, 3).join(', ') ?? 'Unknown author';
   };
 
   return (
@@ -72,44 +49,43 @@ const RecommendedBooksPage = (): React.JSX.Element => {
         </div>
       </header>
 
-      {/* Панель поиска и фильтров */}
       <div className={styles.filters}>
         <input
           type="search"
           className={styles.searchInput}
           placeholder="Search books by title, author, or topic..."
-          value={filters.search}
-          onChange={handleSearchChange}
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
           aria-label="Search books"
         />
         <select
           className={styles.sortSelect}
-          value={filters.sort}
-          onChange={handleSortChange}
+          value={sort}
+          onChange={(e) => setSort(e.target.value as BookSortOption)}
           aria-label="Sort books"
         >
           <option value="relevance">By relevance</option>
           <option value="newest">Newest first</option>
-          <option value="rating">By rating</option>
-          <option value="title">By title</option>
         </select>
       </div>
 
-      {/* Состояния UI */}
-      {state.status === 'loading' && (
+      {state.status === 'idle' && (
         <div className={styles.state}>
+          <p>Enter a search query to find books.</p>
+        </div>
+      )}
+
+      {state.status === 'loading' && (
+        <div className={styles.state} aria-busy="true">
           <div className={styles.spinner}></div>
           <p>Loading books...</p>
         </div>
       )}
 
       {state.status === 'error' && (
-        <div className={`${styles.state} ${styles.stateError}`}>
+        <div className={`${styles.state} ${styles.stateError}`} role="alert">
           <p>Something went wrong: {state.error}</p>
-          <button
-            className={styles.retryButton}
-            onClick={() => setSearchFilters(filters)}
-          >
+          <button className={styles.retryButton} onClick={() => setSearch((s) => s + ' ')}>
             Retry
           </button>
         </div>
@@ -124,12 +100,12 @@ const RecommendedBooksPage = (): React.JSX.Element => {
       {state.status === 'success' && (
         <div className={styles.booksGrid}>
           {state.data.map((book) => {
-            const isFavorite = bookFavorites.has(book.key);
+            const isFavorite = bookFavorites.has(book.id);
             return (
-              <article key={book.key} className={styles.bookCard}>
+              <article key={book.id} className={styles.bookCard}>
                 <button
                   className={`${styles.favoriteButton} ${isFavorite ? styles.favoriteButtonActive : ''}`}
-                  onClick={() => toggleFavorite(book.key)}
+                  onClick={() => toggleFavorite(book.id)}
                   aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
                 >
                   <svg width="24" height="24" viewBox="0 0 24 24" fill={isFavorite ? 'currentColor' : 'none'} xmlns="http://www.w3.org/2000/svg">
@@ -138,21 +114,20 @@ const RecommendedBooksPage = (): React.JSX.Element => {
                 </button>
                 <img
                   className={styles.bookCover}
-                  src={getCoverUrl(book)}
-                  alt={book.title}
+                  src={getCover(book)}
+                  alt={book.volumeInfo.title}
                   loading="lazy"
                 />
                 <div className={styles.bookBody}>
                   <span className={styles.bookYear}>
-                    {book.first_publish_year || 'Year unknown'}
+                    {book.volumeInfo.publishedDate?.slice(0, 4) ?? 'Year unknown'}
                   </span>
-                  <h3 className={styles.bookTitle}>{book.title}</h3>
+                  <h3 className={styles.bookTitle}>{book.volumeInfo.title}</h3>
                   <p className={styles.bookAuthors}>{getAuthors(book)}</p>
-                  {book.rating_average && (
+                  {book.volumeInfo.averageRating && (
                     <div className={styles.bookRating}>
                       <span>★</span>
-                      <span>{book.rating_average.toFixed(1)}</span>
-                      {book.rating_count && <span>({book.rating_count})</span>}
+                      <span>{book.volumeInfo.averageRating.toFixed(1)}</span>
                     </div>
                   )}
                 </div>

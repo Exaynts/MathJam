@@ -22,5 +22,8 @@
 @use 'components/modal';
 @use 'components/common/theme-toggle';
 
+// Подключить другие компоненты
+@use 'components/related-books';
+
 // Подключить страницы
 @use 'pages/HomePage';

@@ -1,68 +1,40 @@
-import { useState, useEffect } from 'react';
-// Импортировать API
-import { openLibraryApi } from '../api/openlibrary';
-// Импортировать типы
-import type { Book, BookFilters } from '../types/book';
+import { useEffect, useState } from 'react';
+import { booksApi } from '../api/books';
+import type { BookItem } from '../types/book';
 import type { DataState } from '../types/api';
 
 /**
- * Создать хук для загрузки списка книг.
+ * Загрузить книги по точному запросу без debounce (для виджета курса).
  */
-export function useBooks(initialFilters: BookFilters) {
-  // Объявить состояние данных
-  const [state, setState] = useState<DataState<Book[]>>({ status: 'idle' });
-  // Объявить состояние фильтров
-  const [filters, setFilters] = useState<BookFilters>(initialFilters);
+export function useBooks(query: string): DataState<BookItem[]> {
+  const [state, setState] = useState<DataState<BookItem[]>>({ status: 'idle' });
 
   useEffect(() => {
-    // Пропустить пустой поиск
-    if (!filters.search.trim()) {
+    // Пропустить пустой запрос
+    if (!query.trim()) {
       setState({ status: 'idle' });
       return;
     }
 
-    // Установить состояние загрузки
     setState({ status: 'loading' });
-
-    // Создать AbortController для отмены запроса
     const controller = new AbortController();
 
-    // Загрузить книги
-    const loadBooks = async () => {
-      try {
-        const response = await openLibraryApi.searchBooks(filters);
-
-        // Проверить, не отменён ли запрос
+    booksApi
+      .searchBooks(query, 'relevance', controller.signal)
+      .then((response) => {
         if (controller.signal.aborted) return;
-
-        // Проверить наличие результатов
-        if (response.docs.length === 0) {
-          setState({ status: 'empty' });
-        } else {
-          setState({ status: 'success', data: response.docs });
-        }
-      } catch (error) {
-        // Проверить, не отменён ли запрос
+        const items = response.items ?? [];
+        setState(items.length > 0 ? { status: 'success', data: items } : { status: 'empty' });
+      })
+      .catch((error: unknown) => {
         if (controller.signal.aborted) return;
-
-        // Обработать ошибку
         const message = error instanceof Error ? error.message : 'Unknown error';
         setState({ status: 'error', error: message });
-      }
-    };
+      });
 
-    loadBooks();
+    // Отменить запрос при размонтировании
+    return () => controller.abort();
+  }, [query]);
 
-    // Очистить при размонтировании
-    return () => {
-      controller.abort();
-    };
-  }, [filters]);
-
-  // Вернуть состояние и методы
-  return {
-    state,
-    filters,
-    setFilters,
-  };
+  return state;
 }

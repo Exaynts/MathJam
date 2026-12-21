@@ -1,32 +1,33 @@
-// Описать интерфейс книги из Open Library API
-export interface Book {
-  key: string;
+// Описать блок информации о томе из Google Books API
+export interface VolumeInfo {
   title: string;
-  author_name?: string[];
-  first_publish_year?: number;
-  cover_i?: number;
-  rating_average?: number;
-  rating_count?: number;
-  language?: string[];
-  subject?: string[];
-  isbn?: string[];
+  subtitle?: string;
+  authors?: string[];
+  publisher?: string;
+  publishedDate?: string;
+  description?: string;
+  pageCount?: number;
+  averageRating?: number;
+  ratingsCount?: number;
+  language?: string;
+  imageLinks?: {
+    smallThumbnail?: string;
+    thumbnail?: string;
+  };
 }
 
-// Описать интерфейс ответа поиска книг
+// Описать элемент результата поиска книг
+export interface BookItem {
+  id: string;
+  volumeInfo: VolumeInfo;
+}
+
+// Описать ответ поиска книг
 export interface BookSearchResponse {
-  numFound: number;
-  start: number;
-  docs: Book[];
+  kind?: string;
+  totalItems: number;
+  items?: BookItem[];
 }
 
 // Описать опции сортировки книг
-export type BookSortOption = 'relevance' | 'newest' | 'rating' | 'title';
-
-// Описать интерфейс фильтров книг
-export interface BookFilters {
-  search: string;
-  yearFrom?: number;
-  yearTo?: number;
-  language?: string;
-  sort: BookSortOption;
-}
+export type BookSortOption = 'relevance' | 'newest';

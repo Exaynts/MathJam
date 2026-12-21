@@ -1,58 +1,30 @@
-// Импортировать типы
-import type { ApiError } from '../types/api';
-
 /**
- * Создать универсальную обёртку над Fetch API с типизацией.
+ * Выполнить fetch-запрос с проверкой ответа и приведением типа.
  */
-export async function request<T>(
-  url: string,
-  options: RequestInit = {}
-): Promise<T> {
-  // Создать AbortController для отмены запроса
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 секунд таймаут
+export async function request<T>(url: string, options: RequestInit = {}): Promise<T> {
+  // Установить Content-Type только для запросов с телом, чтобы не провоцировать CORS-preflight на GET
+  const headers: HeadersInit = options.body
+    ? { 'Content-Type': 'application/json', ...options.headers }
+    : { ...options.headers };
 
-  try {
-    // Выполнить fetch-запрос
-    const response = await fetch(url, {
-      ...options,
-      signal: controller.signal,
-      headers: {
-        'Content-Type': 'application/json',
-        ...options.headers,
-      },
-    });
+  const response = await fetch(url, { ...options, headers });
 
-    // Проверить успешность ответа
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-    }
-
-    // Парсить JSON
-    const data: T = await response.json();
-    return data;
-  } catch (error) {
-    // Обработать ошибку отмены
-    if (error instanceof DOMException && error.name === 'AbortError') {
-      throw new Error('Request was cancelled');
-    }
-
-    // Обработать другие ошибки
-    const message = error instanceof Error ? error.message : 'Unknown error';
-    throw new Error(message);
-  } finally {
-    // Очистить таймаут
-    clearTimeout(timeoutId);
+  // Проверить HTTP-статус, так как fetch не отклоняет промис при ошибках
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
   }
+
+  return (await response.json()) as T;
 }
 
 /**
- * Создать GET-запрос с типизацией.
+ * Выполнить GET-запрос с query-параметрами и поддержкой отмены.
  */
-export function get<T>(url: string, params?: Record<string, string>): Promise<T> {
-  // Добавить query-параметры
-  const queryString = params
-    ? '?' + new URLSearchParams(params).toString()
-    : '';
-  return request<T>(`${url}${queryString}`);
+export function get<T>(
+  url: string,
+  params?: Record<string, string>,
+  signal?: AbortSignal
+): Promise<T> {
+  const query = params ? `?${new URLSearchParams(params).toString()}` : '';
+  return request<T>(`${url}${query}`, { method: 'GET', signal });
 }
