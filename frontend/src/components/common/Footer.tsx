@@ -25,6 +25,11 @@ const Footer = (): React.JSX.Element => {
                 Terms of use
               </Link>
             </li>
+            <li className="footer__item">
+              <Link to="/style-guide" className="footer__link">
+                Style Page
+              </Link>
+            </li>
           </ul>
         </div>
 

@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
-import styles from '../../styles/pages/ProfilePage.module.css';
+import styles from '../../styles/pages/ProfilePage.module.scss';
 import LiveSearch from '../common/LiveSearch';
+import { bookFavorites } from '../../storage/favorites';
 
 const ProfilePage = () => {
     const { user, loading, updateProfile, updateAvatar, deleteAccount, logout } = useAuth();
@@ -101,6 +102,14 @@ const ProfilePage = () => {
             alert(result.error);
         }
     };
+
+    // Объявить состояние для количества избранных книг
+    const [favoritesCount, setFavoritesCount] = useState<number>(0);
+
+    // Обновить счётчик избранных при монтировании страницы
+    useEffect(() => {
+      setFavoritesCount(bookFavorites.count());
+    }, []);
 
     // Загрузка данных пользователя в форму
     useEffect(() => {
@@ -221,6 +230,9 @@ const ProfilePage = () => {
                                     </div>
                                     <div className={styles.dropdownItem} onClick={handleDeleteClick}>
                                         Delete account
+                                    </div>
+                                    <div className={`styles.dropdownItem`} onClick={handleDeleteClick}>
+                                        Favorite books
                                     </div>
                                 </div>
                             )}

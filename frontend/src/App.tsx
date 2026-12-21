@@ -23,6 +23,7 @@ import MyCoursesPage from './components/pages/MyCoursesPage';
 import ProfilePage from './components/pages/ProfilePage';
 import PurchasedCoursesPage from './components/pages/PurchasedCoursesPage';
 import RegisterPage from './components/pages/RegisterPage';
+import RecommendedBooksPage from './components/pages/RecommendedBooksPage';
 import RecycleBinPage from './components/pages/RecycleBinPage';
 import SavedCoursesPage from './components/pages/SavedCoursesPage';
 import StyleGuidePage from './components/pages/StyleGuidePage';

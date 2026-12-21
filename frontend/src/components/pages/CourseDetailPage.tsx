@@ -7,6 +7,12 @@ import StarRating from '../common/StarRating';
 import { Course } from '../../types';
 import styles from '../../styles/pages/CourseDetailPage.module.css';
 
+// Для Books API (рекомендуемые книги)
+import { useBooks } from '../../hooks/useBooks';
+import { bookFavorites } from '../../storage/favorites';
+import { openLibraryApi } from '../../api/openlibrary';
+import type { Book, BookFilters } from '../../types/book';
+
 /**
  * Отрисовать иконку корзины (SVG).
  */
@@ -178,6 +184,13 @@ const CourseDetailPage = (): React.JSX.Element | null => {
         }
     };
 
+    /* Найти книги по названию курса*/
+    useEffect(() => {
+      if (course?.name) {
+        setBookFilters({ search: course.name, sort: 'relevance' });
+      }
+    }, [course?.name]);
+
     /**
      * Перейти к первому непройденному уроку.
      */
@@ -210,6 +223,22 @@ const CourseDetailPage = (): React.JSX.Element | null => {
         const num = Number(price);
         return num % 1 === 0 ? num.toFixed(0) : num.toFixed(2);
     };
+
+    // Добавить в компонент после объявления состояния курса
+    const [bookFilters, setBookFilters] = useState<BookFilters>({
+      search: course?.name || '',
+      sort: 'relevance',
+    });
+    const { state: booksState } = useBooks(bookFilters);
+
+    // Обновить поиск при изменении курса
+    useEffect(() => {
+      if (course?.name) {
+        setBookFilters({ search: course.name, sort: 'relevance' });
+      }
+    }, [course?.name]);
+
+    /* Задать поведение при различных состояниях страницы */
 
     if (loading) return <div className={styles.loading}>Loading...</div>;
     if (error) return <div className={styles.error}>{error}</div>;
@@ -396,6 +425,43 @@ const CourseDetailPage = (): React.JSX.Element | null => {
                 confirmText="Delete"
                 cancelText="Cancel"
             />
+
+        {/* Добавить JSX перед закрывающим div компонента */}
+        {booksState.status === 'success' && booksState.data.length > 0 && (
+          <section className="related-books">
+            <h2 className="related-books__title">Related Books</h2>
+            <div className="related-books__grid">
+              {booksState.data.slice(0, 4).map((book) => {
+                const isFavorite = bookFavorites.has(book.key);
+                return (
+                  <div key={book.key} className="related-books__card">
+                    <button
+                      className={`related-books__favorite ${isFavorite ? 'related-books__favorite--active' : ''}`}
+                      onClick={() => bookFavorites.toggle(book.key)}
+                      aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+                    >
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill={isFavorite ? 'currentColor' : 'none'} xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 20.04L12 21.35Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                    </button>
+                    <img
+                      className="related-books__cover"
+                      src={book.cover_i ? openLibraryApi.getCoverUrl(book.cover_i, 'S') : '/images/book-placeholder.png'}
+                      alt={book.title}
+                      loading="lazy"
+                    />
+                    <div className="related-books__body">
+                      <h3 className="related-books__book-title">{book.title}</h3>
+                      <p className="related-books__authors">
+                        {book.author_name?.slice(0, 2).join(', ') || 'Unknown author'}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
         </div>
     );
 };
