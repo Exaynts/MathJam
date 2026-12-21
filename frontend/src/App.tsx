@@ -116,6 +116,7 @@ function AppRoutes(): React.JSX.Element {
             <Route path="/register" element={<PageWrapper><RegisterPage /></PageWrapper>} />
             <Route path="/terms" element={<PageWrapper><TermsAndConditionsPage /></PageWrapper>} />
             <Route path="/style-guide" element={<PageWrapper><StyleGuidePage /></PageWrapper>} />
+            <Route path="/recommended-books" element={<PageWrapper><RecommendedBooksPage /></PageWrapper>} />
 
             <Route path="/profile" element={
                 <ProtectedRoute>

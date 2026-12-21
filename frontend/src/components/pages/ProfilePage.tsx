@@ -55,6 +55,8 @@ const ProfilePage = () => {
     const toggleDropdown = () => setDropdownOpen(prev => !prev);
 
     const handleChangePassword = () => navigate('/change-password');
+
+    // Удаление профиля
     const handleDeleteAccount = () => {
         if (window.confirm('Are you sure? This action cannot be undone.')) {
             // Вызов API удаления аккаунта (пока заглушка)
@@ -62,7 +64,6 @@ const ProfilePage = () => {
         }
     };
 
-    // Удаление профиля
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [deleteCountdown, setDeleteCountdown] = useState(5);
     const [deleteAllowed, setDeleteAllowed] = useState(false);
@@ -103,6 +104,8 @@ const ProfilePage = () => {
         }
     };
 
+    // Переход на страницу рекомендованных книг
+    const GoToRecommendedBooks = () => navigate('/recommended-books');
     // Объявить состояние для количества избранных книг
     const [favoritesCount, setFavoritesCount] = useState<number>(0);
 
@@ -231,7 +234,7 @@ const ProfilePage = () => {
                                     <div className={styles.dropdownItem} onClick={handleDeleteClick}>
                                         Delete account
                                     </div>
-                                    <div className={`styles.dropdownItem`} onClick={handleDeleteClick}>
+                                    <div className={styles.dropdownItem} onClick={GoToRecommendedBooks}>
                                         Favorite books
                                     </div>
                                 </div>
