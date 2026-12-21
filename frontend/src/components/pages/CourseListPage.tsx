@@ -13,6 +13,12 @@ const PAGE_SIZE = 5;
 const CourseListPage = (): React.JSX.Element => {
     // Общие состояния
     const [courses, setCourses] = useState<Course[]>([]);
+    const [filters, setFilters] = useState<CourseFilters>({
+      search: '',
+      category: 'all',
+      level: 'all',
+      sort: 'default',
+    });
     const [loading, setLoading] = useState<boolean>(false);
     const [error, setError] = useState<string | null>(null);
     const [searchTerm, setSearchTerm] = useState<string>('');

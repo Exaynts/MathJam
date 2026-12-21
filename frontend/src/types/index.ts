@@ -59,3 +59,8 @@ export interface Notification {
     created_at: string;
     is_read: boolean;
 }
+
+// Реэкспортировать все типы для удобства импорта
+export * from './course';
+export * from './user';
+export * from './api';
