@@ -22,6 +22,7 @@ body {
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   color: var(--brandColor);
   background-color: white;
+  margin: 0;
 }
 
 h1, h2, h3, h4, p, span {
