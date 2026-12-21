@@ -234,3 +234,58 @@
     font-weight: 400;
   }
 }
+
+// Стилизовать блок избранных книг
+.favoritesSection {
+  padding: 24px;
+  margin-bottom: 32px;
+  background: var(--color-bg-overlay);
+  border: 2px solid var(--color-brand-05);
+  border-radius: var(--radius-lg);
+}
+
+.favoritesTitle {
+  margin-bottom: 20px;
+  font-size: var(--font-size-h3);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+// Стилизовать блок пагинации
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.pageButton {
+  padding: 10px 20px;
+  font-family: $font-main;
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--color-text);
+  cursor: pointer;
+  background: var(--color-bg);
+  border: 2px solid var(--color-border-dark);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    color: var(--color-text-inverse);
+    background: var(--color-brand);
+    border-color: var(--color-brand);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+}
+
+.pageInfo {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}

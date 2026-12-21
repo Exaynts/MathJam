@@ -235,7 +235,7 @@ const ProfilePage = () => {
                                         Delete account
                                     </div>
                                     <div className={styles.dropdownItem} onClick={GoToRecommendedBooks}>
-                                        Favorite books
+                                        Recommended books
                                     </div>
                                 </div>
                             )}

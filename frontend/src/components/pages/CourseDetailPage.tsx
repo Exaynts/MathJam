@@ -4,10 +4,9 @@ import { useAuth } from '../../contexts/AuthContext';
 import api from '../../services/api';
 import ConfirmationModal from '../common/ConfirmationModal';
 import StarRating from '../common/StarRating';
-import { Course } from '../../types';
+import type { Course, PurchasedCourse } from '../../types';
 import styles from '../../styles/pages/CourseDetailPage.module.css';
-
-// Для Books API (рекомендуемые книги)
+// Для виджета рекомендуемых книг (Google Books API)
 import { useBooks } from '../../hooks/useBooks';
 import { booksApi } from '../../api/books';
 import { bookFavorites } from '../../storage/favorites';
@@ -17,221 +16,223 @@ import type { BookItem } from '../../types/book';
  * Отрисовать иконку корзины (SVG).
  */
 const TrashIcon = (): React.JSX.Element => (
-    <svg className={styles.trashIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M3 6h18" />
-        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
-        <path d="M8 4V3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v1" />
-        <line x1="10" y1="11" x2="10" y2="17" />
-        <line x1="14" y1="11" x2="14" y2="17" />
-    </svg>
+  <svg className={styles.trashIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M3 6h18" />
+    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+    <path d="M8 4V3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v1" />
+    <line x1="10" y1="11" x2="10" y2="17" />
+    <line x1="14" y1="11" x2="14" y2="17" />
+  </svg>
 );
 
 /**
  * Отрисовать страницу с детальной информацией о курсе.
  */
 const CourseDetailPage = (): React.JSX.Element | null => {
-    const { id } = useParams<{ id: string }>();
-    const navigate = useNavigate();
-    const { isAuthenticated, user } = useAuth();
+  const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
+  const { isAuthenticated, user } = useAuth();
 
-    const [course, setCourse] = useState<Course | null>(null);
-    const [loading, setLoading] = useState<boolean>(true);
-    const [error, setError] = useState<string | null>(null);
-    const [isSaved, setIsSaved] = useState<boolean>(false);
-    const [isPurchased, setIsPurchased] = useState<boolean>(false);
-    const [progress, setProgress] = useState<number>(0);
-    const [completedLessons, setCompletedLessons] = useState<number[]>([]);
-    const [actionLoading, setActionLoading] = useState<boolean>(false);
-    const [showPurchaseModal, setShowPurchaseModal] = useState<boolean>(false);
-    const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false);
-    const [userRating, setUserRating] = useState<number | null>(null);
+  const [course, setCourse] = useState<Course | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
+  const [isSaved, setIsSaved] = useState<boolean>(false);
+  const [isPurchased, setIsPurchased] = useState<boolean>(false);
+  const [progress, setProgress] = useState<number>(0);
+  const [completedLessons, setCompletedLessons] = useState<number[]>([]);
+  const [actionLoading, setActionLoading] = useState<boolean>(false);
+  const [showPurchaseModal, setShowPurchaseModal] = useState<boolean>(false);
+  const [showDeleteModal, setShowDeleteModal] = useState<boolean>(false);
+  const [userRating, setUserRating] = useState<number | null>(null);
+  const [favoriteBookIds, setFavoriteBookIds] = useState<string[]>(() => bookFavorites.getAll());
 
-    useEffect(() => {
-        fetchCourseDetails();
-        if (isAuthenticated) {
-            fetchUserStatus();
+  // Искать книги по названию курса для виджета «Related Books»
+  const booksState = useBooks(course?.name ?? '');
+
+  useEffect(() => {
+    fetchCourseDetails();
+    if (isAuthenticated) {
+      fetchUserStatus();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id, isAuthenticated]);
+
+  /**
+   * Загрузить детали курса.
+   */
+  const fetchCourseDetails = async (): Promise<void> => {
+    setLoading(true);
+    try {
+      const response = await api.get<Course>(`/courses/${id}/`);
+      const courseData = response.data;
+      setCourse(courseData);
+      setError(null);
+      // Если пользователь является автором курса – редирект на редактирование
+      if (isAuthenticated && user && courseData.created_by_id === user.id) {
+        navigate(`/edit-course/${id}`, { replace: true });
+      }
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Неизвестная ошибка';
+      console.error(message);
+      setError('Failed to load course');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  /**
+   * Загрузить статус пользователя относительно курса (куплен, сохранен, оценен).
+   */
+  const fetchUserStatus = async (): Promise<void> => {
+    try {
+      const savedRes = await api.get<{ results: PurchasedCourse[] }>('/courses/saved_courses/');
+      const savedCourses = savedRes.data.results ?? [];
+      const isCourseSaved = savedCourses.some(
+        (item) => Number(item.course?.course_id) === parseInt(id as string)
+      );
+      setIsSaved(isCourseSaved);
+
+      const purchasedRes = await api.get<{ results: PurchasedCourse[] }>('/courses/purchased_courses/');
+      const purchasedCourses = purchasedRes.data.results ?? [];
+      const purchased = purchasedCourses.find(
+        (item) => Number(item.course?.course_id ?? (item as unknown as { course_id?: number }).course_id) === parseInt(id as string)
+      );
+      if (purchased) {
+        setIsPurchased(true);
+        setProgress(purchased.progress || 0);
+        const progressRes = await api.get<{ course_id: number; completed_lessons: number[] }[]>('/lesson-progress/my-progress/');
+        const courseProgress = progressRes.data.find((p) => p.course_id === parseInt(id as string));
+        if (courseProgress) {
+          setCompletedLessons(courseProgress.completed_lessons || []);
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [id, isAuthenticated]);
+      } else {
+        setIsPurchased(false);
+      }
 
-    /**
-     * Загрузить детали курса.
-     */
-    const fetchCourseDetails = async (): Promise<void> => {
-        setLoading(true);
-        try {
-            const response = await api.get<Course>(`/courses/${id}/`);
-            const courseData = response.data;
-            setCourse(courseData);
-            setError(null);
+      try {
+        const ratingRes = await api.get<{ rating: number | null }>(`/courses/${id}/my-rating/`);
+        setUserRating(ratingRes.data.rating);
+      } catch (err) {
+        console.error('Failed to load user rating', err);
+      }
+    } catch (err) {
+      console.error('Error loading user status:', err);
+    }
+  };
 
-            // Если пользователь является автором курса – редирект на редактирование
-            if (isAuthenticated && user && courseData.created_by_id === user.id) {
-                navigate(`/edit-course/${id}`, { replace: true });
-            }
-        } catch (err: any) {
-            console.error(err);
-            setError('Failed to load course');
-        } finally {
-            setLoading(false);
-        }
-    };
+  /**
+   * Обработать покупку курса.
+   */
+  const handlePurchaseConfirm = async (): Promise<void> => {
+    setActionLoading(true);
+    try {
+      await api.post(`/courses/${id}/purchase/`);
+      setIsPurchased(true);
+      setProgress(0);
+      alert('The course has been successfully purchased!');
+      await fetchUserStatus();
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Неизвестная ошибка';
+      console.error(message);
+      alert('Error when purchasing course');
+    } finally {
+      setActionLoading(false);
+      setShowPurchaseModal(false);
+    }
+  };
 
-    /**
-     * Загрузить статус пользователя относительно курса (куплен, сохранен, оценен).
-     */
-    const fetchUserStatus = async (): Promise<void> => {
-        try {
-            const savedRes = await api.get<{ results: any[] }>('/courses/saved_courses/');
-            const savedCourses = savedRes.data.results || savedRes.data || [];
-            const isCourseSaved = savedCourses.some(
-                item => Number(item.course?.course_id) === parseInt(id as string)
-            );
-            setIsSaved(isCourseSaved);
+  /**
+   * Обработать перемещение курса в корзину.
+   */
+  const handleDeleteCourse = async (): Promise<void> => {
+    setActionLoading(true);
+    try {
+      await api.post(`/courses/${id}/move_to_recycle_bin/`);
+      setIsPurchased(false);
+      alert('Course moved to recycle bin');
+      navigate('/courses');
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Неизвестная ошибка';
+      console.error(message);
+      alert('Error moving course to bin');
+    } finally {
+      setActionLoading(false);
+      setShowDeleteModal(false);
+    }
+  };
 
-            const purchasedRes = await api.get<{ results: any[] }>('/courses/purchased_courses/');
-            console.log('Purchased status raw response:', purchasedRes.data);
-            const purchasedCourses = purchasedRes.data.results || purchasedRes.data || [];
-            const purchased = purchasedCourses.find(
-                item => Number(item.course?.course_id ?? item.course_id) === parseInt(id as string)
-            );
+  /**
+   * Переключить состояние избранного.
+   */
+  const handleSaveToggle = async (): Promise<void> => {
+    if (!isAuthenticated) {
+      navigate('/login');
+      return;
+    }
+    setActionLoading(true);
+    try {
+      if (isSaved) {
+        await api.post(`/courses/${id}/unsave/`);
+        setIsSaved(false);
+      } else {
+        await api.post(`/courses/${id}/save/`);
+        setIsSaved(true);
+      }
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Неизвестная ошибка';
+      console.error(message);
+      alert('Error saving course');
+    } finally {
+      setActionLoading(false);
+    }
+  };
 
-            if (purchased) {
-                setIsPurchased(true);
-                setProgress(purchased.progress || 0);
-                const progressRes = await api.get<any[]>('/lesson-progress/my-progress/');
-                const progressData = progressRes.data;
-                const courseProgress = progressData.find(p => p.course_id === parseInt(id as string));
-                if (courseProgress) {
-                    setCompletedLessons(courseProgress.completed_lessons || []);
-                }
-            } else {
-                setIsPurchased(false);
-            }
+  /**
+   * Перейти к первому непройденному уроку.
+   */
+  const handleContinue = (): void => {
+    if (course && course.lessons && course.lessons.length) {
+      const firstIncomplete = course.lessons.find(
+        (lesson) => !completedLessons.includes(lesson.lesson_id)
+      );
+      if (firstIncomplete) {
+        navigate(`/courses/${course.course_id}/lessons/${firstIncomplete.lesson_id}`);
+      } else if (course.lessons.length > 0) {
+        navigate(`/courses/${course.course_id}/lessons/${course.lessons[0].lesson_id}`);
+      }
+    }
+  };
 
-            try {
-                const ratingRes = await api.get<{ rating: number | null }>(`/courses/${id}/my-rating/`);
-                setUserRating(ratingRes.data.rating);
-            } catch (err) {
-                console.error('Failed to load user rating', err);
-            }
-        } catch (err: any) {
-            console.error('Error loading user status:', err);
-        }
-    };
+  /**
+   * Обработать клик по кнопке "Купить".
+   */
+  const handleBuyClick = (): void => {
+    if (!isAuthenticated) {
+      navigate('/login');
+      return;
+    }
+    setShowPurchaseModal(true);
+  };
 
-    /**
-     * Обработать покупку курса.
-     */
-    const handlePurchaseConfirm = async (): Promise<void> => {
-        setActionLoading(true);
-        try {
-            await api.post(`/courses/${id}/purchase/`);
-            setIsPurchased(true);
-            setProgress(0);
-            alert('The course has been successfully purchased!');
-            await fetchUserStatus();
-        } catch (err: any) {
-            console.error(err);
-            alert('Error when purchasing course');
-        } finally {
-            setActionLoading(false);
-            setShowPurchaseModal(false);
-        }
-    };
+  /**
+   * Отформатировать цену.
+   */
+  const formatPrice = (price: number | string): string => {
+    const num = Number(price);
+    return num % 1 === 0 ? num.toFixed(0) : num.toFixed(2);
+  };
 
-    /**
-     * Обработать перемещение курса в корзину.
-     */
-    const handleDeleteCourse = async (): Promise<void> => {
-        setActionLoading(true);
-        try {
-            await api.post(`/courses/${id}/move_to_recycle_bin/`);
-            setIsPurchased(false);
-            alert('Course moved to recycle bin');
-            navigate('/courses');
-        } catch (err: any) {
-            console.error(err);
-            alert('Error moving course to bin');
-        } finally {
-            setActionLoading(false);
-            setShowDeleteModal(false);
-        }
-    };
+  // Задать поведение при различных состояниях страницы
+  if (loading) return <div className={styles.loading}>Loading...</div>;
+  if (error) return <div className={styles.error}>{error}</div>;
+  if (!course) return null;
 
-    /**
-     * Переключить состояние избранного.
-     */
-    const handleSaveToggle = async (): Promise<void> => {
-        if (!isAuthenticated) {
-            navigate('/login');
-            return;
-        }
-        setActionLoading(true);
-        try {
-            if (isSaved) {
-                await api.post(`/courses/${id}/unsave/`);
-                setIsSaved(false);
-            } else {
-                await api.post(`/courses/${id}/save/`);
-                setIsSaved(true);
-            }
-        } catch (err: any) {
-            console.error(err);
-            alert('Error saving course');
-        } finally {
-            setActionLoading(false);
-        }
-    };
+  const hasDiscount = course.discount && course.discount > 0;
+  const discountedPrice = course.discounted_price || course.price;
+  const finalPrice = formatPrice(discountedPrice);
+  const originalPrice = formatPrice(course.price);
 
-    /**
-     * Перейти к первому непройденному уроку.
-     */
-    const handleContinue = (): void => {
-        if (course && course.lessons && course.lessons.length) {
-            const firstIncomplete = course.lessons.find(lesson => !completedLessons.includes(lesson.lesson_id));
-            if (firstIncomplete) {
-                navigate(`/courses/${course.course_id}/lessons/${firstIncomplete.lesson_id}`);
-            } else if (course.lessons.length > 0) {
-                navigate(`/courses/${course.course_id}/lessons/${course.lessons[0].lesson_id}`);
-            }
-        }
-    };
-
-    /**
-     * Обработать клик по кнопке "Купить".
-     */
-    const handleBuyClick = (): void => {
-        if (!isAuthenticated) {
-            navigate('/login');
-            return;
-        }
-        setShowPurchaseModal(true);
-    };
-
-    /**
-     * Отформатировать цену.
-     */
-    const formatPrice = (price: number | string): string => {
-        const num = Number(price);
-        return num % 1 === 0 ? num.toFixed(0) : num.toFixed(2);
-    };
-
-    // Искать книги по названию курса
-    const booksState = useBooks(course?.name ?? '');
-
-    /* Задать поведение при различных состояниях страницы */
-
-    if (loading) return <div className={styles.loading}>Loading...</div>;
-    if (error) return <div className={styles.error}>{error}</div>;
-    if (!course) return null;
-
-    const hasDiscount = course.discount && course.discount > 0;
-    const discountedPrice = course.discounted_price || course.price;
-    const finalPrice = formatPrice(discountedPrice);
-    const originalPrice = formatPrice(course.price);
-
-    return (
+  return (
         <div className={styles.container}>
             <div className={styles.navigation}>
                 <button onClick={() => navigate('/courses')} className={styles.backButton}>
@@ -408,38 +409,43 @@ const CourseDetailPage = (): React.JSX.Element | null => {
                 cancelText="Cancel"
             />
 
+            {/* Виджет показа рекомендуемых книг */}
             {booksState.status === 'success' && (
-            <section className="related-books">
+              <section className="related-books">
                 <h2 className="related-books__title">Related Books</h2>
                 <div className="related-books__grid">
-                {booksState.data.slice(0, 4).map((book: BookItem) => {
-                const isFavorite = bookFavorites.has(book.id);
-                const cover = booksApi.getCoverUrl(book.volumeInfo.imageLinks?.thumbnail);
-                return (
-                  <div key={book.id} className="related-books__card">
-                    <button
-                      className={`related-books__favorite ${isFavorite ? 'related-books__favorite--active' : ''}`}
-                      onClick={() => bookFavorites.toggle(book.id)}
-                      aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
-                    >
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill={isFavorite ? 'currentColor' : 'none'} xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 20.04L12 21.35Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
-                    </button>
-                    {cover && (
-                      <img className="related-books__cover" src={cover} alt={book.volumeInfo.title} loading="lazy" />
-                    )}
-                    <div className="related-books__body">
-                      <h3 className="related-books__book-title">{book.volumeInfo.title}</h3>
-                      <p className="related-books__authors">
-                        {book.volumeInfo.authors?.slice(0, 2).join(', ') ?? 'Unknown author'}
-                      </p>
-                    </div>
-                  </div>
-                );
-                })}
-            </div>
-            </section>
+                  {booksState.data.slice(0, 4).map((book: BookItem) => {
+                      const isFavorite = favoriteBookIds.includes(book.id);
+                      const cover = booksApi.getCoverUrl(book.volumeInfo.imageLinks?.thumbnail);
+                      return (
+                        <div key={book.id} className="related-books__card">
+                          <button
+                            className={`related-books__favorite ${isFavorite ? 'related-books__favorite--active' : ''}`}
+                            onClick={() => {
+                              // Переключить избранное и обновить состояние для ре-рендера
+                              bookFavorites.toggle(book.id);
+                              setFavoriteBookIds(bookFavorites.getAll());
+                            }}
+                            aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+                          >
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill={isFavorite ? 'currentColor' : 'none'} xmlns="http://www.w3.org/2000/svg">
+                              <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 20.04L12 21.35Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                          </button>
+                          {cover && (
+                            <img className="related-books__cover" src={cover} alt={book.volumeInfo.title} loading="lazy" />
+                          )}
+                          <div className="related-books__body">
+                            <h3 className="related-books__book-title">{book.volumeInfo.title}</h3>
+                            <p className="related-books__authors">
+                              {book.volumeInfo.authors?.slice(0, 2).join(', ') ?? 'Unknown author'}
+                            </p>
+                          </div>
+                        </div>
+                      );
+                  })}
+                </div>
+              </section>
             )}
         </div>
     );

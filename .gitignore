@@ -86,6 +86,7 @@ installer/clean.bat
 !.env.dev.example
 !.env.prod.example
 local.env
+frontend/.env.local
 secrets/
 keys/
 .credentials

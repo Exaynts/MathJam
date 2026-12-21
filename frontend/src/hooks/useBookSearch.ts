@@ -1,18 +1,26 @@
-import { useEffect, useState } from 'react';
-import { booksApi } from '../api/books';
+import { useCallback, useEffect, useState } from 'react';
+import { booksApi, PAGE_SIZE } from '../api/books';
+import { HttpError } from '../api/client';
 import { useDebounce } from './useDebounce';
 import type { BookItem, BookSortOption } from '../types/book';
 import type { DataState } from '../types/api';
 
 /**
- * Искать книги по запросу с debounce и отменой предыдущего запроса.
+ * Искать книги по запросу с debounce, кэшем, пагинацией и отменой запроса.
  */
-export function useBookSearch(query: string, sort: BookSortOption): DataState<BookItem[]> {
-  const debouncedQuery = useDebounce(query, 300);
+export function useBookSearch(query: string, sort: BookSortOption, page: number) {
+  const debouncedQuery = useDebounce(query, 500);
   const [state, setState] = useState<DataState<BookItem[]>>({ status: 'idle' });
+  const [totalItems, setTotalItems] = useState(0);
+  const [retryToken, setRetryToken] = useState(0);
+
+  // Сформировать функцию принудительного повторного запроса
+  const refetch = useCallback(() => {
+    booksApi.invalidate(debouncedQuery, sort, page);
+    setRetryToken((t) => t + 1);
+  }, [debouncedQuery, sort, page]);
 
   useEffect(() => {
-    // Пропустить пустой запрос
     if (!debouncedQuery.trim()) {
       setState({ status: 'idle' });
       return;
@@ -22,21 +30,28 @@ export function useBookSearch(query: string, sort: BookSortOption): DataState<Bo
     const controller = new AbortController();
 
     booksApi
-      .searchBooks(debouncedQuery, sort, controller.signal)
+      .searchBooks(debouncedQuery, sort, page, controller.signal)
       .then((response) => {
         if (controller.signal.aborted) return;
         const items = response.items ?? [];
+        setTotalItems(response.totalItems ?? 0);
         setState(items.length > 0 ? { status: 'success', data: items } : { status: 'empty' });
       })
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;
+        if (error instanceof HttpError && error.status === 429) {
+          setState({ status: 'error', error: 'Too many requests. Please wait a minute and retry.' });
+          return;
+        }
         const message = error instanceof Error ? error.message : 'Unknown error';
         setState({ status: 'error', error: message });
       });
 
-    // Отменить предыдущий запрос при смене строки поиска
     return () => controller.abort();
-  }, [debouncedQuery, sort]);
+  }, [debouncedQuery, sort, page, retryToken]);
 
-  return state;
+  // Рассчитать число страниц
+  const totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
+
+  return { state, refetch, totalPages };
 }
