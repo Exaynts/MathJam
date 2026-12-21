@@ -9,7 +9,7 @@ import type { DataState } from '../types/api';
  * Искать книги по запросу с debounce, кэшем, пагинацией и отменой запроса.
  */
 export function useBookSearch(query: string, sort: BookSortOption, page: number) {
-  const debouncedQuery = useDebounce(query, 500);
+  const debouncedQuery = useDebounce(query, 1000);
   const [state, setState] = useState<DataState<BookItem[]>>({ status: 'idle' });
   const [totalItems, setTotalItems] = useState(0);
   const [retryToken, setRetryToken] = useState(0);

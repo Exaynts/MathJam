@@ -1,8 +1,9 @@
+import type { BookItem } from '../types/book';
+
 /**
  * Создать типизированную обёртку над localStorage.
  */
 class Storage<T> {
-  // Объявить приватные поля
   private key: string;
   private defaultValue: T;
 
@@ -11,7 +12,7 @@ class Storage<T> {
     this.defaultValue = defaultValue;
   }
 
-  // Получить данные из localStorage
+  // Прочитать данные из localStorage
   get(): T {
     try {
       const item = localStorage.getItem(this.key);
@@ -25,35 +26,34 @@ class Storage<T> {
   set(value: T): void {
     localStorage.setItem(this.key, JSON.stringify(value));
   }
-
-  // Удалить данные из localStorage
-  remove(): void {
-    localStorage.removeItem(this.key);
-  }
 }
 
 /**
- * Создать класс для управления избранными книгами.
+ * Управлять избранными книгами, сохраняя целые объекты.
  */
 class BookFavorites {
-  // Создать экземпляр Storage
-  private storage = new Storage<string[]>('book-favorites', []);
+  private storage = new Storage<BookItem[]>('book-favorites', []);
 
-  // Получить все избранные книги
-  getAll(): string[] {
-    return this.storage.get();
+  // Получить список избранных книг, отфильтровав старые записи-строки
+  getAll(): BookItem[] {
+    const items = this.storage.get();
+    return Array.isArray(items)
+      ? items.filter((b): b is BookItem => typeof b === 'object' && b !== null && 'id' in b && 'volumeInfo' in b)
+      : [];
   }
 
   // Проверить, есть ли книга в избранных
-  has(key: string): boolean {
-    return this.getAll().includes(key);
+  has(id: string): boolean {
+    return this.getAll().some((book) => book.id === id);
   }
 
   // Переключить статус избранного
-  toggle(key: string): boolean {
+  toggle(book: BookItem): boolean {
     const current = this.getAll();
-    const exists = current.includes(key);
-    const next = exists ? current.filter((k) => k !== key) : [...current, key];
+    const exists = current.some((b) => b.id === book.id);
+    const next = exists
+      ? current.filter((b) => b.id !== book.id)
+      : [...current, book];
     this.storage.set(next);
     return !exists;
   }
@@ -64,5 +64,4 @@ class BookFavorites {
   }
 }
 
-// Экспортировать экземпляр
 export const bookFavorites = new BookFavorites();

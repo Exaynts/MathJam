@@ -83,17 +83,6 @@ export const booksApi = {
     return promise;
   },
 
-  // Загрузить книги по списку id (для блока избранного)
-  getBooksByIds: (ids: string[], signal?: AbortSignal): Promise<BookItem[]> => {
-    return Promise.allSettled(
-      ids.map((id) => get<BookItem>(`${BASE_URL}/volumes/${id}`, undefined, signal))
-    ).then((results) =>
-      results
-        .filter((r): r is PromiseFulfilledResult<BookItem> => r.status === 'fulfilled')
-        .map((r) => r.value)
-    );
-  },
-
   // Очистить кэш для конкретного запроса (для повторной попытки)
   invalidate: (query: string, sort: BookSortOption, page: number): void => {
     const cache = readCache();

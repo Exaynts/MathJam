@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useBookSearch } from '../../hooks/useBookSearch';
 import { booksApi } from '../../api/books';
 import { bookFavorites } from '../../storage/favorites';
@@ -15,7 +15,7 @@ const BookCard = ({
 }: {
   book: BookItem;
   isFavorite: boolean;
-  onToggle: (id: string) => void;
+  onToggle: (book: BookItem) => void;
 }): React.JSX.Element => {
   const cover = booksApi.getCoverUrl(book.volumeInfo.imageLinks?.thumbnail);
 
@@ -23,7 +23,7 @@ const BookCard = ({
     <article className={styles.bookCard}>
       <button
         className={`${styles.favoriteButton} ${isFavorite ? styles.favoriteButtonActive : ''}`}
-        onClick={() => onToggle(book.id)}
+        onClick={() => onToggle(book)}
         aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
       >
         <svg width="24" height="24" viewBox="0 0 24 24" fill={isFavorite ? 'currentColor' : 'none'} xmlns="http://www.w3.org/2000/svg">
@@ -59,35 +59,30 @@ const RecommendedBooksPage = (): React.JSX.Element => {
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState<BookSortOption>('relevance');
   const [page, setPage] = useState(1);
-  const [favoriteIds, setFavoriteIds] = useState<string[]>(() => bookFavorites.getAll());
-  const [favoriteBooks, setFavoriteBooks] = useState<BookItem[]>([]);
+  // Хранить избранные книги сразу объектами — без сетевых запросов
+  const [favoriteBooks, setFavoriteBooks] = useState<BookItem[]>(() => bookFavorites.getAll());
 
   const { state, refetch, totalPages } = useBookSearch(search, sort, page);
 
   // Сбросить страницу при смене запроса или сортировки
-  useEffect(() => {
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
+    setSearch(e.target.value);
     setPage(1);
-  }, [search, sort]);
+  };
 
-  // Загрузить данные избранных книг по их id
-  useEffect(() => {
-    if (favoriteIds.length === 0) {
-      setFavoriteBooks([]);
-      return;
-    }
-    const controller = new AbortController();
-    booksApi
-      .getBooksByIds(favoriteIds, controller.signal)
-      .then((books) => setFavoriteBooks(books))
-      .catch(() => setFavoriteBooks([]));
-    return () => controller.abort();
-  }, [favoriteIds]);
+  const handleSortChange = (e: React.ChangeEvent<HTMLSelectElement>): void => {
+    setSort(e.target.value as BookSortOption);
+    setPage(1);
+  };
 
   // Переключить статус избранного
-  const toggleFavorite = (bookId: string): void => {
-    bookFavorites.toggle(bookId);
-    setFavoriteIds(bookFavorites.getAll());
+  const toggleFavorite = (book: BookItem): void => {
+    bookFavorites.toggle(book);
+    setFavoriteBooks(bookFavorites.getAll());
   };
+
+  // Собрать множество id для быстрой проверки
+  const favoriteIdSet = new Set(favoriteBooks.map((b) => b.id));
 
   return (
     <div className={styles.container}>
@@ -97,22 +92,17 @@ const RecommendedBooksPage = (): React.JSX.Element => {
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 20.04L12 21.35Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
-          <span className={styles.favoritesCount}>{favoriteIds.length}</span>
+          <span className={styles.favoritesCount}>{favoriteBooks.length}</span>
         </div>
       </header>
 
-      {/* Блок избранных книг */}
+      {/* Блок избранных книг — рендерится сразу из localStorage */}
       {favoriteBooks.length > 0 && (
         <section className={styles.favoritesSection} aria-label="Favorite books">
           <h2 className={styles.favoritesTitle}>Favorite books</h2>
           <div className={styles.booksGrid}>
             {favoriteBooks.map((book) => (
-              <BookCard
-                key={book.id}
-                book={book}
-                isFavorite
-                onToggle={toggleFavorite}
-              />
+              <BookCard key={book.id} book={book} isFavorite onToggle={toggleFavorite} />
             ))}
           </div>
         </section>
@@ -124,13 +114,13 @@ const RecommendedBooksPage = (): React.JSX.Element => {
           className={styles.searchInput}
           placeholder="Search books by title, author, or topic..."
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={handleSearchChange}
           aria-label="Search books"
         />
         <select
           className={styles.sortSelect}
           value={sort}
-          onChange={(e) => setSort(e.target.value as BookSortOption)}
+          onChange={handleSortChange}
           aria-label="Sort books"
         >
           <option value="relevance">By relevance</option>
@@ -173,7 +163,7 @@ const RecommendedBooksPage = (): React.JSX.Element => {
               <BookCard
                 key={book.id}
                 book={book}
-                isFavorite={favoriteIds.includes(book.id)}
+                isFavorite={favoriteIdSet.has(book.id)}
                 onToggle={toggleFavorite}
               />
             ))}
