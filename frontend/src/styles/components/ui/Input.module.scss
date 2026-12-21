@@ -1,0 +1,86 @@
+// Стилизовать универсальное поле ввода
+@use '../../abstracts/variables' as *;
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.inputWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background-color: var(--color-bg);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: all 0.2s ease;
+
+  // Стилизовать состояние фокуса
+  &--focused {
+    border-color: var(--color-brand);
+    box-shadow: 0 0 0 4px var(--color-brand-02);
+  }
+
+  // Стилизовать состояние ошибки
+  &--error {
+    border-color: var(--color-error);
+
+    &.inputWrapper--focused {
+      box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.15);
+    }
+  }
+}
+
+.input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-family: $font-main;
+  font-size: var(--font-size-md);
+  color: var(--color-text);
+  outline: none;
+
+  &::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  color: var(--color-text-muted);
+}
+
+.toggleButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 0;
+
+  &:hover {
+    opacity: 0.7;
+  }
+}
+
+.error {
+  font-size: var(--font-size-sm);
+  color: var(--color-error);
+}

@@ -1,0 +1,50 @@
+// Стилизовать типографику
+@use '../../abstracts/variables' as *;
+
+.typography {
+  font-family: $font-main;
+  color: var(--color-text);
+  line-height: var(--line-height-normal);
+
+  // Стилизовать заголовки
+  &--h1 {
+    font-size: var(--font-size-h1);
+    font-weight: 700;
+    line-height: var(--line-height-tight);
+    margin-bottom: 24px;
+  }
+
+  &--h2 {
+    font-size: var(--font-size-h2);
+    font-weight: 700;
+    line-height: var(--line-height-tight);
+    margin-bottom: 20px;
+  }
+
+  &--h3 {
+    font-size: var(--font-size-h3);
+    font-weight: 600;
+    line-height: var(--line-height-tight);
+    margin-bottom: 16px;
+  }
+
+  // Стилизовать текст
+  &--body {
+    font-size: var(--font-size-body);
+    font-weight: 400;
+    margin-bottom: 16px;
+  }
+
+  &--caption {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: 8px;
+  }
+
+  &--label {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 8px;
+  }
+}

@@ -180,15 +180,15 @@ const HomePage = (): React.JSX.Element => {
         <h2 className="achievements__title">Our achievements</h2>
         <div className="achievements__grid">
           <div className="achievement">
-            <span className="achievement__counter" data-target="800">0</span>
+            <span className="achievement__counter" data-target="30">0</span>
             <span className="achievement__label">Students</span>
           </div>
           <div className="achievement">
-            <span className="achievement__counter" data-target="4.8" data-decimal="true">0</span>
+            <span className="achievement__counter" data-target="5.0" data-decimal="true">0</span>
             <span className="achievement__label">Average rating</span>
           </div>
           <div className="achievement">
-            <span className="achievement__counter" data-target="98">0</span>
+            <span className="achievement__counter" data-target="100">0</span>
             <span className="achievement__label">% satisfied</span>
           </div>
           <div className="achievement">

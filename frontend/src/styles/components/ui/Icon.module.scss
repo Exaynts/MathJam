@@ -1,0 +1,26 @@
+// Стилизовать иконку
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+
+  // Стилизовать размеры
+  &--sm {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+  }
+
+  &--md {
+    width: 24px;
+    height: 24px;
+    font-size: 24px;
+  }
+
+  &--lg {
+    width: 32px;
+    height: 32px;
+    font-size: 32px;
+  }
+}
